@@ -54,10 +54,23 @@ def test_database_questions_still_route_to_sql(question):
         "What is in the resume?",
         "Summarize the uploaded document",
         "What is the project status and target completion date?",
+        "According to the documents, what triggers diagnostic code ERR-AUTH-719?",
+        "What does the document say about TIER-PLAT-GOLD uptime commitment and service credit below 99.95%?",
     ],
 )
 def test_document_only_questions_still_route_to_rag(question):
     assert QueryRouter().route(question) == "rag"
+
+
+@pytest.mark.parametrize(
+    "question,expected",
+    [
+        ("Show me orders below 500", "sql"),
+        ("Which customers have orders below 500 according to the policy?", "hybrid"),
+    ],
+)
+def test_comparator_phrases_require_database_context_for_hybrid(question, expected):
+    assert QueryRouter().route(question) == expected
 
 
 @pytest.mark.parametrize("question", ["hi", "Can you help me?", "thanks", "oh ok"])

@@ -78,6 +78,108 @@ def test_hybrid_question_returns_sql_and_document_results(monkeypatch):
     assert "DOCUMENT EVIDENCE" in result["answer"]
 
 
+def test_hybrid_preserves_usable_rag_evidence_when_sql_returns_zero_rows(
+    monkeypatch,
+):
+    from app.rag.answer_generator import AnswerResult
+
+    class EmptySQLPipeline:
+        def __init__(self):
+            self.conversation_state = SimpleNamespace(status="idle")
+
+        def run(self, question):
+            return {
+                "status": "success",
+                "sql": "SELECT * FROM orders WHERE product = 'ERR-AUTH-719'",
+                "results": [],
+            }
+
+    class GroundedPolicyRAG:
+        def ask(self, query):
+            return AnswerResult(
+                answer=(
+                    "Repeated invalid privilege escalations trigger diagnostic "
+                    "code ERR-AUTH-719 and lock the account for 30 minutes [S1]."
+                ),
+                sources=[
+                    {
+                        "id": "S1",
+                        "source": "sec_access_control.txt",
+                        "content": "Repeated invalid privilege escalations trigger ERR-AUTH-719.",
+                    }
+                ],
+                citation_ids=["S1"],
+            )
+
+    wf = EnterpriseWorkflow(rag_service=GroundedPolicyRAG())
+    monkeypatch.setattr(
+        wf,
+        "_get_sql_pipeline",
+        lambda thread_id, user_id="local-user": EmptySQLPipeline(),
+    )
+
+    out = wf.ask(
+        "Compare the policy with the database for ERR-AUTH-719",
+        thread_id="hybrid-empty-sql-ok-rag",
+    )
+
+    assert out["result"]["route"] == "hybrid"
+    assert out["result"]["status"] == "success"
+    assert out["result"]["sql"]["status"] == "success"
+    assert "no records matched" in out["result"]["sql"]["answer"]
+    assert out["result"]["rag"]["status"] == "success"
+    assert out["result"]["rag"]["citation_ids"] == ["S1"]
+    assert "ERR-AUTH-719" in out["answer"]
+
+
+def test_hybrid_preserves_abstention_when_sql_empty_and_rag_abstains(
+    monkeypatch,
+):
+    from app.rag.answer_generator import AnswerResult, GroundedAnswerGenerator
+
+    class EmptySQLPipeline:
+        def __init__(self):
+            self.conversation_state = SimpleNamespace(status="idle")
+
+        def run(self, question):
+            return {
+                "status": "success",
+                "sql": "SELECT * FROM orders WHERE product = 'cafeteria'",
+                "results": [],
+            }
+
+    class AbstainingRAG:
+        def ask(self, query):
+            return AnswerResult(
+                answer=GroundedAnswerGenerator.ABSTENTION,
+                sources=[
+                    {
+                        "id": "S1",
+                        "source": "unrelated.txt",
+                        "content": "Unrelated text.",
+                    }
+                ],
+                citation_ids=[],
+            )
+
+    wf = EnterpriseWorkflow(rag_service=AbstainingRAG())
+    monkeypatch.setattr(
+        wf,
+        "_get_sql_pipeline",
+        lambda thread_id, user_id="local-user": EmptySQLPipeline(),
+    )
+
+    out = wf.ask(
+        "Compare the policy with the database for cafeteria menu",
+        thread_id="hybrid-empty-both",
+    )
+
+    assert out["result"]["route"] == "hybrid"
+    assert out["result"]["sql"]["status"] == "success"
+    assert out["result"]["rag"]["status"] == "insufficient_evidence"
+    assert GroundedAnswerGenerator.ABSTENTION in out["answer"]
+
+
 def test_empty_question_returns_validation_message(monkeypatch):
     workflow = make_workflow(monkeypatch)
 

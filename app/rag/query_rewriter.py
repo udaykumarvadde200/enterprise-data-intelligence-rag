@@ -1,4 +1,6 @@
-﻿from langchain_core.messages import BaseMessage
+﻿import re
+
+from langchain_core.messages import BaseMessage
 
 from app.llm.ollama_client import OllamaClient
 
@@ -6,8 +8,27 @@ from app.llm.ollama_client import OllamaClient
 class QueryRewriter:
     """Rewrite follow-up questions into standalone search queries."""
 
+    _FOLLOW_UP_CUES = re.compile(
+        r"\b(?:"
+        r"it|its|they|them|their|that|those|this|these|"
+        r"he|him|his|she|her|same|previous|above|earlier|"
+        r"former|latter|also"
+        r")\b"
+        r"|^\s*(?:what|how)\s+about\b"
+        r"|^\s*(?:and\s+(?:for|what|how)|what\s+else)\b",
+        re.IGNORECASE,
+    )
+
     def __init__(self, llm_client: OllamaClient | None = None):
         self.llm_client = llm_client or OllamaClient()
+
+    @classmethod
+    def _needs_rewrite(cls, question: str) -> bool:
+        """Return True only when the query looks like a context-dependent follow-up."""
+        if cls._FOLLOW_UP_CUES.search(question):
+            return True
+        words = re.findall(r"\b\w+\b", question)
+        return len(words) <= 3
 
     @staticmethod
     def _history_text(
@@ -36,7 +57,7 @@ class QueryRewriter:
             return question
 
         history = conversation_history or []
-        if not history:
+        if not history or not self._needs_rewrite(question):
             return question
 
         prompt = f"""

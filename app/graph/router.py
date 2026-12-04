@@ -24,10 +24,6 @@ class QueryRouter:
         "and how many",
         "and how much",
         "combine",
-        "according to the document",
-        "according to the documents",
-        "based on the policy",
-        "based on the policies",
         "document and database",
         "document and sql",
         "compare the policy",
@@ -124,12 +120,27 @@ class QueryRouter:
         "minimum",
         "highest",
         "lowest",
+        "how many",
+        "how much",
+    )
+
+    # Numeric comparison phrases indicate hybrid only when paired with a
+    # database domain noun (so "service credit below 99.95%" stays RAG).
+    SQL_COMPARATOR_KEYWORDS = (
         "greater than",
         "less than",
         "above",
         "below",
-        "how many",
-        "how much",
+    )
+    SQL_ENTITY_KEYWORDS = (
+        "customer",
+        "customers",
+        "order",
+        "orders",
+        "database",
+        "database records",
+        "revenue",
+        "total sales",
     )
 
     # Everything else in SQL_KEYWORDS ("customers", "orders", "show me", ...)
@@ -167,6 +178,9 @@ class QueryRouter:
         has_sql_intent = self._contains_phrase(normalized, self.SQL_KEYWORDS)
         has_strong_sql_intent = self._contains_phrase(
             normalized, self.SQL_STRONG_KEYWORDS
+        ) or (
+            self._contains_phrase(normalized, self.SQL_COMPARATOR_KEYWORDS)
+            and self._contains_phrase(normalized, self.SQL_ENTITY_KEYWORDS)
         )
 
         # Document intent plus a clear request for database work is hybrid.

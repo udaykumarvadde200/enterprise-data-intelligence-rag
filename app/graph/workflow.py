@@ -628,6 +628,19 @@ class EnterpriseWorkflow:
                 "result": {"status": "error", "route": "sql"},
             }
 
+    @staticmethod
+    def _rag_status(answer_result: Any) -> str:
+        has_sources = bool(getattr(answer_result, "sources", None))
+        has_citations = bool(getattr(answer_result, "citation_ids", None))
+        answer = getattr(answer_result, "answer", "")
+        if (
+            has_sources
+            and has_citations
+            and "do not provide enough verified" not in str(answer).casefold()
+        ):
+            return "success"
+        return "insufficient_evidence"
+
     def rag_node(self, state: WorkflowState) -> dict[str, Any]:
         try:
             answer_result = self._get_rag_service().ask(
@@ -635,11 +648,7 @@ class EnterpriseWorkflow:
             )
 
             result = {
-                "status": (
-                    "success"
-                    if answer_result.sources
-                    else "insufficient_evidence"
-                ),
+                "status": self._rag_status(answer_result),
                 "route": "rag",
                 "sources": answer_result.sources,
                 "citation_ids": answer_result.citation_ids,
@@ -701,11 +710,7 @@ class EnterpriseWorkflow:
             answer_result = self._get_rag_service().ask(question)
 
             rag_part = {
-                "status": (
-                    "success"
-                    if answer_result.sources
-                    else "insufficient_evidence"
-                ),
+                "status": self._rag_status(answer_result),
                 "answer": answer_result.answer,
                 "sources": answer_result.sources,
                 "citation_ids": answer_result.citation_ids,

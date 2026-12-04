@@ -10,6 +10,27 @@ def test_no_history_returns_original_question():
     result = rewriter.rewrite("What about 2024?", [])
 
     assert result == "What about 2024?"
+
+
+def test_standalone_question_skips_rewrite_to_prevent_topic_bleed():
+    llm = MagicMock()
+    rewriter = QueryRewriter(llm_client=llm)
+
+    question = (
+        "What does the document say about TIER-PLAT-GOLD uptime commitment "
+        "and service credit below 99.95%?"
+    )
+    history = [
+        {
+            "question": "How much can remote hires spend on home desk setup?",
+            "answer": "INR 35,000.",
+        }
+    ]
+
+    result = rewriter.rewrite(question, history)
+
+    assert result == question
+    llm.invoke.assert_not_called()
     llm.invoke.assert_not_called()
 
 
@@ -60,6 +81,27 @@ def test_llm_failure_returns_original_question():
     assert result == "What about 2024?"
 
 
+def test_standalone_question_skips_rewrite_to_prevent_topic_bleed():
+    llm = MagicMock()
+    rewriter = QueryRewriter(llm_client=llm)
+
+    question = (
+        "What does the document say about TIER-PLAT-GOLD uptime commitment "
+        "and service credit below 99.95%?"
+    )
+    history = [
+        {
+            "question": "How much can remote hires spend on home desk setup?",
+            "answer": "INR 35,000.",
+        }
+    ]
+
+    result = rewriter.rewrite(question, history)
+
+    assert result == question
+    llm.invoke.assert_not_called()
+
+
 def test_multiline_llm_output_falls_back_to_original_question():
     llm = MagicMock()
     llm.invoke.return_value = (
@@ -74,3 +116,24 @@ def test_multiline_llm_output_falls_back_to_original_question():
     )
 
     assert result == "What about 2024?"
+
+
+def test_standalone_question_skips_rewrite_to_prevent_topic_bleed():
+    llm = MagicMock()
+    rewriter = QueryRewriter(llm_client=llm)
+
+    question = (
+        "What does the document say about TIER-PLAT-GOLD uptime commitment "
+        "and service credit below 99.95%?"
+    )
+    history = [
+        {
+            "question": "How much can remote hires spend on home desk setup?",
+            "answer": "INR 35,000.",
+        }
+    ]
+
+    result = rewriter.rewrite(question, history)
+
+    assert result == question
+    llm.invoke.assert_not_called()
