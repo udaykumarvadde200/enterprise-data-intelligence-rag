@@ -76,3 +76,32 @@ def test_comparator_phrases_require_database_context_for_hybrid(question, expect
 @pytest.mark.parametrize("question", ["hi", "Can you help me?", "thanks", "oh ok"])
 def test_conversation_still_routes_to_general(question):
     assert QueryRouter().route(question) == "general"
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What are the API rate limits?",
+        "How many requests per minute are allowed?",
+        "What is the maximum document upload size?",
+        "What happens when a client receives HTTP 429?",
+        "How many concurrent ingestion workers are allowed?",
+    ],
+)
+def test_api_specification_and_rate_limit_queries_route_to_rag(question):
+    assert QueryRouter().route(question) == "rag"
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "How many vacation days off do staff earn per year and how many can roll over?",
+        "How much money can new remote hires spend on setting up their home desk and chair?",
+        "What happens if an employee loses their two-factor login device?",
+        "What encryption and retention rules apply to customer tax and payment records?",
+        "What does alert code IAM-BYPASS-09 track and how long is a temporary bypass token valid?",
+        "What triggers diagnostic code ERR-AUTH-719 and how long is the lockout?",
+    ],
+)
+def test_enterprise_hr_security_and_compliance_queries_route_to_rag(question):
+    assert QueryRouter().route(question) == "rag"

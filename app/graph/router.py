@@ -21,8 +21,6 @@ class QueryRouter:
     )
 
     HYBRID_KEYWORDS = (
-        "and how many",
-        "and how much",
         "combine",
         "document and database",
         "document and sql",
@@ -80,6 +78,81 @@ class QueryRouter:
         "what do the files say",
         "what does the document say",
         "what do the documents say",
+        "api",
+        "rate limit",
+        "rate limits",
+        "rate limiting",
+        "requests per minute",
+        "upload",
+        "upload limit",
+        "payload limit",
+        "retry-after",
+        "backoff",
+        "ingestion",
+        "concurrent ingestion",
+        "ingestion worker",
+        "ingestion workers",
+        "health probe",
+        "specification",
+        "quota",
+        "quotas",
+        "sla",
+        "uptime",
+        "endpoint",
+        "endpoints",
+        # HR, leave, remote work, onboarding, procurement
+        "vacation",
+        "vacation days",
+        "leave",
+        "paid leave",
+        "roll over",
+        "carry forward",
+        "remote work",
+        "remote hire",
+        "remote hires",
+        "home desk",
+        "workstation",
+        "stipend",
+        "allowance",
+        "reimbursement",
+        "expense",
+        "expenses",
+        "onboarding",
+        "procurement",
+        # Security, compliance, retention, operations
+        "rule",
+        "rules",
+        "encryption",
+        "retention",
+        "compliance",
+        "two-factor",
+        "2fa",
+        "mfa",
+        "authenticator",
+        "bypass token",
+        "lockout",
+        "privilege escalation",
+        "alert code",
+        "diagnostic code",
+        "incident",
+        "escalation",
+        "disaster recovery",
+        "deployment gate",
+        "canary",
+        "rollback",
+        "service tier",
+        "invoice credit",
+        "service credit",
+        "cutover",
+    )
+
+    RAG_PATTERNS = (
+        re.compile(r"\bhttp\s+\d{3}\b", re.IGNORECASE),
+        re.compile(
+            r"\b(?:err|pol|sla|sku|gate|ret|inc|iam|hr)-[a-z0-9-]+\b",
+            re.IGNORECASE,
+        ),
+        re.compile(r"/(?:ask|health|ready|documents(?:/upload)?)\b", re.IGNORECASE),
     )
 
     SQL_KEYWORDS = (
@@ -107,13 +180,17 @@ class QueryRouter:
         "list all",
     )
 
-    # Words that clearly ask for database work. A question that also has
-    # document intent is treated as hybrid.
+    # Unambiguous database-only signals.
     SQL_STRONG_KEYWORDS = (
         "database",
         "database records",
         "total sales",
         "revenue",
+    )
+
+    # Generic quantifiers and comparators indicate hybrid (or strong SQL intent)
+    # only when paired with a database domain noun.
+    SQL_QUANTIFIER_KEYWORDS = (
         "count",
         "average",
         "maximum",
@@ -123,9 +200,6 @@ class QueryRouter:
         "how many",
         "how much",
     )
-
-    # Numeric comparison phrases indicate hybrid only when paired with a
-    # database domain noun (so "service credit below 99.95%" stays RAG).
     SQL_COMPARATOR_KEYWORDS = (
         "greater than",
         "less than",
@@ -174,12 +248,17 @@ class QueryRouter:
         if self._contains_phrase(normalized, self.HYBRID_KEYWORDS):
             return "hybrid"
 
-        has_rag_intent = self._contains_phrase(normalized, self.RAG_KEYWORDS)
-        has_sql_intent = self._contains_phrase(normalized, self.SQL_KEYWORDS)
+        has_rag_intent = self._contains_phrase(
+            normalized, self.RAG_KEYWORDS
+        ) or any(pattern.search(normalized) is not None for pattern in self.RAG_PATTERNS)
+        has_sql_intent = self._contains_phrase(normalized, self.SQL_ENTITY_KEYWORDS)
         has_strong_sql_intent = self._contains_phrase(
             normalized, self.SQL_STRONG_KEYWORDS
         ) or (
-            self._contains_phrase(normalized, self.SQL_COMPARATOR_KEYWORDS)
+            (
+                self._contains_phrase(normalized, self.SQL_COMPARATOR_KEYWORDS)
+                or self._contains_phrase(normalized, self.SQL_QUANTIFIER_KEYWORDS)
+            )
             and self._contains_phrase(normalized, self.SQL_ENTITY_KEYWORDS)
         )
 
