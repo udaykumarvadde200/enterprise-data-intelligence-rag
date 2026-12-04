@@ -26,11 +26,32 @@ class GroundedAnswerGenerator:
 
     # "According to the evidence," is framing, not a factual claim.
     PREAMBLE_PATTERN = re.compile(
-        r"^\s*according to (?:the )?"
-        r"(?:evidence|sources?|context|documents?)\s*[,:]?\s*",
+        r"^(?:\s*(?:sure|certainly|of\s+course|in\s+summary)\s*[,:]?\s*"
+        r"|\s*(?:according\s+to|based\s+on)\s+(?:the\s+)?"
+        r"(?:available\s+|provided\s+)?(?:evidence|sources?|context|documents?)\s*[,:]?\s*"
+        r"|\s*here\s+(?:is|are)\s+(?:what\s+i\s+found|the\s+(?:relevant\s+)?"
+        r"(?:answer|details|information|summary|findings))\s*[,:]?\s*)+",
         re.IGNORECASE,
     )
-    SENTENCE_SPLIT_PATTERN = re.compile(r"(?<=[.!?])\s+|\n+")
+    CONVERSATIONAL_FRAGMENT_PATTERNS = (
+        re.compile(
+            r"^(?:here\s+(?:is|are)\s+(?:what\s+i\s+found|the\s+(?:relevant\s+)?"
+            r"(?:answer|details|information|summary|findings))"
+            r"|(?:based\s+on|according\s+to)\s+(?:the\s+)?(?:available\s+|provided\s+)?"
+            r"(?:evidence|sources?|context|documents?)|in\s+summary)\s*[:,.]?$",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            r"^(?:(?:please\s+)?let\s+me\s+know\s+if\s+you\s+(?:have|need)\s+(?:any\s+)?"
+            r"(?:more\s+|further\s+|other\s+)?(?:questions?|details|help|information)"
+            r"|(?:i\s+)?hope\s+(?:this|that)\s+helps"
+            r"|feel\s+free\s+to\s+ask(?:\s+if\s+you\s+have\s+(?:any\s+)?questions?)?)[.!]?$",
+            re.IGNORECASE,
+        ),
+        re.compile(r"^(?:sure|certainly|of\s+course)[,!.]?$", re.IGNORECASE),
+    )
+    SENTENCE_SPLIT_PATTERN = re.compile(r"(?<=[.!?;])\s+|\n+")
+    POST_CITATION_CLAUSE_SPLIT = re.compile(r"(\[S\d+\][,;])\s+")
     LIST_MARKER_PATTERN = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s+")
 
     # Verdict shapes the verifier may return. Anything else fails closed.
@@ -107,30 +128,53 @@ class GroundedAnswerGenerator:
         return "\n\n".join(selected_blocks)
 
     @classmethod
+    def _is_non_factual_conversational(cls, fragment: str) -> bool:
+        """Identify pure conversational framing or closing with no citation."""
+        if cls.CITATION_PATTERN.search(fragment):
+            return False
+
+        normalized = " ".join(fragment.split())
+        return any(
+            pattern.fullmatch(normalized)
+            for pattern in cls.CONVERSATIONAL_FRAGMENT_PATTERNS
+        )
+
+    @classmethod
     def _split_claims(cls, answer: str) -> list[str]:
         """
         Split an answer into sentence-level claims.
 
         Citation-only fragments (e.g. "Hyderabad. [S1]") are re-attached to
         the preceding claim. Leading framing such as "According to the
-        evidence," is removed. Limitation: abbreviations such as "Dr. X"
-        can split a sentence; the resulting fragment is then verified on
-        its own and, if unsupported, fails closed.
+        evidence," and pure conversational framing/closings are excluded.
+        Limitation: abbreviations such as "Dr. X" can split a sentence; the
+        resulting fragment is then verified on its own and, if unsupported,
+        fails closed.
         """
         claims: list[str] = []
 
-        for fragment in cls.SENTENCE_SPLIT_PATTERN.split(answer):
-            fragment = cls.LIST_MARKER_PATTERN.sub("", fragment).strip()
-            if not fragment:
-                continue
+        for sentence in cls.SENTENCE_SPLIT_PATTERN.split(answer):
+            parts = cls.POST_CITATION_CLAUSE_SPLIT.split(sentence)
+            clause_fragments = [
+                parts[index]
+                + (parts[index + 1] if index + 1 < len(parts) else "")
+                for index in range(0, len(parts), 2)
+            ]
+            for fragment in clause_fragments:
+                fragment = cls.LIST_MARKER_PATTERN.sub("", fragment).strip()
+                if not fragment:
+                    continue
 
-            residue = cls.CITATION_PATTERN.sub("", fragment)
-            if not re.search(r"\w", residue):
-                if claims and cls.CITATION_PATTERN.search(fragment):
-                    claims[-1] += " " + fragment
-                continue
+                residue = cls.CITATION_PATTERN.sub("", fragment)
+                if not re.search(r"\w", residue):
+                    if claims and cls.CITATION_PATTERN.search(fragment):
+                        claims[-1] += " " + fragment
+                    continue
 
-            claims.append(fragment)
+                if cls._is_non_factual_conversational(fragment):
+                    continue
+
+                claims.append(fragment)
 
         if claims:
             stripped = cls.PREAMBLE_PATTERN.sub("", claims[0]).strip()
@@ -146,7 +190,8 @@ class GroundedAnswerGenerator:
         prompt = (
             f"EVIDENCE:\n{evidence}\n\n"
             f"CLAIM: {claim}\n\n"
-            "Is the claim supported by the evidence? Ignore citation "
+            "Is the claim supported by the evidence? Every factual assertion "
+            "in the claim must be explicitly supported. Ignore citation "
             "markers like [S1]. Return ONLY JSON: "
             '{"reason": "<one short sentence>", "supported": true or false}'
         )
@@ -188,10 +233,8 @@ class GroundedAnswerGenerator:
 
     def _verify_answer(self, answer: str, context: str) -> bool:
         """
-        Approve an answer only if EVERY claim is accepted by the verifier.
-
-        Each claim is checked separately against the evidence blocks it
-        cites (or all supplied evidence if it carries no citation).
+        Approve an answer only if EVERY claim carries a valid citation and
+        is accepted by the verifier against its own cited evidence blocks.
         """
         claims = self._split_claims(answer)
 
@@ -206,13 +249,23 @@ class GroundedAnswerGenerator:
                     for match in self.CITATION_PATTERN.findall(claim)
                 )
             )
-            evidence = (
-                self._context_for_citations(context, cited_ids)
-                if cited_ids
-                else ""
-            )
+            if not cited_ids:
+                logger.warning(
+                    "Grounding verification rejected an uncited claim: %r",
+                    claim[:200],
+                )
+                return False
 
-            if not self._claim_supported(claim, evidence or context):
+            evidence = self._context_for_citations(context, cited_ids)
+            if not evidence:
+                logger.warning(
+                    "Grounding verification rejected missing cited evidence "
+                    "for %s.",
+                    cited_ids,
+                )
+                return False
+
+            if not self._claim_supported(claim, evidence):
                 logger.info(
                     "Grounding verification completed: supported=False"
                 )

@@ -1,8 +1,12 @@
+import re
+
 from app.llm.ollama_client import OllamaClient
 
 
 class MultiQueryGenerator:
     """Generate alternative search queries using a local LLM."""
+
+    NUMBERED_PREFIX_PATTERN = re.compile(r"^\d+[.)](?:\s+|(?=[A-Za-z]))")
 
     def __init__(
         self,
@@ -56,18 +60,12 @@ Original question:
 
             for line in output.splitlines():
                 candidate = line.strip()
-                # Accept common numbered or bulleted model output.
+                # Accept common numbered or bulleted model output without
+                # corrupting queries that start with years or numbers.
                 while candidate and candidate[0] in "-*•":
                     candidate = candidate[1:].strip()
 
-                if candidate[:2].rstrip(".").isdigit():
-                    candidate = candidate[2:].strip()
-                elif (
-                    len(candidate) > 2
-                    and candidate[0].isdigit()
-                    and candidate[1] in ".)"
-                ):
-                    candidate = candidate[2:].strip()
+                candidate = self.NUMBERED_PREFIX_PATTERN.sub("", candidate).strip()
 
                 candidate = candidate.strip("\"' ").strip()
 

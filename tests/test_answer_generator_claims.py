@@ -198,13 +198,143 @@ def test_missing_citation_is_rejected_without_calling_verifier():
 
 def test_invalid_citation_id_is_removed_valid_one_kept():
     answer = (
-        "Priya Sharma is the project manager [S1]. "
-        "The project is located in Hyderabad [S99]."
+        "Priya Sharma is the project manager [S1] [S99]. "
+        "The project is located in Hyderabad [S1]."
     )
     result = run(answer, ScriptedVerifier())
 
     assert "[S99]" not in result.answer
     assert result.citation_ids == ["S1"]
+
+
+def test_claim_with_only_invalid_citation_does_not_reuse_other_evidence():
+    answer = (
+        "Priya Sharma is the project manager [S1]. "
+        "The project is located in Hyderabad [S99]."
+    )
+    verifier = ScriptedVerifier()
+    result = run(answer, verifier)
+
+    assert result.answer == ABSTAIN
+    assert result.citation_ids == []
+    assert len(verifier.calls) == 1
+
+
+def test_uncited_second_factual_claim_is_rejected_without_reusing_evidence():
+    answer = (
+        "Priya Sharma is the project manager [S1]. "
+        "The project is located in Hyderabad."
+    )
+    verifier = ScriptedVerifier()
+    result = run(answer, verifier)
+
+    assert result.answer == ABSTAIN
+    assert result.citation_ids == []
+    assert len(verifier.calls) == 1
+
+
+def test_non_factual_conversational_framing_and_closing_are_allowed():
+    answer = (
+        "Here is what I found:\n"
+        "Priya Sharma is the project manager [S1].\n"
+        "Let me know if you need more details."
+    )
+    verifier = ScriptedVerifier()
+    result = run(answer, verifier)
+
+    assert result.answer == answer
+    assert result.citation_ids == ["S1"]
+    assert len(verifier.calls) == 1
+
+
+def test_based_on_preamble_is_stripped_without_rejecting_valid_claim():
+    answer = "Based on the provided sources, Priya Sharma is the project manager [S1]."
+    verifier = ScriptedVerifier()
+    result = run(answer, verifier)
+
+    assert result.answer == answer
+    assert result.citation_ids == ["S1"]
+    assert len(verifier.calls) == 1
+    assert verifier.calls[0][0] == "Priya Sharma is the project manager [S1]."
+
+
+def test_conversational_like_prefix_with_fact_still_requires_citation():
+    answer = (
+        "Priya Sharma is the project manager [S1]. "
+        "Here is the budget: 5 crore."
+    )
+    result = run(answer, ScriptedVerifier())
+
+    assert result.answer == ABSTAIN
+    assert result.citation_ids == []
+
+
+def test_claim_citing_missing_evidence_block_fails_closed():
+    generator = GroundedAnswerGenerator(
+        llm=FakeLLM("x"),
+        verifier=ScriptedVerifier(),
+    )
+
+    assert generator._verify_answer(
+        "Priya Sharma is the project manager [S2].",
+        "[S1]\nEvidence:\nProject Manager: Priya Sharma",
+    ) is False
+
+
+def test_multiple_claims_in_one_sentence_with_semicolon_or_comma_verify_per_claim():
+    answer = (
+        "Priya Sharma is the project manager [S1], "
+        "and the candidate knows Python [S2]."
+    )
+    verifier = ScriptedVerifier(
+        lambda c, e: (
+            ("Priya Sharma" in c and "Priya Sharma" in e and "RESUME.pdf" not in e)
+            or ("Python" in c and "RESUME.pdf" in e and "rag_smoke_test.txt" not in e)
+        )
+    )
+    result = run(answer, verifier)
+
+    assert result.answer == answer
+    assert result.citation_ids == ["S1", "S2"]
+    assert len(verifier.calls) == 2
+
+    swapped = (
+        "The candidate knows Python [S1]; "
+        "Priya Sharma is the project manager [S2]."
+    )
+    assert run(swapped, verifier).answer == ABSTAIN
+
+
+def test_multiple_claims_in_one_sentence_with_one_uncited_claim_fails_closed():
+    for bad_answer in (
+        "Priya Sharma is the project manager [S1], and the budget is 5 crore.",
+        "Priya Sharma is the project manager [S1]; the budget is 5 crore.",
+    ):
+        verifier = ScriptedVerifier()
+        result = run(bad_answer, verifier)
+        assert result.answer == ABSTAIN
+        assert result.citation_ids == []
+        assert len(verifier.calls) == 1
+
+
+def test_mixed_single_sentence_opener_and_closing_with_fact():
+    good = (
+        "Sure, based on the provided sources, "
+        "Priya Sharma is the project manager [S1].\n"
+        "Hope this helps!"
+    )
+    verifier = ScriptedVerifier()
+    result = run(good, verifier)
+
+    assert result.answer == good
+    assert result.citation_ids == ["S1"]
+    assert verifier.calls[0][0] == "Priya Sharma is the project manager [S1]."
+
+    bad_mixed = (
+        "Let me know if you need more details. "
+        "Priya Sharma is the project manager."
+    )
+    assert run(bad_mixed, ScriptedVerifier()).answer == ABSTAIN
 
 
 def test_answer_with_only_invalid_citations_is_rejected():

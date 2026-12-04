@@ -1,3 +1,5 @@
+import re
+
 from app.db.connection import DatabaseConnection
 from app.db.schema import DatabaseSchemaInspector
 from app.llm.ollama_client import OllamaClient
@@ -32,6 +34,32 @@ class SQLPipeline:
 
         self.conversation_state = ConversationState()
         self.clarification_resolver = ClarificationResolver()
+
+    @staticmethod
+    def _substitute_customer_reference(
+        original_question: str,
+        pending_reference: str | None,
+        customer_name: str,
+    ) -> str:
+        """
+        Replace the extracted customer reference only at whole-word boundaries.
+
+        If the reference does not appear verbatim at word boundaries, preserve
+        the original wording and append the resolved customer explicitly.
+        """
+        reference = (pending_reference or "").strip()
+        if reference:
+            pattern = re.compile(
+                rf"(?<!\w){re.escape(reference)}(?!\w)",
+                re.IGNORECASE,
+            )
+            if pattern.search(original_question):
+                return pattern.sub(
+                    lambda _match: customer_name,
+                    original_question,
+                )
+
+        return f"{original_question} (customer: {customer_name})"
 
     def run(self, question: str):
 
@@ -99,7 +127,8 @@ class SQLPipeline:
 
             # Replace the ambiguous reference with the resolved
             # customer's name for natural-language context.
-            question = original_question.replace(
+            question = self._substitute_customer_reference(
+                original_question,
                 pending_reference,
                 customer_name,
             )

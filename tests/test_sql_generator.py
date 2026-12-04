@@ -94,3 +94,32 @@ def test_rejects_unsafe_or_condition_with_subquery(generator):
 
     with pytest.raises(ValueError, match="safely enforce"):
         generator._enforce_customer_id(sql, 4)
+
+
+@pytest.mark.parametrize(
+    "fenced_sql",
+    [
+        "```sql\nSELECT * FROM orders\n```",
+        "```postgresql\nSELECT * FROM orders\n```",
+        "```\nSELECT * FROM orders\n```",
+    ],
+)
+def test_generate_strips_single_markdown_sql_fence(fenced_sql):
+    class FakeLLM:
+        def invoke(self, prompt):
+            return fenced_sql
+
+    gen = SQLGenerator(llm=FakeLLM())
+
+    assert gen.generate("Show orders", "TABLE orders") == "SELECT * FROM orders"
+
+
+def test_generate_preserves_mixed_prose_with_fence_so_validator_rejects():
+    class FakeLLM:
+        def invoke(self, prompt):
+            return "Here is the query:\n```sql\nSELECT * FROM orders\n```"
+
+    gen = SQLGenerator(llm=FakeLLM())
+    output = gen.generate("Show orders", "TABLE orders")
+
+    assert output.startswith("Here is the query:")

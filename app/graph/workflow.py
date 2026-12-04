@@ -137,6 +137,8 @@ class EnterpriseWorkflow:
 
         return self.sql_pipelines[cache_key]
 
+    DOCUMENTS_INGESTION_SOURCE = "documents_dir"
+
     def _get_rag_service(self) -> RAGService:
         if self._rag_service is not None:
             return self._rag_service
@@ -150,6 +152,7 @@ class EnterpriseWorkflow:
         loader = DocumentLoader()
         chunker = TextChunker()
         all_chunks: list[Document] = []
+        documents_by_source: dict[str, list[Document]] = {}
 
         files = sorted(
             path
@@ -163,6 +166,28 @@ class EnterpriseWorkflow:
                 "No supported documents found in data/documents."
             )
 
+        # Load and chunk all files before mutating Chroma so a failed scan
+        # never removes existing vectors.
+        for path in files:
+            source = path.relative_to(documents_dir).as_posix()
+            loaded = loader.load_file(path)
+            chunks = chunker.split_documents(loaded)
+
+            for chunk in chunks:
+                chunk.metadata["source"] = source
+                chunk.metadata["ingestion_source"] = (
+                    self.DOCUMENTS_INGESTION_SOURCE
+                )
+
+            if chunks:
+                documents_by_source[source] = chunks
+                all_chunks.extend(chunks)
+
+        if not all_chunks:
+            raise ValueError(
+                "No extractable chunks found in data/documents."
+            )
+
         vector_store = ChromaVectorStore(
             persist_directory="chroma_db",
             collection_name="enterprise_knowledge",
@@ -170,16 +195,10 @@ class EnterpriseWorkflow:
         )
 
         try:
-            for path in files:
-                source = path.relative_to(documents_dir).as_posix()
-                loaded = loader.load_file(path)
-                chunks = chunker.split_documents(loaded)
-
-                for chunk in chunks:
-                    chunk.metadata["source"] = source
-
-                vector_store.index_documents(chunks, source=source)
-                all_chunks.extend(chunks)
+            vector_store.sync_documents(
+                documents_by_source,
+                ingestion_source=self.DOCUMENTS_INGESTION_SOURCE,
+            )
 
             hybrid_retriever = HybridRetriever(
                 documents=all_chunks,
@@ -190,18 +209,18 @@ class EnterpriseWorkflow:
             )
 
             retrieval_pipeline = RetrievalPipeline(
-    	hybrid_retriever=hybrid_retriever,
-    	reranker=CrossEncoderReranker(
-        model_name="cross-encoder/ms-marco-MiniLM-L6-v2",
-    ),
-    context_filter=ContextFilter(
-        max_chunks=5,
-        max_characters=6000,
-        min_score=-10.0,
-    ),
-    candidate_k=10,
-    rerank_k=5,
-)
+                hybrid_retriever=hybrid_retriever,
+                reranker=CrossEncoderReranker(
+                    model_name="cross-encoder/ms-marco-MiniLM-L6-v2",
+                ),
+                context_filter=ContextFilter(
+                    max_chunks=5,
+                    max_characters=6000,
+                    min_score=-10.0,
+                ),
+                candidate_k=10,
+                rerank_k=5,
+            )
 
             self._rag_service = RAGService(
                 retrieval_pipeline=retrieval_pipeline,

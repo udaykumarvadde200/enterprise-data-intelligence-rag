@@ -1,10 +1,24 @@
+from typing import Protocol, runtime_checkable
+
 from langchain_core.documents import Document
 
 from app.rag.context_filter import ContextFilter
 from app.rag.hybrid_retriever import HybridRetriever
 from app.rag.multi_query_generator import MultiQueryGenerator
-from app.rag.ollama_reranker import OllamaRelevanceReranker
 from app.rag.rrf import ReciprocalRankFusion
+
+
+@runtime_checkable
+class DocumentReranker(Protocol):
+    """Structural interface for reranking candidate documents."""
+
+    def rerank(
+        self,
+        query: str,
+        documents: list[Document],
+        top_k: int = 5,
+    ) -> list[Document]:
+        ...
 
 
 class RetrievalPipeline:
@@ -13,7 +27,7 @@ class RetrievalPipeline:
     def __init__(
         self,
         hybrid_retriever: HybridRetriever,
-        reranker: OllamaRelevanceReranker,
+        reranker: DocumentReranker,
         context_filter: ContextFilter | None = None,
         candidate_k: int = 10,
         rerank_k: int = 5,

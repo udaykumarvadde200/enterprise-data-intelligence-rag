@@ -2,6 +2,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from app.db.schema import DatabaseSchemaInspector
 from app.sql.sql_executor import SQLExecutor
 from app.sql.sql_validator import SQLValidator
 
@@ -145,3 +146,151 @@ def test_executor_returns_all_rows_below_cap():
     executor, _, _ = make_executor(rows)
 
     assert executor.execute("SELECT * FROM orders") == rows
+
+
+def test_schema_respects_postgresql_quoted_and_unquoted_identifiers(validator):
+    assert validator.validate_schema(
+        "SELECT Name FROM Customers", SCHEMA
+    ) is True
+    assert validator.validate_schema(
+        'SELECT "Name" FROM customers', SCHEMA
+    ) is False
+    assert validator.validate_schema(
+        "WITH MyCte AS (SELECT customer_id FROM orders) "
+        "SELECT m.customer_id FROM mycte m",
+        SCHEMA,
+    ) is True
+
+    mixed_schema = {
+        "columns": [
+            ("MixedTable", "MixedCol", "text", "NO", None, 1),
+        ]
+    }
+    assert validator.validate_schema(
+        'SELECT "MixedCol" FROM "MixedTable"', mixed_schema
+    ) is True
+    assert validator.validate_schema(
+        "SELECT MixedCol FROM MixedTable", mixed_schema
+    ) is False
+
+
+def test_schema_validates_schema_qualifiers_and_configured_schema(validator):
+    assert validator.validate_schema(
+        "SELECT * FROM public.orders", SCHEMA
+    ) is True
+    assert validator.validate_schema(
+        "SELECT * FROM PUBLIC.ORDERS", SCHEMA
+    ) is True
+    assert validator.validate_schema(
+        "SELECT * FROM pg_catalog.orders", SCHEMA
+    ) is False
+    assert validator.validate_schema(
+        "SELECT * FROM other_schema.orders", SCHEMA
+    ) is False
+    assert validator.validate_schema(
+        "SELECT * FROM db.public.orders", SCHEMA
+    ) is False
+
+    custom_schema = {
+        "schema": "analytics",
+        "columns": SCHEMA["columns"],
+    }
+    assert validator.validate_schema(
+        "SELECT * FROM analytics.orders", custom_schema
+    ) is True
+    assert validator.validate_schema(
+        "SELECT * FROM public.orders", custom_schema
+    ) is False
+
+
+def test_schema_inspector_uses_configured_schema_parameter():
+    db = MagicMock()
+    connection = db.connect.return_value.__enter__.return_value
+    cursor = connection.cursor.return_value.__enter__.return_value
+    cursor.fetchall.return_value = []
+
+    inspector = DatabaseSchemaInspector(db, schema_name="analytics")
+    schema = inspector.get_schema()
+
+    assert schema["schema"] == "analytics"
+    assert all(
+        call.args[1] == ("analytics",)
+        for call in cursor.execute.call_args_list
+    )
+
+
+def test_schema_handles_cte_aliases_column_lists_and_projections(validator):
+    assert validator.validate_schema(
+        "WITH o AS (SELECT customer_id, total AS order_total FROM orders) "
+        "SELECT o.customer_id, o.order_total FROM o",
+        SCHEMA,
+    ) is True
+    assert validator.validate_schema(
+        "WITH o AS (SELECT customer_id, total AS order_total FROM orders) "
+        "SELECT o.total FROM o",
+        SCHEMA,
+    ) is False
+
+    assert validator.validate_schema(
+        'WITH o(cid, "OrderTotal") AS (SELECT customer_id, total FROM orders) '
+        'SELECT o.cid, o."OrderTotal" FROM o',
+        SCHEMA,
+    ) is True
+    assert validator.validate_schema(
+        'WITH o(cid, "OrderTotal") AS (SELECT customer_id, total FROM orders) '
+        "SELECT o.customer_id FROM o",
+        SCHEMA,
+    ) is False
+    assert validator.validate_schema(
+        'WITH o(cid, "OrderTotal") AS (SELECT customer_id, total FROM orders) '
+        "SELECT o.ordertotal FROM o",
+        SCHEMA,
+    ) is False
+
+    assert validator.validate_schema(
+        "WITH unused_cte AS (SELECT customer_id FROM orders) "
+        "SELECT unused_cte.customer_id FROM orders",
+        SCHEMA,
+    ) is False
+    assert validator.validate_schema(
+        "WITH o AS (SELECT * FROM orders) SELECT o.customer_id, o.total FROM o",
+        SCHEMA,
+    ) is True
+    assert validator.validate_schema(
+        'SELECT "D".total_amt FROM '
+        '(SELECT total AS total_amt FROM orders) AS "D"',
+        SCHEMA,
+    ) is True
+    assert validator.validate_schema(
+        'SELECT d.total_amt FROM '
+        '(SELECT total AS total_amt FROM orders) AS "D"',
+        SCHEMA,
+    ) is False
+
+
+def test_schema_rejects_disallowed_system_schemas(validator):
+    for sql in (
+        "SELECT * FROM pg_catalog.pg_tables",
+        "SELECT * FROM pg_catalog.orders",
+        "SELECT * FROM information_schema.columns",
+        "SELECT * FROM pg_toast.orders",
+        "SELECT * FROM pg_temp.orders",
+        "SELECT * FROM pg_temp_3.orders",
+    ):
+        assert validator.validate_schema(sql, SCHEMA) is False
+
+    misconfigured_schema = {
+        "schemas": ["public", "pg_catalog", "information_schema"],
+        "columns": SCHEMA["columns"],
+    }
+    assert validator.validate_schema(
+        "SELECT * FROM pg_catalog.orders", misconfigured_schema
+    ) is False
+    assert validator.validate_schema(
+        "SELECT * FROM information_schema.orders", misconfigured_schema
+    ) is False
+    assert validator.validate_schema(
+        "SELECT c.name, o.total FROM public.customers c "
+        "JOIN public.orders o ON c.customer_id = o.customer_id",
+        misconfigured_schema,
+    ) is True

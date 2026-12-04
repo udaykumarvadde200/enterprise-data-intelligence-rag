@@ -1,3 +1,5 @@
+import re
+
 import sqlglot
 from sqlglot import exp
 
@@ -7,6 +9,27 @@ from app.llm.ollama_client import OllamaClient
 class SQLGenerator:
     def __init__(self, llm: OllamaClient):
         self.llm = llm
+
+    @staticmethod
+    def _strip_markdown_fences(sql: str) -> str:
+        """Unwrap a single top-level markdown SQL code fence if present."""
+        stripped = sql.strip()
+        match = re.fullmatch(
+            r"```(?:sql|postgresql|postgres)?[ \t]*\r?\n(.*?)\r?\n```",
+            stripped,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+        if match and "```" not in match.group(1):
+            return match.group(1).strip()
+        return stripped
+
+    @staticmethod
+    def _identifier_name(node: exp.Identifier | str | None) -> str:
+        if node is None:
+            return ""
+        if isinstance(node, exp.Identifier):
+            return node.this if node.quoted else node.this.lower()
+        return str(node).lower()
 
     def generate(
         self,
@@ -38,7 +61,7 @@ USER QUESTION:
 {question}
 """
 
-        sql = self.llm.invoke(prompt).strip()
+        sql = self._strip_markdown_fences(self.llm.invoke(prompt))
 
         if resolved_customer_id is not None:
             sql = self._enforce_customer_id(
@@ -69,7 +92,7 @@ USER QUESTION:
                 source
                 for source in outer_sources
                 if isinstance(source, exp.Table)
-                and source.name == "orders"
+                and self._identifier_name(source.this) == "orders"
             ),
             None,
         )

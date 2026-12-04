@@ -76,11 +76,15 @@ class CrossEncoderReranker:
 
             with self.torch.inference_mode():
                 output = self.model(**encoded)
-                logits = output.logits.squeeze(-1)
+                logits = output.logits
 
-            scores.extend(
-                logits.detach().float().cpu().tolist()
+            if getattr(logits, "ndim", 0) > 1 and logits.shape[-1] == 1:
+                logits = logits.squeeze(-1)
+
+            batch_scores = (
+                logits.detach().float().cpu().reshape(-1).tolist()
             )
+            scores.extend(float(score) for score in batch_scores)
 
         return scores
 
@@ -105,14 +109,13 @@ class CrossEncoderReranker:
             )
 
         ranked = sorted(
-            zip(documents, scores),
-            key=lambda item: item[1],
-            reverse=True,
+            enumerate(zip(documents, scores)),
+            key=lambda item: (-float(item[1][1]), item[0]),
         )
 
         results = []
 
-        for document, score in ranked[:top_k]:
+        for _index, (document, score) in ranked[:top_k]:
             metadata = dict(document.metadata)
             metadata["rerank_score"] = float(score)
 

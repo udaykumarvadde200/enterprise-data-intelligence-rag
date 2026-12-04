@@ -84,3 +84,33 @@ def test_zero_alternatives_does_not_call_llm():
 
     assert generator.generate("Original query") == ["Original query"]
     llm.invoke.assert_not_called()
+
+
+def test_preserves_years_and_numeric_query_prefixes():
+    llm = MagicMock()
+    llm.invoke.return_value = (
+        "2026 leave policy\n"
+        "401k matching rules\n"
+        "100% remote work policy\n"
+        "1. 2025 security audit\n"
+        "10. 2024 compliance update\n"
+        "3.5% bonus cap\n"
+        "1.Bonus rules"
+    )
+    generator = MultiQueryGenerator(
+        llm_client=llm,
+        max_alternatives=7,
+    )
+
+    result = generator.generate("Leave policy")
+
+    assert result == [
+        "Leave policy",
+        "2026 leave policy",
+        "401k matching rules",
+        "100% remote work policy",
+        "2025 security audit",
+        "2024 compliance update",
+        "3.5% bonus cap",
+        "Bonus rules",
+    ]

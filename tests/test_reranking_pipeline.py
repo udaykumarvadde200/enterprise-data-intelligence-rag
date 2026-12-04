@@ -1,9 +1,13 @@
+from types import SimpleNamespace
+
 import pytest
+import torch
 from langchain_core.documents import Document
 
 from app.rag.context_filter import ContextFilter
+from app.rag.ollama_reranker import OllamaRelevanceReranker
 from app.rag.reranker import CrossEncoderReranker
-from app.rag.retrieval_pipeline import RetrievalPipeline
+from app.rag.retrieval_pipeline import DocumentReranker, RetrievalPipeline
 
 
 def doc(text, source="policy.txt"):
@@ -167,3 +171,149 @@ def test_pipeline_rejects_empty_query():
 
     with pytest.raises(ValueError, match="Query must not be empty"):
         pipeline.search("  ")
+
+
+class FakeTokenizer:
+    def __call__(self, queries, texts, **kwargs):
+        return {
+            "input_ids": torch.zeros((len(texts), 4), dtype=torch.long),
+            "attention_mask": torch.ones((len(texts), 4), dtype=torch.long),
+        }
+
+
+class FakeBatchTorchModel:
+    def __init__(self, score_fn):
+        self.score_fn = score_fn
+
+    def __call__(self, **encoded):
+        return SimpleNamespace(logits=self.score_fn(encoded["input_ids"].shape[0]))
+
+
+def make_torch_reranker(score_fn):
+    reranker = CrossEncoderReranker(model=FakeBatchTorchModel(score_fn))
+    reranker.torch = torch
+    reranker.device = "cpu"
+    reranker.tokenizer = FakeTokenizer()
+    return reranker
+
+
+def test_torch_reranker_handles_zero_candidates():
+    reranker = make_torch_reranker(lambda _batch_size: torch.tensor([]))
+
+    assert reranker.rerank("query", [], top_k=5) == []
+
+
+@pytest.mark.parametrize(
+    "logit_tensor",
+    [
+        torch.tensor([[2.5]]),
+        torch.tensor([2.5]),
+        torch.tensor(2.5),
+    ],
+)
+def test_torch_reranker_handles_single_candidate_logit_shapes(logit_tensor):
+    reranker = make_torch_reranker(lambda _batch_size: logit_tensor)
+
+    results = reranker.rerank("query", [doc("Only doc")], top_k=5)
+
+    assert len(results) == 1
+    assert results[0].page_content == "Only doc"
+    assert results[0].metadata["rerank_score"] == pytest.approx(2.5)
+
+
+def test_torch_reranker_handles_multiple_batches_with_single_item_tail():
+    seen_scores = iter([float(i) for i in range(9)])
+    reranker = make_torch_reranker(
+        lambda n: torch.tensor([[next(seen_scores)] for _ in range(n)])
+    )
+    documents = [doc(f"Doc {i}", source=f"doc_{i}.txt") for i in range(9)]
+
+    results = reranker.rerank("query", documents, top_k=9)
+
+    assert [d.page_content for d in results] == [f"Doc {i}" for i in range(8, -1, -1)]
+    assert [d.metadata["source"] for d in results] == [
+        f"doc_{i}.txt" for i in range(8, -1, -1)
+    ]
+    assert [d.metadata["rerank_score"] for d in results] == [
+        pytest.approx(float(i)) for i in range(8, -1, -1)
+    ]
+
+
+def test_reranker_preserves_input_order_on_tied_scores():
+    class TiedModel:
+        def predict(self, pairs):
+            return [0.5, 0.9, 0.5]
+
+    reranker = CrossEncoderReranker(model=TiedModel())
+    documents = [doc("First"), doc("Second"), doc("Third")]
+
+    results = reranker.rerank("query", documents, top_k=3)
+
+    assert [d.page_content for d in results] == ["Second", "First", "Third"]
+
+
+def test_rerankers_implement_shared_protocol():
+    cross = CrossEncoderReranker(model=FakeCrossEncoder())
+    ollama = OllamaRelevanceReranker(model=SimpleNamespace(invoke=lambda p: None))
+
+    assert isinstance(cross, DocumentReranker)
+    assert isinstance(ollama, DocumentReranker)
+
+
+def test_torch_reranker_preserves_score_and_document_association_across_batches():
+    score_by_text = {
+        "Doc 0": 0.1,
+        "Doc 1": 9.5,
+        "Doc 2": -2.0,
+        "Doc 3": 4.2,
+        "Doc 4": 0.5,
+        "Doc 5": 8.1,
+        "Doc 6": 3.3,
+        "Doc 7": -1.0,
+        "Doc 8": 6.0,
+        "Doc 9": 9.9,
+        "Doc 10": 2.2,
+        "Doc 11": 5.4,
+        "Doc 12": -3.5,
+        "Doc 13": 7.7,
+        "Doc 14": 1.1,
+        "Doc 15": 8.8,
+        "Doc 16": 7.4,
+    }
+    batched_inputs = []
+
+    class MappingTokenizer:
+        def __call__(self, queries, texts, **kwargs):
+            batched_inputs.append(list(texts))
+            batch_scores = torch.tensor(
+                [[score_by_text[text]] for text in texts],
+                dtype=torch.float32,
+            )
+            return {"batch_scores": batch_scores}
+
+    class MappingModel:
+        def __call__(self, **encoded):
+            return SimpleNamespace(logits=encoded["batch_scores"])
+
+    reranker = CrossEncoderReranker(model=MappingModel())
+    reranker.torch = torch
+    reranker.device = "cpu"
+    reranker.tokenizer = MappingTokenizer()
+
+    documents = [doc(f"Doc {i}", source=f"src_{i}.txt") for i in range(17)]
+    results = reranker.rerank("query", documents, top_k=5)
+
+    assert [len(batch) for batch in batched_inputs] == [8, 8, 1]
+    assert [item.page_content for item in results] == [
+        "Doc 9",
+        "Doc 1",
+        "Doc 15",
+        "Doc 5",
+        "Doc 13",
+    ]
+    for item in results:
+        idx = item.page_content.split()[1]
+        assert item.metadata["source"] == f"src_{idx}.txt"
+        assert item.metadata["rerank_score"] == pytest.approx(
+            score_by_text[item.page_content]
+        )

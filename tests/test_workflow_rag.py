@@ -1,7 +1,11 @@
 ﻿
 from types import SimpleNamespace
 
+import pytest
+from langchain_core.documents import Document
+
 from app.graph.workflow import EnterpriseWorkflow
+from tests.test_vector_store import FakeEmbeddings
 
 
 class FakeRAGService:
@@ -81,3 +85,88 @@ def test_empty_question_returns_validation_message(monkeypatch):
 
     assert result["answer"] == "Please enter a question."
     assert result["error"] == "Empty question."
+
+
+def test_workflow_chroma_sync_handles_updates_deletes_and_failed_scan(tmp_path, monkeypatch):
+    class FakeCrossEncoder:
+        def rerank(self, query, documents, top_k=5):
+            return [
+                Document(
+                    page_content=doc.page_content,
+                    metadata={**doc.metadata, "rerank_score": 1.0},
+                )
+                for doc in documents[:top_k]
+            ]
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "app.rag.vector_store.OllamaEmbeddings",
+        lambda **kwargs: FakeEmbeddings(),
+    )
+    monkeypatch.setattr(
+        "app.graph.workflow.CrossEncoderReranker",
+        lambda **kwargs: FakeCrossEncoder(),
+    )
+    monkeypatch.setattr("app.graph.workflow.OllamaClient", lambda **kwargs: object())
+
+    docs_dir = tmp_path / "data" / "documents"
+    (docs_dir / "hr").mkdir(parents=True)
+    (docs_dir / "policy.txt").write_text("Initial policy text.", encoding="utf-8")
+    (docs_dir / "hr" / "leave.txt").write_text("Annual leave is 20 days.", encoding="utf-8")
+
+    workflow = EnterpriseWorkflow()
+    first_service = workflow._get_rag_service()
+    vector_store = first_service.retrieval_pipeline.hybrid_retriever.vector_store
+
+    stored = vector_store.store.get(include=["metadatas"])
+    assert {meta["source"] for meta in stored["metadatas"]} == {
+        "policy.txt",
+        "hr/leave.txt",
+    }
+
+    # Delete policy.txt, leave hr/leave.txt unchanged, add new.txt.
+    (docs_dir / "policy.txt").unlink()
+    (docs_dir / "new.txt").write_text("New security guidelines.", encoding="utf-8")
+    workflow.refresh_documents()
+
+    second_service = workflow._get_rag_service()
+    stored_after = second_service.retrieval_pipeline.hybrid_retriever.vector_store.store.get(
+        include=["metadatas"]
+    )
+    assert {meta["source"] for meta in stored_after["metadatas"]} == {
+        "hr/leave.txt",
+        "new.txt",
+    }
+
+    # Failed scan (empty unreadable txt) must not clear existing Chroma vectors.
+    (docs_dir / "broken.txt").write_text("", encoding="utf-8")
+    workflow.refresh_documents()
+    with pytest.raises(ValueError, match="No extractable text"):
+        workflow._get_rag_service()
+
+    stored_after_fail = (
+        second_service.retrieval_pipeline.hybrid_retriever.vector_store.store.get(
+            include=["metadatas"]
+        )
+    )
+    assert {meta["source"] for meta in stored_after_fail["metadatas"]} == {
+        "hr/leave.txt",
+        "new.txt",
+    }
+
+    # Empty directory scan must not clear existing Chroma vectors either.
+    for file_path in list(docs_dir.rglob("*.txt")):
+        file_path.unlink()
+    workflow.refresh_documents()
+    with pytest.raises(FileNotFoundError, match="No supported documents"):
+        workflow._get_rag_service()
+
+    stored_after_empty = (
+        second_service.retrieval_pipeline.hybrid_retriever.vector_store.store.get(
+            include=["metadatas"]
+        )
+    )
+    assert {meta["source"] for meta in stored_after_empty["metadatas"]} == {
+        "hr/leave.txt",
+        "new.txt",
+    }

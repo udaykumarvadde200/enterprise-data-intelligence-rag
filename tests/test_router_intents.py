@@ -44,3 +44,25 @@ def test_unknown_question_still_routes_to_general():
     assert QueryRouter().route(
         "Can you explain why the sky is blue?"
     ) == "general"
+
+
+def test_plural_and_singular_document_variants_route_to_rag():
+    router = QueryRouter()
+    for question in (
+        "What are the current risks?",
+        "Summarize the uploaded files",
+        "Explain the guideline",
+        "What do the documents say about leave?",
+        "What are the target completion dates?",
+        "What is in the reports?",
+    ):
+        assert router.route(question) == "rag"
+
+
+def test_plural_hybrid_variants_route_to_hybrid():
+    router = QueryRouter()
+    for question in (
+        "According to the documents, how many orders were placed?",
+        "Compare the policies with the database",
+    ):
+        assert router.route(question) == "hybrid"
