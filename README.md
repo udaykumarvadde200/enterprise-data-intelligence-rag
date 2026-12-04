@@ -137,7 +137,7 @@ Top `candidate_k=10` fused chunks advance to reranking.
 ## 13. Short-Term and Long-Term Memory
 
 - **Short-term:** Per-thread conversation turns stored in LangGraph's in-memory `MemorySaver` (`history` capped at recent turns for follow-up rewriting and general chat context).
-- **Long-term (`app_internal.long_term_memories`):** User-scoped key-value memories stored in PostgreSQL (`user_id`, `memory_key`, `memory_value`, `created_at`, `updated_at`), isolated from NL-to-SQL inside `app_internal` and migrated safely from legacy `public.long_term_memories` via [002_move_long_term_memories_to_app_internal.sql](file:///C:/Users/uday2/Downloads/enterprise-data-intelligence-rag-main/enterprise-data-intelligence-rag-main/db/migrations/002_move_long_term_memories_to_app_internal.sql).
+- **Long-term (`app_internal.long_term_memories`):** User-scoped key-value memories stored in PostgreSQL (`user_id`, `memory_key`, `memory_value`, `created_at`, `updated_at`), isolated from NL-to-SQL inside `app_internal` and migrated safely from legacy `public.long_term_memories` via [002_move_long_term_memories_to_app_internal.sql](db/migrations/002_move_long_term_memories_to_app_internal.sql).
 
 ## 14. Evaluation Methodology
 
@@ -214,7 +214,7 @@ ollama pull nomic-embed-text
 
 ## 17. Environment Variables
 
-All required variables are documented in [`.env.example`](file:///C:/Users/uday2/Downloads/enterprise-data-intelligence-rag-main/enterprise-data-intelligence-rag-main/.env.example):
+All required variables are documented in [.env.example](.env.example):
 
 | Variable | Purpose | Default / Example |
 |---|---|---|
