@@ -1,0 +1,138 @@
+{
+  "dataset_version": "2.0.0",
+  "description": "Versioned multi-section enterprise knowledge corpus for stage-by-stage retrieval benchmarking.",
+  "documents": [
+    {
+      "doc_id": "sec_access_control",
+      "title": "Enterprise Access Control Policy (POL-SEC-402)",
+      "domain": "security",
+      "content": "Section 1: Scope and Access Governance (POL-SEC-402)\nThis Enterprise Access Control Policy applies to all full-time employees, contractors, and automated service accounts accessing internal systems, production databases, and customer portals. Access is granted strictly on a least-privilege and role-based access control (RBAC) basis, reviewed quarterly by system owners.\n\nSection 2: Privileged Sessions and Error Diagnostics\nAdministrative access to production PostgreSQL clusters requires hardware FIDO2 authentication, a temporary bastion session capped at 4 hours, and ticket linkage in the change-management ledger. Repeated invalid privilege escalations trigger diagnostic code ERR-AUTH-719 and lock the account for 30 minutes pending Security Operations clearance.\n\nSection 3: Quarterly Recertification and Offboarding\nDepartment managers must recertify direct reports' entitlements every 90 days. Upon employee separation, Identity and Access Management revokes single sign-on tokens within 15 minutes and disables API keys immediately."
+    },
+    {
+      "doc_id": "sec_data_classification",
+      "title": "Data Classification and Handling Standard (POL-SEC-415)",
+      "domain": "security",
+      "content": "Section 1: Four-Tier Classification Taxonomy (POL-SEC-415)\nAll enterprise artifacts must be tagged under one of four tiers: Public, Internal, Confidential, or Restricted. Customer payment identifiers, tax records, and personal health fields fall under Restricted data and require AES-256 encryption at rest plus TLS 1.3 in transit.\n\nSection 2: External Sharing and Export Rules\nConfidential and Restricted datasets must never be exported to personal cloud storage, unencrypted USB drives, or external generative AI tools. Approved vendor transfers require a signed Data Processing Addendum and time-bounded signed URLs expiring within 24 hours.\n\nSection 3: Masking in Analytics and QA\nNon-production staging databases must replace Restricted fields with deterministic synthetic tokens before engineering teams run integration tests or schema migrations."
+    },
+    {
+      "doc_id": "sec_mfa_recovery",
+      "title": "Identity Authentication and Credential Recovery Runbook",
+      "domain": "security",
+      "content": "Section 1: Multi-Factor Enrollment Requirements\nEvery corporate identity account must enroll two independent authentication factors: a primary hardware security key or mobile authenticator app, plus a secondary registered device kept off the primary laptop.\n\nSection 2: Lost Authenticator and Backup Verification Codes\nWhen an employee misplaces or damages their two-factor token, they must initiate self-service recovery using single-use 12-character emergency backup codes issued during onboarding, or verify identity via a live video call with the IT Service Desk referencing employee badge ID and manager confirmation.\n\nSection 3: Temporary Bypass Token Limits\nIT Service Desk operators may issue one temporary hardware-reset pass valid for at most 6 hours. Issuing a temporary bypass logs alert code IAM-BYPASS-09 and mandates re-enrollment before the next login."
+    },
+    {
+      "doc_id": "sec_endpoint_compliance",
+      "title": "Corporate Endpoint and Device Security Standard",
+      "domain": "security",
+      "content": "Section 1: Managed Device Baseline\nCorporate laptops and mobile workstations must run full-disk encryption (BitLocker on Windows, FileVault on macOS), maintain automatic OS security patching within 7 days of release, and keep endpoint detection and response (EDR) agents active at all times. Hardware screen locks must activate automatically after 5 minutes of inactivity.\n\nSection 2: Non-Compliant Device Quarantine\nDevices missing critical security patches for more than 14 days, running outdated antivirus signatures, or disabling local firewall policies are automatically moved into the restricted quarantine VLAN, blocking access to production repositories, build pipelines, and customer databases.\n\nSection 3: BYOD and Personal Workstation Restrictions\nUnmanaged personal computers may access corporate email only via isolated browser webmail and are strictly prohibited from downloading source code, policy exports, or customer CSV files."
+    },
+    {
+      "doc_id": "ops_incident_response",
+      "title": "Security and Production Incident Response Playbook (INC-PLAY-201)",
+      "domain": "operations",
+      "content": "Section 1: Severity Classification (INC-PLAY-201)\nIncidents are classified from SEV-1 (critical customer-facing outage or suspected data exposure) to SEV-4 (minor non-urgent defect). SEV-1 events activate bridge code INC-SEV1-15M, requiring initial Incident Commander acknowledgment within 15 minutes and customer status updates every 30 minutes.\n\nSection 2: Containment and CISO Escalation\nAny suspected unauthorized credential use, data exfiltration, or privilege compromise must be escalated immediately to CISO-TIER-3 on-call security leadership within 20 minutes of detection. Engineers must preserve volatile logs and memory snapshots before restarting affected hosts.\n\nSection 3: Post-Incident Review and Corrective Actions\nEvery SEV-1 and SEV-2 incident requires a blameless postmortem published within 5 business days containing root cause timelines, affected customer counts, and tracked remediation owners."
+    },
+    {
+      "doc_id": "ops_platform_sla",
+      "title": "Enterprise Platform Service Level Agreement (SLA-PLAT-9995)",
+      "domain": "operations",
+      "content": "Section 1: Service Availability Tiers (SLA-PLAT-9995)\nEnterprise customers subscribe under either TIER-PLAT-SILVER (99.90% monthly uptime commitment) or TIER-PLAT-GOLD (99.95% monthly uptime commitment). Scheduled Sunday maintenance windows announced at least 72 hours in advance are excluded from downtime calculations.\n\nSection 2: Downtime Billing Compensation and Service Credits\nIf monthly availability for TIER-PLAT-GOLD drops below 99.95% but stays at or above 99.00%, the customer is eligible for a 15% monthly invoice credit. Availability dropping below 99.00% triggers a 30% monthly invoice credit upon written claim submitted within 30 days of month-end.\n\nSection 3: Maximum Credit Cap and Exclusions\nCumulative service credits in any billing cycle cannot exceed 35% of that month's recurring platform fee, apply solely against future invoices, and exclude outages caused by customer-supplied scripts."
+    },
+    {
+      "doc_id": "ops_disaster_recovery",
+      "title": "Business Continuity and Disaster Recovery Plan",
+      "domain": "operations",
+      "content": "Section 1: Database Recovery Objectives\nCore transactional PostgreSQL databases maintain synchronous standby replication across availability zones with a Recovery Point Objective (RPO) of 5 minutes and a Recovery Time Objective (RTO) of 30 minutes. Automated health monitors verify replication lag every 15 seconds.\n\nSection 2: Vector Index and Document Store Backup\nEnterprise document repositories and Chroma vector persistence snapshots are backed up hourly to immutable regional object storage with cross-region replication and retained for 35 days to guard against accidental corruption or deletion.\n\nSection 3: Quarterly Failover Drills and Verification\nPlatform Reliability conducts live failover validation exercises once every quarter under protocol DR-TEST-QTR, verifying read-only replica promotion, DNS cutover, and full API restoration under 30 minutes."
+    },
+    {
+      "doc_id": "hr_leave_policy",
+      "title": "Employee Paid Time Off and Leave Policy",
+      "domain": "hr",
+      "content": "Section 1: Annual Paid Leave Entitlement\nFull-time employees accrue 22 business days of paid annual vacation leave per calendar year, credited monthly on a pro-rata basis. Up to 5 unused vacation days may carry forward into the first quarter of the following year, while excess balances expire March 31.\n\nSection 2: Sick, Parental, and Bereavement Leave\nEmployees receive 10 paid sick days annually; absences exceeding 3 consecutive workdays require a medical practitioner certificate uploaded to the HR portal. Primary caregivers are eligible for 16 weeks of paid parental leave and up to 5 days of bereavement leave.\n\nSection 3: Approval Workflow and Peak Freeze Windows\nEmployees must submit planned time-off requests in the HR portal at least 10 business days before departure for manager approval. Finance and Customer Support teams observe a blackout period during the final 5 business days of fiscal quarter close."
+    },
+    {
+      "doc_id": "hr_remote_work",
+      "title": "Hybrid and Remote Work Guidelines",
+      "domain": "hr",
+      "content": "Section 1: Hybrid Schedule and Core Collaboration Hours\nEngineering and Product staff follow a hybrid schedule of 3 in-office days (Tuesday through Thursday) and 2 remote days, maintaining core synchronous overlap between 10:30 AM and 4:00 PM local office time for team design reviews and standups.\n\nSection 2: Home Workstation Equipment Allowance\nNewly hired remote-eligible employees receive a one-time home office setup stipend of INR 35,000 (code HR-WFH-35K) covering an ergonomic chair, external monitor, surge protector, and noise-canceling headset, reimbursed against valid GST tax invoices.\n\nSection 3: Travel and International Remote Work\nWorking remotely from outside the employee's country of employment requires prior written approval from HR Compliance and Tax Legal at least 21 days in advance and is capped at 15 business days per calendar year."
+    },
+    {
+      "doc_id": "hr_expense_reimbursement",
+      "title": "Corporate Travel and Expense Reimbursement Policy",
+      "domain": "hr",
+      "content": "Section 1: Submission Deadlines and Receipt Thresholds\nBusiness travel, client meals, and conference expenses must be submitted in the Expense Portal within 30 calendar days of the transaction date with project cost-center tags attached. Itemized tax receipts are mandatory for any single charge exceeding INR 1,500.\n\nSection 2: Lodging and Per-Diem Allowances\nDomestic hotel stays are capped at INR 9,500 per night in Tier-1 metro cities (Bengaluru, Mumbai, Delhi, Hyderabad) and INR 6,500 per night in Tier-2 cities, with daily meal allowances capped at INR 2,000 per traveler without exceptions.\n\nSection 3: Non-Reimbursable Items and Audit Sampling\nPersonal entertainment, airline seat upgrades without VP approval, traffic fines, and alcohol-only receipts are ineligible for reimbursement. Finance audits 15% of expense claims monthly."
+    },
+    {
+      "doc_id": "hr_onboarding_checklist",
+      "title": "New Hire Security and Systems Onboarding Guide",
+      "domain": "hr",
+      "content": "Section 1: Pre-Start Provisioning and Access Setup\nHiring managers submit role templates in the IT portal at least 5 business days before the candidate's start date so IT provisions corporate email, SSO directory groups, hardware keys, and managed laptops prior to Day-1 orientation.\n\nSection 2: Mandatory First-Week Compliance Training\nAll new hires must complete Security Awareness Training (module SEC-101), the Data Classification Quiz, and Workplace Harassment Prevention within their first 10 business days. Failure to complete SEC-101 by day 14 automatically suspends non-essential SaaS and repository access.\n\nSection 3: Buddy Assignment and 30-60-90 Readiness Check-ins\nEvery new engineer is paired with an experienced onboarding mentor and completes a formal 30-day environment readiness review with their hiring manager."
+    },
+    {
+      "doc_id": "fin_refund_policy",
+      "title": "Enterprise Customer Refund and Cancellation Policy",
+      "domain": "finance",
+      "content": "Section 1: Standard Hardware and Software Refund Window\nEnterprise orders may be canceled for a full refund within 14 calendar days of invoice activation provided platform usage has not exceeded 10% of contracted API quota or hardware seals remain unbroken upon warehouse inspection.\n\nSection 2: Enterprise Multi-Year Contract Proration\nAnnual and multi-year enterprise subscriptions canceled after the 14-day window are non-refundable except in cases of documented uncured material breach exceeding 30 calendar days after formal written notice to Vendor Legal.\n\nSection 3: Refund Processing and Executive Sign-off\nApproved refunds above INR 2,50,000 require dual sign-off from both the Finance Controller and VP of Sales Operations and are settled via the original payment rail within 10 business days of final approval."
+    },
+    {
+      "doc_id": "fin_procurement_approval",
+      "title": "Vendor Procurement and Purchase Order Authorization Matrix",
+      "domain": "finance",
+      "content": "Section 1: Purchase Requisition Thresholds\nAll software subscriptions, cloud infrastructure purchases, and external consulting contracts require an approved Purchase Order (PO) prior to vendor signature or auto-renewal. Department Heads are authorized to approve purchases up to INR 5,00,000.\n\nSection 2: Executive and CFO Approval Tiers\nPurchases between INR 5,00,001 and INR 25,00,000 require VP Finance review plus Information Security vendor intake risk scoring. Commitments exceeding INR 25,00,000 require explicit CFO counter-signature and at least three competitive vendor quotes.\n\nSection 3: Emergency Outage Spend Exception\nUrgent production outage remediation spend up to INR 2,00,000 may be authorized verbally by the VP Engineering and reconciled with a formal PO in the procurement system within 48 hours."
+    },
+    {
+      "doc_id": "legal_vendor_dpa",
+      "title": "Third-Party Vendor Data Processing Addendum Standard",
+      "domain": "legal",
+      "content": "Section 1: Mandatory Privacy and Subprocessor Clauses\nEvery external vendor processing employee or customer personal data must execute the standard Data Processing Addendum (DPA-STD-2025) specifying strict processing purpose limits, subprocessor change notification (30 days prior written notice), and security breach notification within 24 hours of confirmation.\n\nSection 2: Cross-Border Transfer Safeguards\nCross-border data transfers outside primary hosting regions require executed Standard Contractual Clauses (SCCs) and annual SOC 2 Type II or ISO 27001 attestation verification by Legal Compliance before production onboarding.\n\nSection 3: Termination Data Deletion and Certification\nUpon contract termination or expiration, vendors must permanently purge all enterprise data copies and backups and provide signed written destruction certificates within 30 calendar days."
+    },
+    {
+      "doc_id": "legal_retention_schedule",
+      "title": "Enterprise Records and Audit Log Retention Schedule (RET-FIN-7Y)",
+      "domain": "legal",
+      "content": "Section 1: Financial and Tax Record Retention (RET-FIN-7Y)\nStatutory tax filings, customer order ledgers, purchase invoices, vendor POs, and refund authorizations must be retained in immutable WORM storage for 7 years from fiscal year close to satisfy corporate audit and tax compliance mandates.\n\nSection 2: Operational Logs and Chat Memory Retention\nAPI gateway access logs and PostgreSQL read-only audit trails are preserved for 365 days online and 3 years in encrypted cold archive. User conversational long-term memories remain stored until explicit user deletion request or account deprovisioning.\n\nSection 3: Legal Hold Override Protocol\nActive litigation or regulatory hold notices issued by General Counsel immediately freeze automated purge schedules across all affected documents, email archives, and database records."
+    },
+    {
+      "doc_id": "proj_apollo_brief",
+      "title": "Project Apollo Enterprise Delivery Brief",
+      "domain": "projects",
+      "content": "Section 1: Project Apollo Executive Overview\nProject Apollo Enterprise is the company's flagship regional analytics rollout based in Hyderabad, led by Project Manager Priya Sharma. Current status is In Progress with a target completion date of 30 December 2026 and an identified delivery risk around delayed completion of the automated reporting module.\n\nSection 2: Infrastructure Tier and Escalation Mapping\nProject Apollo production telemetry and customer order dashboards are provisioned under service tier TIER-PLAT-GOLD, requiring automated health checks every 60 seconds, redundant standby PostgreSQL replicas, and strict change freezes ahead of quarterly milestones.\n\nSection 3: Stakeholder Cadence and Budget Controls\nWeekly steering reviews occur every Wednesday at 11:00 AM IST with Engineering Lead Vikram Rao, QA Lead Meera Nair, and Enterprise Support Leadership."
+    },
+    {
+      "doc_id": "proj_apollo_mirror",
+      "title": "Project Apollo Steering Committee Summary Digest",
+      "domain": "projects",
+      "content": "Section 1: Project Apollo Executive Overview\nProject Apollo Enterprise is the company's flagship regional analytics rollout based in Hyderabad, led by Project Manager Priya Sharma. Current status is In Progress with a target completion date of 30 December 2026 and an identified delivery risk around delayed completion of the automated reporting module.\n\nSection 2: Steering Committee Action Tracker\nAction items from the October steering review include finalizing regional UAT sign-off criteria with Hyderabad enterprise customers, onboarding two additional QA analysts for regression automation, scheduling customer beta walkthroughs in Hyderabad, and publishing weekly risk burn-down charts to executive sponsors.\n\nSection 3: Milestone Sign-off Dependencies\nFinal production rollout requires UAT sign-off from Product Operations, load testing under 500 concurrent dashboard sessions, and Security Operations clearance."
+    },
+    {
+      "doc_id": "proj_orion_migration",
+      "title": "Project Orion PostgreSQL and Vector Storage Migration Brief",
+      "domain": "projects",
+      "content": "Section 1: Project Orion Scope and Leadership\nProject Orion modernizes legacy analytical warehouses into PostgreSQL 16 and local ChromaDB vector collections in Bengaluru, led by Project Manager Arjun Nair with a target production cutover date of 15 November 2026 across all regional business units.\n\nSection 2: Deployment Gates and Cutover Verification\nAll Orion production schema cutovers must pass deployment gate GATE-PROD-48H and complete automated dual-write reconciliation checks showing zero row variance across customer and order tables prior to read-traffic cutover.\n\nSection 3: Current Risk Register and Mitigations\nThe primary risk for Project Orion is legacy CSV encoding drift in regional branch exports, mitigated through mandatory UTF-8-SIG normalization and automated schema validation prior to bulk ingestion."
+    },
+    {
+      "doc_id": "support_escalation_tiers",
+      "title": "Customer Support Escalation and Triage Matrix",
+      "domain": "operations",
+      "content": "Section 1: Three-Tier Support Structure and Response Windows\nTier-1 Support handles password resets, invoice copies, user account unlocks, and general onboarding inquiries within 4 business hours. Tier-2 Technical Specialists investigate API error codes, SQL report discrepancies, webhook retry failures, and integration logs within 2 business hours.\n\nSection 2: Escalation to Engineering and Incident Bridge\nAny customer outage affecting multiple enterprise accounts or blocking order processing is escalated immediately from Tier-2 Technical Specialists to Tier-3 On-Call Engineering under SEV-1 playbook INC-SEV1-15M.\n\nSection 3: Dedicated Strategic Account Escalation\nNamed strategic accounts receive a dedicated Technical Account Manager (TAM) who joins high-severity incident bridges within 15 minutes during business and after-hours pages."
+    },
+    {
+      "doc_id": "prod_enterprise_skus",
+      "title": "Enterprise Product Catalog and Licensing Tiers",
+      "domain": "products",
+      "content": "Section 1: Core Software Offerings and Pricing\nThe enterprise catalog offers three primary licenses: SKU-ENT-8400 (Enterprise Data Intelligence Suite, base list price INR 4,80,000/year, includes 500 GB document indexing and PostgreSQL NL-to-SQL), SKU-PRO-4200 (Departmental Analytics Pack, INR 1,80,000/year), and SKU-ADDON-RERANK (Dedicated GPU Cross-Encoder Node, INR 95,000/year).\n\nSection 2: Seat Limits and Query Overage Policy\nSKU-ENT-8400 includes 50 named analyst seats and 10,000 daily RAG queries; sustained monthly usage above 120% triggers a consultative account review with Customer Success rather than an abrupt service cutoff.\n\nSection 3: Educational and Non-Profit Discounting\nAccredited universities and registered non-profit research institutions qualify for a 25% list discount on SKU-PRO-4200 upon documentation verification by Deal Desk."
+    },
+    {
+      "doc_id": "eng_api_rate_limits",
+      "title": "Internal RAG and Knowledge API Rate Limiting Specification",
+      "domain": "engineering",
+      "content": "Section 1: Endpoint Quotas and Payload Limits\nThe FastAPI gateway enforces a 15 MiB maximum upload limit per document on /documents/upload and caps /ask question inputs at 4,000 characters to protect inference memory. Sustained API requests are rate-limited to 60 requests per minute per client token.\n\nSection 2: Query Timeout and Database Protection\nAll natural-language SQL queries execute in strict read-only PostgreSQL transactions with a hard 10,000 millisecond statement timeout and a 500-row result cap to prevent analytical runaway queries or table locks.\n\nSection 3: HTTP 429 Retry Behavior and Backoff\nClients receiving HTTP 429 Too Many Requests responses must honor the Retry-After response header using jittered exponential backoff starting at 2 seconds up to 5 attempts.\n\nSection 4: Concurrent Ingestion Throttling and Health Exemptions\nBulk document ingestion jobs are bounded to 2 concurrent upload workers per tenant namespace to prevent Chroma index write starvation. Automated /health and /ready probes from internal load balancers bypass token rate limiting while emitting structured Prometheus latency histograms."
+    },
+    {
+      "doc_id": "eng_deployment_gates",
+      "title": "Production Release Readiness and Deployment Gates (GATE-PROD-48H)",
+      "domain": "engineering",
+      "content": "Section 1: Pre-Release Validation Checklist (GATE-PROD-48H)\nBefore any backend service or PostgreSQL schema release proceeds to production, GATE-PROD-48H requires 100% passing unit and integration tests, zero high-severity static security findings, and a documented rollback script verified in staging at least 48 hours prior to scheduled release.\n\nSection 2: Change Freeze and Dual Peer Approval\nReleases touching authentication, SQL validation, or billing ledgers require two peer code reviews plus Release Manager sign-off. Production deployments are frozen Fridays after 2:00 PM IST unless explicitly waived for SEV-1 hotfixes.\n\nSection 3: Canary Monitoring Window\nEvery production rollout undergoes a 30-minute canary observation window tracking p95 latency, HTTP 5xx error rates, and database lock contention."
+    }
+  ]
+}

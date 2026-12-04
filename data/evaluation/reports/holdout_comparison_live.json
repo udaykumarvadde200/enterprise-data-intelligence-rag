@@ -1,0 +1,3707 @@
+{
+  "generated_at_utc": "2026-12-04T03:10:24.861452+00:00",
+  "execution_mode": "live",
+  "evaluation_type": "sealed_holdout_generalization",
+  "backends": {
+    "dense": "ollama:nomic-embed-text",
+    "sparse": "BM25Okapi",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "multi_query": "disabled (max_alternatives=0)",
+    "package_versions": {
+      "chromadb": "1.5.9",
+      "rank-bm25": "0.2.2",
+      "transformers": "5.24.1",
+      "torch": "2.15.0",
+      "sentence-transformers": "6.1.0",
+      "langchain-core": "1.6.6",
+      "langchain-chroma": "1.1.0",
+      "langchain-ollama": "1.1.0"
+    },
+    "ollama_runtime": {
+      "server_version": "0.40.10",
+      "base_url": "http://localhost:11434",
+      "models": {
+        "embedding": {
+          "name": "nomic-embed-text:latest",
+          "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+          "size_bytes": 274302450,
+          "modified_at": "2026-11-15T14:43:03.6364952+05:30",
+          "family": "nomic-bert",
+          "parameter_size": "137M",
+          "quantization_level": "F16",
+          "context_length": 2048,
+          "embedding_length": 768
+        },
+        "multi_query_llm": {
+          "name": "llama3.2:3b",
+          "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+          "size_bytes": 2019393189,
+          "modified_at": "2026-11-15T14:43:01.0281721+05:30",
+          "family": "llama",
+          "parameter_size": "3.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 131072,
+          "embedding_length": 3072
+        }
+      }
+    }
+  },
+  "dataset": {
+    "version": "2.0.0",
+    "corpus_hash": "14e506ba36da038976f8d9d1b0ed43e52bdec45b37c7065df2988801eb1b9ee1",
+    "holdout_cases_hash": "8dce28a135e7d73a068d293b1fc3011b0712d04a080917b0e499a93439a7d949",
+    "validation_cases_hash": "c5266892b549f70aabfe8dc1bcc1b45701542532ce165e3e7cc32559b3524edc",
+    "diagnostic_test_cases_hash": "0edf08c1159cc54dbf730243eb39753f6fc82e0b04b0efaabc8b3517ee944e33",
+    "document_count": 22,
+    "chunk_count": 44,
+    "holdout_query_count": 22
+  },
+  "independence_verification": {
+    "validation_case_id_overlap": 0,
+    "validation_normalized_query_overlap": 0,
+    "diagnostic_test_case_id_overlap": 0,
+    "diagnostic_test_normalized_query_overlap": 0,
+    "max_token_jaccard_vs_validation": 0.3,
+    "closest_validation_pair": {
+      "holdout_id": "hold_hop_02",
+      "validation_id": "val_hop_01",
+      "jaccard": 0.3
+    },
+    "max_token_jaccard_vs_diagnostic_test": 0.2692,
+    "closest_diagnostic_test_pair": {
+      "holdout_id": "hold_dist_01",
+      "test_id": "test_dist_01",
+      "jaccard": 0.2692
+    }
+  },
+  "metric_denominators": {
+    "precision_at_k": "Fixed cutoff k per query, averaged over N_answerable (|relevant_ids| > 0).",
+    "returned_precision_at_k": "min(k, len(unique_retrieved_docs)) per non-empty query (0.0 if empty), averaged over N_answerable.",
+    "recall_at_k": "|relevant_ids| per query, averaged over N_answerable.",
+    "mrr_at_k": "N_answerable (reciprocal rank of first relevant doc in top-k unique docs; 0.0 if none).",
+    "hit_at_k": "N_answerable (1.0 if >= 1 relevant doc in top-k unique docs; 0.0 otherwise).",
+    "multi_source_coverage_at_k": "N_multi_source (queries with |relevant_ids| >= 2 where ALL relevant docs appear in top-k).",
+    "unanswerable_rejection_rate": "N_unanswerable (queries with |relevant_ids| == 0 returning 0 chunks after filtering)."
+  },
+  "configurations": {
+    "baseline": {
+      "chunk_size": 800,
+      "chunk_overlap": 150,
+      "persist_directory": "chroma_db",
+      "collection_name": "enterprise_knowledge",
+      "embedding_model": "nomic-embed-text",
+      "dense_k": 10,
+      "sparse_k": 10,
+      "fusion_k": 60,
+      "candidate_k": 10,
+      "rerank_k": 5,
+      "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "rerank_batch_size": 8,
+      "rerank_max_length": 512,
+      "max_chunks": 5,
+      "max_characters": 6000,
+      "min_score": -10.0,
+      "multi_query_alternatives": 0,
+      "dedup_before_rerank": false
+    },
+    "candidate": {
+      "chunk_size": 800,
+      "chunk_overlap": 150,
+      "persist_directory": "chroma_db",
+      "collection_name": "enterprise_knowledge",
+      "embedding_model": "nomic-embed-text",
+      "dense_k": 10,
+      "sparse_k": 10,
+      "fusion_k": 60,
+      "candidate_k": 10,
+      "rerank_k": 5,
+      "reranker_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "rerank_batch_size": 8,
+      "rerank_max_length": 512,
+      "max_chunks": 5,
+      "max_characters": 6000,
+      "min_score": -8.0,
+      "multi_query_alternatives": 0,
+      "dedup_before_rerank": false
+    }
+  },
+  "results": {
+    "baseline": {
+      "denominators": {
+        "precision_at_k": "Fixed cutoff k per query, averaged over N_answerable (|relevant_ids| > 0).",
+        "returned_precision_at_k": "min(k, len(unique_retrieved_docs)) per non-empty query (0.0 if empty), averaged over N_answerable.",
+        "recall_at_k": "|relevant_ids| per query, averaged over N_answerable.",
+        "mrr_at_k": "N_answerable (reciprocal rank of first relevant doc in top-k unique docs; 0.0 if none).",
+        "hit_at_k": "N_answerable (1.0 if >= 1 relevant doc in top-k unique docs; 0.0 otherwise).",
+        "multi_source_coverage_at_k": "N_multi_source (queries with |relevant_ids| >= 2 where ALL relevant docs appear in top-k).",
+        "unanswerable_rejection_rate": "N_unanswerable (queries with |relevant_ids| == 0 returning 0 chunks after filtering)."
+      },
+      "aggregate": {
+        "counts": {
+          "total_queries": 22,
+          "answerable_queries": 19,
+          "multi_source_queries": 8,
+          "unanswerable_queries": 3
+        },
+        "precision_at": {
+          "1": 1.0,
+          "3": 0.45614035087719307,
+          "5": 0.27368421052631586
+        },
+        "returned_precision_at": {
+          "1": 1.0,
+          "3": 0.5526315789473685,
+          "5": 0.4605263157894738
+        },
+        "recall_at": {
+          "1": 0.7894736842105263,
+          "3": 0.9736842105263158,
+          "5": 0.9736842105263158
+        },
+        "mrr_at": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hit_at": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "multi_source_coverage_at": {
+          "1": 0.0,
+          "3": 0.875,
+          "5": 0.875
+        },
+        "unanswerable_rejection_rate": 0.0,
+        "mean_returned_chunks": 3.8181818181818183,
+        "latency_ms": {
+          "mean": 127.13684546179138,
+          "p95": 137.04619999043643,
+          "total": 2797.0106001594104
+        }
+      },
+      "by_category": {
+        "distractor": {
+          "counts": {
+            "total_queries": 4,
+            "answerable_queries": 4,
+            "multi_source_queries": 1,
+            "unanswerable_queries": 0
+          },
+          "precision_at": {
+            "1": 1.0,
+            "3": 0.41666666666666663,
+            "5": 0.25
+          },
+          "returned_precision_at": {
+            "1": 1.0,
+            "3": 0.45833333333333326,
+            "5": 0.41666666666666663
+          },
+          "recall_at": {
+            "1": 0.875,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "multi_source_coverage_at": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unanswerable_rejection_rate": null,
+          "mean_returned_chunks": 4.25,
+          "latency_ms": {
+            "mean": 121.27175001660362,
+            "p95": 128.34639998618513,
+            "total": 485.0870000664145
+          }
+        },
+        "exact_keyword": {
+          "counts": {
+            "total_queries": 4,
+            "answerable_queries": 4,
+            "multi_source_queries": 0,
+            "unanswerable_queries": 0
+          },
+          "precision_at": {
+            "1": 1.0,
+            "3": 0.3333333333333333,
+            "5": 0.2
+          },
+          "returned_precision_at": {
+            "1": 1.0,
+            "3": 0.49999999999999994,
+            "5": 0.4666666666666666
+          },
+          "recall_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "multi_source_coverage_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "unanswerable_rejection_rate": null,
+          "mean_returned_chunks": 4.0,
+          "latency_ms": {
+            "mean": 130.74427499668673,
+            "p95": 152.61729998746887,
+            "total": 522.9770999867469
+          }
+        },
+        "multi_hop": {
+          "counts": {
+            "total_queries": 3,
+            "answerable_queries": 3,
+            "multi_source_queries": 3,
+            "unanswerable_queries": 0
+          },
+          "precision_at": {
+            "1": 1.0,
+            "3": 0.5555555555555555,
+            "5": 0.3333333333333333
+          },
+          "returned_precision_at": {
+            "1": 1.0,
+            "3": 0.5555555555555555,
+            "5": 0.4388888888888889
+          },
+          "recall_at": {
+            "1": 0.5,
+            "3": 0.8333333333333334,
+            "5": 0.8333333333333334
+          },
+          "mrr_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "multi_source_coverage_at": {
+            "1": 0.0,
+            "3": 0.6666666666666666,
+            "5": 0.6666666666666666
+          },
+          "unanswerable_rejection_rate": null,
+          "mean_returned_chunks": 4.666666666666667,
+          "latency_ms": {
+            "mean": 132.73893331643194,
+            "p95": 137.04619999043643,
+            "total": 398.2167999492958
+          }
+        },
+        "multi_source": {
+          "counts": {
+            "total_queries": 4,
+            "answerable_queries": 4,
+            "multi_source_queries": 4,
+            "unanswerable_queries": 0
+          },
+          "precision_at": {
+            "1": 1.0,
+            "3": 0.6666666666666666,
+            "5": 0.4
+          },
+          "returned_precision_at": {
+            "1": 1.0,
+            "3": 0.6666666666666666,
+            "5": 0.42500000000000004
+          },
+          "recall_at": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "multi_source_coverage_at": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unanswerable_rejection_rate": null,
+          "mean_returned_chunks": 5.0,
+          "latency_ms": {
+            "mean": 131.0982750292169,
+            "p95": 132.85600004019216,
+            "total": 524.3931001168676
+          }
+        },
+        "semantic": {
+          "counts": {
+            "total_queries": 4,
+            "answerable_queries": 4,
+            "multi_source_queries": 0,
+            "unanswerable_queries": 0
+          },
+          "precision_at": {
+            "1": 1.0,
+            "3": 0.3333333333333333,
+            "5": 0.2
+          },
+          "returned_precision_at": {
+            "1": 1.0,
+            "3": 0.5833333333333333,
+            "5": 0.55
+          },
+          "recall_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "multi_source_coverage_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "unanswerable_rejection_rate": null,
+          "mean_returned_chunks": 3.0,
+          "latency_ms": {
+            "mean": 120.44885000796057,
+            "p95": 129.34869999298826,
+            "total": 481.7954000318423
+          }
+        },
+        "unanswerable": {
+          "counts": {
+            "total_queries": 3,
+            "answerable_queries": 0,
+            "multi_source_queries": 0,
+            "unanswerable_queries": 3
+          },
+          "precision_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "returned_precision_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "recall_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "mrr_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "hit_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "multi_source_coverage_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "unanswerable_rejection_rate": 0.0,
+          "mean_returned_chunks": 1.6666666666666667,
+          "latency_ms": {
+            "mean": 128.18040000274777,
+            "p95": 131.5724999876693,
+            "total": 384.5412000082433
+          }
+        }
+      },
+      "per_query": [
+        {
+          "case_id": "hold_exact_01",
+          "query": "What annual pricing and seat discount documentation rules apply to SKU-PRO-4200 and SKU-ADDON-RERANK?",
+          "category": "exact_keyword",
+          "relevant_ids": [
+            "prod_enterprise_skus"
+          ],
+          "retrieved_doc_ids": [
+            "prod_enterprise_skus"
+          ],
+          "returned_chunk_count": 2,
+          "rerank_scores": [
+            4.756139278411865,
+            3.9254446029663086
+          ],
+          "latency_ms": 152.61729998746887,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_exact_02",
+          "query": "What equipment stipend code covers ergonomic chairs and external monitors up to INR 35,000?",
+          "category": "exact_keyword",
+          "relevant_ids": [
+            "hr_remote_work"
+          ],
+          "retrieved_doc_ids": [
+            "hr_remote_work",
+            "fin_procurement_approval",
+            "fin_refund_policy"
+          ],
+          "returned_chunk_count": 4,
+          "rerank_scores": [
+            5.8960771560668945,
+            -7.590821266174316,
+            -7.8252410888671875,
+            -9.488005638122559
+          ],
+          "latency_ms": 136.13769999938086,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_exact_03",
+          "query": "What Friday rollout freeze rule and emergency waiver condition apply under GATE-PROD-48H?",
+          "category": "exact_keyword",
+          "relevant_ids": [
+            "eng_deployment_gates"
+          ],
+          "retrieved_doc_ids": [
+            "eng_deployment_gates",
+            "proj_orion_migration",
+            "hr_leave_policy",
+            "legal_retention_schedule",
+            "fin_procurement_approval"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            2.4416279792785645,
+            -6.4074859619140625,
+            -8.828147888183594,
+            -9.216370582580566,
+            -9.465923309326172
+          ],
+          "latency_ms": 115.8651000005193,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.2,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_exact_04",
+          "query": "Under POL-SEC-415, when do vendor transfer signed URLs expire and how are staging databases masked?",
+          "category": "exact_keyword",
+          "relevant_ids": [
+            "sec_data_classification"
+          ],
+          "retrieved_doc_ids": [
+            "sec_data_classification",
+            "legal_vendor_dpa",
+            "sec_access_control"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            2.656743049621582,
+            -3.321531057357788,
+            -5.255465030670166,
+            -5.382766246795654,
+            -6.404474258422852
+          ],
+          "latency_ms": 118.35699999937788,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_sem_01",
+          "query": "Once someone leaves the company, how rapidly must their single sign-on access and API credentials be disabled?",
+          "category": "semantic",
+          "relevant_ids": [
+            "sec_access_control"
+          ],
+          "retrieved_doc_ids": [
+            "sec_access_control",
+            "legal_vendor_dpa",
+            "legal_retention_schedule",
+            "hr_leave_policy",
+            "ops_disaster_recovery"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            4.512183666229248,
+            -6.410630226135254,
+            -7.186527252197266,
+            -7.563009262084961,
+            -7.9600324630737305
+          ],
+          "latency_ms": 115.64570001792163,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.2,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_sem_02",
+          "query": "Which support level troubleshoots failing webhook retries and SQL report mismatches, and what is their response SLA?",
+          "category": "semantic",
+          "relevant_ids": [
+            "support_escalation_tiers"
+          ],
+          "retrieved_doc_ids": [
+            "support_escalation_tiers",
+            "eng_api_rate_limits"
+          ],
+          "returned_chunk_count": 2,
+          "rerank_scores": [
+            3.1266229152679443,
+            -8.431166648864746
+          ],
+          "latency_ms": 129.34869999298826,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_sem_03",
+          "query": "Are bar-only alcohol tabs or unitemized restaurant bills above two thousand rupees allowed on travel claims?",
+          "category": "semantic",
+          "relevant_ids": [
+            "hr_expense_reimbursement"
+          ],
+          "retrieved_doc_ids": [
+            "hr_expense_reimbursement"
+          ],
+          "returned_chunk_count": 2,
+          "rerank_scores": [
+            -6.149135112762451,
+            -9.659597396850586
+          ],
+          "latency_ms": 124.33150003198534,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_sem_04",
+          "query": "What happens to scheduled automated deletion of emails and records during an active lawsuit?",
+          "category": "semantic",
+          "relevant_ids": [
+            "legal_retention_schedule"
+          ],
+          "retrieved_doc_ids": [
+            "legal_retention_schedule",
+            "legal_vendor_dpa"
+          ],
+          "returned_chunk_count": 3,
+          "rerank_scores": [
+            2.756192922592163,
+            -7.306428909301758,
+            -9.933769226074219
+          ],
+          "latency_ms": 112.46949998894706,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_multi_01",
+          "query": "How far ahead of Day-1 does IT provision hardware tokens for a new employee, and what time limit applies if an operator issues a temporary reset pass later?",
+          "category": "multi_source",
+          "relevant_ids": [
+            "hr_onboarding_checklist",
+            "sec_mfa_recovery"
+          ],
+          "retrieved_doc_ids": [
+            "sec_mfa_recovery",
+            "hr_onboarding_checklist",
+            "sec_access_control",
+            "hr_leave_policy",
+            "fin_refund_policy"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            3.8865954875946045,
+            0.766650915145874,
+            -2.976632595062256,
+            -4.954324722290039,
+            -5.579653739929199
+          ],
+          "latency_ms": 127.5319000124,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 0.4,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_multi_02",
+          "query": "How many idle minutes trigger corporate workstation screen lock, and how many hours can a privileged PostgreSQL bastion session stay open?",
+          "category": "multi_source",
+          "relevant_ids": [
+            "sec_access_control",
+            "sec_endpoint_compliance"
+          ],
+          "retrieved_doc_ids": [
+            "sec_access_control",
+            "sec_endpoint_compliance",
+            "ops_disaster_recovery",
+            "eng_api_rate_limits",
+            "eng_deployment_gates"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            4.1284098625183105,
+            1.525681734085083,
+            -3.225968360900879,
+            -4.557372093200684,
+            -5.11044979095459
+          ],
+          "latency_ms": 132.54960003541782,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 0.4,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_multi_03",
+          "query": "What per-token requests-per-minute limit protects the FastAPI gateway, and how many days are API gateway access logs kept in online storage?",
+          "category": "multi_source",
+          "relevant_ids": [
+            "eng_api_rate_limits",
+            "legal_retention_schedule"
+          ],
+          "retrieved_doc_ids": [
+            "eng_api_rate_limits",
+            "legal_retention_schedule",
+            "sec_access_control",
+            "sec_mfa_recovery",
+            "ops_disaster_recovery"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            5.572595596313477,
+            -2.1804451942443848,
+            -3.009838104248047,
+            -4.09733772277832,
+            -7.970125198364258
+          ],
+          "latency_ms": 131.4556000288576,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 0.4,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_multi_04",
+          "query": "What maximum urgent outage spend can VP Engineering approve verbally, and what telemetry must engineers preserve before rebooting compromised hosts?",
+          "category": "multi_source",
+          "relevant_ids": [
+            "fin_procurement_approval",
+            "ops_incident_response"
+          ],
+          "retrieved_doc_ids": [
+            "fin_procurement_approval",
+            "ops_incident_response",
+            "support_escalation_tiers",
+            "hr_expense_reimbursement"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            5.121054649353027,
+            -0.5104494690895081,
+            -6.9730682373046875,
+            -8.119250297546387,
+            -8.26095962524414
+          ],
+          "latency_ms": 132.85600004019216,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_hop_01",
+          "query": "For the Bengaluru database modernization scheduled for 15 November 2026, what CSV normalization safeguard applies and what 30-minute post-release monitoring is required?",
+          "category": "multi_hop",
+          "relevant_ids": [
+            "eng_deployment_gates",
+            "proj_orion_migration"
+          ],
+          "retrieved_doc_ids": [
+            "proj_orion_migration",
+            "legal_vendor_dpa",
+            "proj_apollo_brief",
+            "sec_access_control"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            0.44484785199165344,
+            -6.468560218811035,
+            -6.855161190032959,
+            -7.663071632385254,
+            -8.070859909057617
+          ],
+          "latency_ms": 133.78350000130013,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.3333333333333333,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.25,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_hop_02",
+          "query": "What scheduled Sunday exclusion notice applies to Project Apollo's assigned service tier, and what cumulative monthly billing credit cap applies across interruptions?",
+          "category": "multi_hop",
+          "relevant_ids": [
+            "ops_platform_sla",
+            "proj_apollo_brief"
+          ],
+          "retrieved_doc_ids": [
+            "ops_platform_sla",
+            "proj_apollo_brief",
+            "proj_apollo_mirror"
+          ],
+          "returned_chunk_count": 4,
+          "rerank_scores": [
+            -0.6001287698745728,
+            -0.8927212953567505,
+            -3.6029410362243652,
+            -6.5379638671875
+          ],
+          "latency_ms": 137.04619999043643,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_hop_03",
+          "query": "How many days are immutable Chroma vector persistence snapshots retained for disaster recovery, and how many concurrent bulk upload workers per tenant prevent Chroma write starvation?",
+          "category": "multi_hop",
+          "relevant_ids": [
+            "eng_api_rate_limits",
+            "ops_disaster_recovery"
+          ],
+          "retrieved_doc_ids": [
+            "ops_disaster_recovery",
+            "eng_api_rate_limits",
+            "legal_retention_schedule",
+            "sec_access_control",
+            "legal_vendor_dpa"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            3.750816583633423,
+            -0.12762226164340973,
+            -4.541321754455566,
+            -7.970305442810059,
+            -8.00532341003418
+          ],
+          "latency_ms": 127.38709995755926,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 0.4,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_dist_01",
+          "query": "Who is the QA Lead attending Project Apollo's Wednesday steering reviews and what UAT concurrency benchmark is required before launch?",
+          "category": "distractor",
+          "relevant_ids": [
+            "proj_apollo_brief",
+            "proj_apollo_mirror"
+          ],
+          "retrieved_doc_ids": [
+            "proj_apollo_mirror",
+            "proj_apollo_brief",
+            "sec_data_classification"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            2.68123722076416,
+            2.5867271423339844,
+            -3.93153715133667,
+            -8.180570602416992,
+            -8.637947082519531
+          ],
+          "latency_ms": 107.6263000140898,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_dist_02",
+          "query": "What nightly lodging limit applies specifically to Tier-2 domestic cities versus the fixed traveler meal cap?",
+          "category": "distractor",
+          "relevant_ids": [
+            "hr_expense_reimbursement"
+          ],
+          "retrieved_doc_ids": [
+            "hr_expense_reimbursement",
+            "hr_remote_work"
+          ],
+          "returned_chunk_count": 2,
+          "rerank_scores": [
+            4.233534812927246,
+            -9.903924942016602
+          ],
+          "latency_ms": 126.89150002552196,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_dist_03",
+          "query": "Under SLA-PLAT-9995, how many hours ahead must Sunday maintenance be announced and when are customer-script outages excluded from credits?",
+          "category": "distractor",
+          "relevant_ids": [
+            "ops_platform_sla"
+          ],
+          "retrieved_doc_ids": [
+            "ops_platform_sla",
+            "hr_leave_policy",
+            "eng_deployment_gates",
+            "sec_mfa_recovery"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            6.138872146606445,
+            -4.79939079284668,
+            -6.556365966796875,
+            -7.553476810455322,
+            -7.6641130447387695
+          ],
+          "latency_ms": 128.34639998618513,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.25,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_dist_04",
+          "query": "On what condition can an annual enterprise subscription be canceled for breach after the 14-day refund period passes?",
+          "category": "distractor",
+          "relevant_ids": [
+            "fin_refund_policy"
+          ],
+          "retrieved_doc_ids": [
+            "fin_refund_policy",
+            "legal_vendor_dpa",
+            "legal_retention_schedule",
+            "sec_access_control"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            7.279361724853516,
+            -6.4142913818359375,
+            -8.551858901977539,
+            -9.592485427856445,
+            -9.988447189331055
+          ],
+          "latency_ms": 122.22280004061759,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.25,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_unans_01",
+          "query": "What relocation reimbursement cap applies for international private elementary school tuition?",
+          "category": "unanswerable",
+          "relevant_ids": [],
+          "retrieved_doc_ids": [
+            "hr_remote_work"
+          ],
+          "returned_chunk_count": 1,
+          "rerank_scores": [
+            -9.839910507202148
+          ],
+          "latency_ms": 127.36330000916496,
+          "metrics": {
+            "1": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_unans_02",
+          "query": "Which corporate credit card vendor issues virtual cards with 2% airline points rebates?",
+          "category": "unanswerable",
+          "relevant_ids": [],
+          "retrieved_doc_ids": [
+            "hr_expense_reimbursement",
+            "ops_platform_sla"
+          ],
+          "returned_chunk_count": 3,
+          "rerank_scores": [
+            -9.096656799316406,
+            -9.637285232543945,
+            -9.676470756530762
+          ],
+          "latency_ms": 125.60540001140907,
+          "metrics": {
+            "1": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_unans_03",
+          "query": "What minimum GPU VRAM is required for warehouse barcode scanners in retail stores?",
+          "category": "unanswerable",
+          "relevant_ids": [],
+          "retrieved_doc_ids": [
+            "prod_enterprise_skus"
+          ],
+          "returned_chunk_count": 1,
+          "rerank_scores": [
+            -9.439255714416504
+          ],
+          "latency_ms": 131.5724999876693,
+          "metrics": {
+            "1": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            }
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "denominators": {
+        "precision_at_k": "Fixed cutoff k per query, averaged over N_answerable (|relevant_ids| > 0).",
+        "returned_precision_at_k": "min(k, len(unique_retrieved_docs)) per non-empty query (0.0 if empty), averaged over N_answerable.",
+        "recall_at_k": "|relevant_ids| per query, averaged over N_answerable.",
+        "mrr_at_k": "N_answerable (reciprocal rank of first relevant doc in top-k unique docs; 0.0 if none).",
+        "hit_at_k": "N_answerable (1.0 if >= 1 relevant doc in top-k unique docs; 0.0 otherwise).",
+        "multi_source_coverage_at_k": "N_multi_source (queries with |relevant_ids| >= 2 where ALL relevant docs appear in top-k).",
+        "unanswerable_rejection_rate": "N_unanswerable (queries with |relevant_ids| == 0 returning 0 chunks after filtering)."
+      },
+      "aggregate": {
+        "counts": {
+          "total_queries": 22,
+          "answerable_queries": 19,
+          "multi_source_queries": 8,
+          "unanswerable_queries": 3
+        },
+        "precision_at": {
+          "1": 1.0,
+          "3": 0.45614035087719307,
+          "5": 0.27368421052631586
+        },
+        "returned_precision_at": {
+          "1": 1.0,
+          "3": 0.6666666666666667,
+          "5": 0.6043859649122808
+        },
+        "recall_at": {
+          "1": 0.7894736842105263,
+          "3": 0.9736842105263158,
+          "5": 0.9736842105263158
+        },
+        "mrr_at": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "hit_at": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "multi_source_coverage_at": {
+          "1": 0.0,
+          "3": 0.875,
+          "5": 0.875
+        },
+        "unanswerable_rejection_rate": 1.0,
+        "mean_returned_chunks": 2.8181818181818183,
+        "latency_ms": {
+          "mean": 138.2171636426144,
+          "p95": 160.48050002427772,
+          "total": 3040.777600137517
+        }
+      },
+      "by_category": {
+        "distractor": {
+          "counts": {
+            "total_queries": 4,
+            "answerable_queries": 4,
+            "multi_source_queries": 1,
+            "unanswerable_queries": 0
+          },
+          "precision_at": {
+            "1": 1.0,
+            "3": 0.41666666666666663,
+            "5": 0.25
+          },
+          "returned_precision_at": {
+            "1": 1.0,
+            "3": 0.7083333333333334,
+            "5": 0.6875
+          },
+          "recall_at": {
+            "1": 0.875,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "multi_source_coverage_at": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unanswerable_rejection_rate": null,
+          "mean_returned_chunks": 2.75,
+          "latency_ms": {
+            "mean": 123.42080000962596,
+            "p95": 134.48359997710213,
+            "total": 493.68320003850386
+          }
+        },
+        "exact_keyword": {
+          "counts": {
+            "total_queries": 4,
+            "answerable_queries": 4,
+            "multi_source_queries": 0,
+            "unanswerable_queries": 0
+          },
+          "precision_at": {
+            "1": 1.0,
+            "3": 0.3333333333333333,
+            "5": 0.2
+          },
+          "returned_precision_at": {
+            "1": 1.0,
+            "3": 0.5833333333333334,
+            "5": 0.5833333333333334
+          },
+          "recall_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "multi_source_coverage_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "unanswerable_rejection_rate": null,
+          "mean_returned_chunks": 3.0,
+          "latency_ms": {
+            "mean": 152.07350000855513,
+            "p95": 166.67830001097172,
+            "total": 608.2940000342205
+          }
+        },
+        "multi_hop": {
+          "counts": {
+            "total_queries": 3,
+            "answerable_queries": 3,
+            "multi_source_queries": 3,
+            "unanswerable_queries": 0
+          },
+          "precision_at": {
+            "1": 1.0,
+            "3": 0.5555555555555555,
+            "5": 0.3333333333333333
+          },
+          "returned_precision_at": {
+            "1": 1.0,
+            "3": 0.5555555555555555,
+            "5": 0.5
+          },
+          "recall_at": {
+            "1": 0.5,
+            "3": 0.8333333333333334,
+            "5": 0.8333333333333334
+          },
+          "mrr_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "multi_source_coverage_at": {
+            "1": 0.0,
+            "3": 0.6666666666666666,
+            "5": 0.6666666666666666
+          },
+          "unanswerable_rejection_rate": null,
+          "mean_returned_chunks": 4.0,
+          "latency_ms": {
+            "mean": 138.07763335838294,
+            "p95": 141.48460002616048,
+            "total": 414.2329000751488
+          }
+        },
+        "multi_source": {
+          "counts": {
+            "total_queries": 4,
+            "answerable_queries": 4,
+            "multi_source_queries": 4,
+            "unanswerable_queries": 0
+          },
+          "precision_at": {
+            "1": 1.0,
+            "3": 0.6666666666666666,
+            "5": 0.4
+          },
+          "returned_precision_at": {
+            "1": 1.0,
+            "3": 0.75,
+            "5": 0.55
+          },
+          "recall_at": {
+            "1": 0.5,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "multi_source_coverage_at": {
+            "1": 0.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "unanswerable_rejection_rate": null,
+          "mean_returned_chunks": 4.5,
+          "latency_ms": {
+            "mean": 142.93739999993704,
+            "p95": 159.2349000275135,
+            "total": 571.7495999997482
+          }
+        },
+        "semantic": {
+          "counts": {
+            "total_queries": 4,
+            "answerable_queries": 4,
+            "multi_source_queries": 0,
+            "unanswerable_queries": 0
+          },
+          "precision_at": {
+            "1": 1.0,
+            "3": 0.3333333333333333,
+            "5": 0.2
+          },
+          "returned_precision_at": {
+            "1": 1.0,
+            "3": 0.7083333333333333,
+            "5": 0.675
+          },
+          "recall_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "mrr_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "hit_at": {
+            "1": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          },
+          "multi_source_coverage_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "unanswerable_rejection_rate": null,
+          "mean_returned_chunks": 2.25,
+          "latency_ms": {
+            "mean": 136.66142500005662,
+            "p95": 160.43099999660626,
+            "total": 546.6457000002265
+          }
+        },
+        "unanswerable": {
+          "counts": {
+            "total_queries": 3,
+            "answerable_queries": 0,
+            "multi_source_queries": 0,
+            "unanswerable_queries": 3
+          },
+          "precision_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "returned_precision_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "recall_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "mrr_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "hit_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "multi_source_coverage_at": {
+            "1": null,
+            "3": null,
+            "5": null
+          },
+          "unanswerable_rejection_rate": 1.0,
+          "mean_returned_chunks": 0.0,
+          "latency_ms": {
+            "mean": 135.39073332988968,
+            "p95": 137.89479999104515,
+            "total": 406.172199989669
+          }
+        }
+      },
+      "per_query": [
+        {
+          "case_id": "hold_exact_01",
+          "query": "What annual pricing and seat discount documentation rules apply to SKU-PRO-4200 and SKU-ADDON-RERANK?",
+          "category": "exact_keyword",
+          "relevant_ids": [
+            "prod_enterprise_skus"
+          ],
+          "retrieved_doc_ids": [
+            "prod_enterprise_skus"
+          ],
+          "returned_chunk_count": 2,
+          "rerank_scores": [
+            4.756139278411865,
+            3.9254446029663086
+          ],
+          "latency_ms": 160.48050002427772,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_exact_02",
+          "query": "What equipment stipend code covers ergonomic chairs and external monitors up to INR 35,000?",
+          "category": "exact_keyword",
+          "relevant_ids": [
+            "hr_remote_work"
+          ],
+          "retrieved_doc_ids": [
+            "hr_remote_work",
+            "fin_procurement_approval"
+          ],
+          "returned_chunk_count": 3,
+          "rerank_scores": [
+            5.8960771560668945,
+            -7.590821266174316,
+            -7.8252410888671875
+          ],
+          "latency_ms": 166.67830001097172,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_exact_03",
+          "query": "What Friday rollout freeze rule and emergency waiver condition apply under GATE-PROD-48H?",
+          "category": "exact_keyword",
+          "relevant_ids": [
+            "eng_deployment_gates"
+          ],
+          "retrieved_doc_ids": [
+            "eng_deployment_gates",
+            "proj_orion_migration"
+          ],
+          "returned_chunk_count": 2,
+          "rerank_scores": [
+            2.4416279792785645,
+            -6.4074859619140625
+          ],
+          "latency_ms": 155.12489998945966,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_exact_04",
+          "query": "Under POL-SEC-415, when do vendor transfer signed URLs expire and how are staging databases masked?",
+          "category": "exact_keyword",
+          "relevant_ids": [
+            "sec_data_classification"
+          ],
+          "retrieved_doc_ids": [
+            "sec_data_classification",
+            "legal_vendor_dpa",
+            "sec_access_control"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            2.656743049621582,
+            -3.321531057357788,
+            -5.255465030670166,
+            -5.382766246795654,
+            -6.404474258422852
+          ],
+          "latency_ms": 126.01030000951141,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_sem_01",
+          "query": "Once someone leaves the company, how rapidly must their single sign-on access and API credentials be disabled?",
+          "category": "semantic",
+          "relevant_ids": [
+            "sec_access_control"
+          ],
+          "retrieved_doc_ids": [
+            "sec_access_control",
+            "legal_vendor_dpa",
+            "legal_retention_schedule",
+            "hr_leave_policy",
+            "ops_disaster_recovery"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            4.512183666229248,
+            -6.410630226135254,
+            -7.186527252197266,
+            -7.563009262084961,
+            -7.9600324630737305
+          ],
+          "latency_ms": 129.6971999690868,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.2,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_sem_02",
+          "query": "Which support level troubleshoots failing webhook retries and SQL report mismatches, and what is their response SLA?",
+          "category": "semantic",
+          "relevant_ids": [
+            "support_escalation_tiers"
+          ],
+          "retrieved_doc_ids": [
+            "support_escalation_tiers"
+          ],
+          "returned_chunk_count": 1,
+          "rerank_scores": [
+            3.1266229152679443
+          ],
+          "latency_ms": 160.43099999660626,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_sem_03",
+          "query": "Are bar-only alcohol tabs or unitemized restaurant bills above two thousand rupees allowed on travel claims?",
+          "category": "semantic",
+          "relevant_ids": [
+            "hr_expense_reimbursement"
+          ],
+          "retrieved_doc_ids": [
+            "hr_expense_reimbursement"
+          ],
+          "returned_chunk_count": 1,
+          "rerank_scores": [
+            -6.149135112762451
+          ],
+          "latency_ms": 135.30160003574565,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_sem_04",
+          "query": "What happens to scheduled automated deletion of emails and records during an active lawsuit?",
+          "category": "semantic",
+          "relevant_ids": [
+            "legal_retention_schedule"
+          ],
+          "retrieved_doc_ids": [
+            "legal_retention_schedule",
+            "legal_vendor_dpa"
+          ],
+          "returned_chunk_count": 2,
+          "rerank_scores": [
+            2.756192922592163,
+            -7.306428909301758
+          ],
+          "latency_ms": 121.21589999878779,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_multi_01",
+          "query": "How far ahead of Day-1 does IT provision hardware tokens for a new employee, and what time limit applies if an operator issues a temporary reset pass later?",
+          "category": "multi_source",
+          "relevant_ids": [
+            "hr_onboarding_checklist",
+            "sec_mfa_recovery"
+          ],
+          "retrieved_doc_ids": [
+            "sec_mfa_recovery",
+            "hr_onboarding_checklist",
+            "sec_access_control",
+            "hr_leave_policy",
+            "fin_refund_policy"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            3.8865954875946045,
+            0.766650915145874,
+            -2.976632595062256,
+            -4.954324722290039,
+            -5.579653739929199
+          ],
+          "latency_ms": 159.2349000275135,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 0.4,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_multi_02",
+          "query": "How many idle minutes trigger corporate workstation screen lock, and how many hours can a privileged PostgreSQL bastion session stay open?",
+          "category": "multi_source",
+          "relevant_ids": [
+            "sec_access_control",
+            "sec_endpoint_compliance"
+          ],
+          "retrieved_doc_ids": [
+            "sec_access_control",
+            "sec_endpoint_compliance",
+            "ops_disaster_recovery",
+            "eng_api_rate_limits",
+            "eng_deployment_gates"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            4.1284098625183105,
+            1.525681734085083,
+            -3.225968360900879,
+            -4.557372093200684,
+            -5.11044979095459
+          ],
+          "latency_ms": 146.5512000140734,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 0.4,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_multi_03",
+          "query": "What per-token requests-per-minute limit protects the FastAPI gateway, and how many days are API gateway access logs kept in online storage?",
+          "category": "multi_source",
+          "relevant_ids": [
+            "eng_api_rate_limits",
+            "legal_retention_schedule"
+          ],
+          "retrieved_doc_ids": [
+            "eng_api_rate_limits",
+            "legal_retention_schedule",
+            "sec_access_control",
+            "sec_mfa_recovery",
+            "ops_disaster_recovery"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            5.572595596313477,
+            -2.1804451942443848,
+            -3.009838104248047,
+            -4.09733772277832,
+            -7.970125198364258
+          ],
+          "latency_ms": 149.92349996464327,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 0.4,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_multi_04",
+          "query": "What maximum urgent outage spend can VP Engineering approve verbally, and what telemetry must engineers preserve before rebooting compromised hosts?",
+          "category": "multi_source",
+          "relevant_ids": [
+            "fin_procurement_approval",
+            "ops_incident_response"
+          ],
+          "retrieved_doc_ids": [
+            "fin_procurement_approval",
+            "ops_incident_response"
+          ],
+          "returned_chunk_count": 3,
+          "rerank_scores": [
+            5.121054649353027,
+            -0.5104494690895081,
+            -6.9730682373046875
+          ],
+          "latency_ms": 116.039999993518,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_hop_01",
+          "query": "For the Bengaluru database modernization scheduled for 15 November 2026, what CSV normalization safeguard applies and what 30-minute post-release monitoring is required?",
+          "category": "multi_hop",
+          "relevant_ids": [
+            "eng_deployment_gates",
+            "proj_orion_migration"
+          ],
+          "retrieved_doc_ids": [
+            "proj_orion_migration",
+            "legal_vendor_dpa",
+            "proj_apollo_brief"
+          ],
+          "returned_chunk_count": 4,
+          "rerank_scores": [
+            0.44484785199165344,
+            -6.468560218811035,
+            -6.855161190032959,
+            -7.663071632385254
+          ],
+          "latency_ms": 141.48460002616048,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.3333333333333333,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.3333333333333333,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_hop_02",
+          "query": "What scheduled Sunday exclusion notice applies to Project Apollo's assigned service tier, and what cumulative monthly billing credit cap applies across interruptions?",
+          "category": "multi_hop",
+          "relevant_ids": [
+            "ops_platform_sla",
+            "proj_apollo_brief"
+          ],
+          "retrieved_doc_ids": [
+            "ops_platform_sla",
+            "proj_apollo_brief",
+            "proj_apollo_mirror"
+          ],
+          "returned_chunk_count": 4,
+          "rerank_scores": [
+            -0.6001287698745728,
+            -0.8927212953567505,
+            -3.6029410362243652,
+            -6.5379638671875
+          ],
+          "latency_ms": 138.87770002475008,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_hop_03",
+          "query": "How many days are immutable Chroma vector persistence snapshots retained for disaster recovery, and how many concurrent bulk upload workers per tenant prevent Chroma write starvation?",
+          "category": "multi_hop",
+          "relevant_ids": [
+            "eng_api_rate_limits",
+            "ops_disaster_recovery"
+          ],
+          "retrieved_doc_ids": [
+            "ops_disaster_recovery",
+            "eng_api_rate_limits",
+            "legal_retention_schedule",
+            "sec_access_control"
+          ],
+          "returned_chunk_count": 4,
+          "rerank_scores": [
+            3.750816583633423,
+            -0.12762226164340973,
+            -4.541321754455566,
+            -7.970305442810059
+          ],
+          "latency_ms": 133.87060002423823,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 0.6666666666666666,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_dist_01",
+          "query": "Who is the QA Lead attending Project Apollo's Wednesday steering reviews and what UAT concurrency benchmark is required before launch?",
+          "category": "distractor",
+          "relevant_ids": [
+            "proj_apollo_brief",
+            "proj_apollo_mirror"
+          ],
+          "retrieved_doc_ids": [
+            "proj_apollo_mirror",
+            "proj_apollo_brief"
+          ],
+          "returned_chunk_count": 3,
+          "rerank_scores": [
+            2.68123722076416,
+            2.5867271423339844,
+            -3.93153715133667
+          ],
+          "latency_ms": 106.68030002852902,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 0.0
+            },
+            "3": {
+              "precision": 0.6666666666666666,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            },
+            "5": {
+              "precision": 0.4,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": 1.0
+            }
+          }
+        },
+        {
+          "case_id": "hold_dist_02",
+          "query": "What nightly lodging limit applies specifically to Tier-2 domestic cities versus the fixed traveler meal cap?",
+          "category": "distractor",
+          "relevant_ids": [
+            "hr_expense_reimbursement"
+          ],
+          "retrieved_doc_ids": [
+            "hr_expense_reimbursement"
+          ],
+          "returned_chunk_count": 1,
+          "rerank_scores": [
+            4.233534812927246
+          ],
+          "latency_ms": 133.41910002054647,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_dist_03",
+          "query": "Under SLA-PLAT-9995, how many hours ahead must Sunday maintenance be announced and when are customer-script outages excluded from credits?",
+          "category": "distractor",
+          "relevant_ids": [
+            "ops_platform_sla"
+          ],
+          "retrieved_doc_ids": [
+            "ops_platform_sla",
+            "hr_leave_policy",
+            "eng_deployment_gates",
+            "sec_mfa_recovery"
+          ],
+          "returned_chunk_count": 5,
+          "rerank_scores": [
+            6.138872146606445,
+            -4.79939079284668,
+            -6.556365966796875,
+            -7.553476810455322,
+            -7.6641130447387695
+          ],
+          "latency_ms": 134.48359997710213,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.3333333333333333,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.25,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_dist_04",
+          "query": "On what condition can an annual enterprise subscription be canceled for breach after the 14-day refund period passes?",
+          "category": "distractor",
+          "relevant_ids": [
+            "fin_refund_policy"
+          ],
+          "retrieved_doc_ids": [
+            "fin_refund_policy",
+            "legal_vendor_dpa"
+          ],
+          "returned_chunk_count": 2,
+          "rerank_scores": [
+            7.279361724853516,
+            -6.4142913818359375
+          ],
+          "latency_ms": 119.10020001232624,
+          "metrics": {
+            "1": {
+              "precision": 1.0,
+              "returned_precision": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.3333333333333333,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.2,
+              "returned_precision": 0.5,
+              "recall": 1.0,
+              "mrr": 1.0,
+              "hit": 1.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_unans_01",
+          "query": "What relocation reimbursement cap applies for international private elementary school tuition?",
+          "category": "unanswerable",
+          "relevant_ids": [],
+          "retrieved_doc_ids": [],
+          "returned_chunk_count": 0,
+          "rerank_scores": [],
+          "latency_ms": 131.00589998066425,
+          "metrics": {
+            "1": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_unans_02",
+          "query": "Which corporate credit card vendor issues virtual cards with 2% airline points rebates?",
+          "category": "unanswerable",
+          "relevant_ids": [],
+          "retrieved_doc_ids": [],
+          "returned_chunk_count": 0,
+          "rerank_scores": [],
+          "latency_ms": 137.89479999104515,
+          "metrics": {
+            "1": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            }
+          }
+        },
+        {
+          "case_id": "hold_unans_03",
+          "query": "What minimum GPU VRAM is required for warehouse barcode scanners in retail stores?",
+          "category": "unanswerable",
+          "relevant_ids": [],
+          "retrieved_doc_ids": [],
+          "returned_chunk_count": 0,
+          "rerank_scores": [],
+          "latency_ms": 137.27150001795962,
+          "metrics": {
+            "1": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            },
+            "3": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            },
+            "5": {
+              "precision": 0.0,
+              "returned_precision": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0,
+              "hit": 0.0,
+              "multi_source_coverage": null
+            }
+          }
+        }
+      ]
+    }
+  },
+  "per_query_comparison": [
+    {
+      "case_id": "hold_exact_01",
+      "category": "exact_keyword",
+      "query": "What annual pricing and seat discount documentation rules apply to SKU-PRO-4200 and SKU-ADDON-RERANK?",
+      "relevant_ids": [
+        "prod_enterprise_skus"
+      ],
+      "status": "unchanged",
+      "baseline_chunks": 2,
+      "candidate_chunks": 2,
+      "baseline_docs": [
+        "prod_enterprise_skus"
+      ],
+      "candidate_docs": [
+        "prod_enterprise_skus"
+      ],
+      "dropped_docs": [],
+      "baseline_scores": [
+        4.7561,
+        3.9254
+      ],
+      "candidate_scores": [
+        4.7561,
+        3.9254
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_exact_02",
+      "category": "exact_keyword",
+      "query": "What equipment stipend code covers ergonomic chairs and external monitors up to INR 35,000?",
+      "relevant_ids": [
+        "hr_remote_work"
+      ],
+      "status": "improved",
+      "baseline_chunks": 4,
+      "candidate_chunks": 3,
+      "baseline_docs": [
+        "hr_remote_work",
+        "fin_procurement_approval",
+        "fin_refund_policy"
+      ],
+      "candidate_docs": [
+        "hr_remote_work",
+        "fin_procurement_approval"
+      ],
+      "dropped_docs": [
+        "fin_refund_policy"
+      ],
+      "baseline_scores": [
+        5.8961,
+        -7.5908,
+        -7.8252,
+        -9.488
+      ],
+      "candidate_scores": [
+        5.8961,
+        -7.5908,
+        -7.8252
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.16666666666666669,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_exact_03",
+      "category": "exact_keyword",
+      "query": "What Friday rollout freeze rule and emergency waiver condition apply under GATE-PROD-48H?",
+      "relevant_ids": [
+        "eng_deployment_gates"
+      ],
+      "status": "improved",
+      "baseline_chunks": 5,
+      "candidate_chunks": 2,
+      "baseline_docs": [
+        "eng_deployment_gates",
+        "proj_orion_migration",
+        "hr_leave_policy",
+        "legal_retention_schedule",
+        "fin_procurement_approval"
+      ],
+      "candidate_docs": [
+        "eng_deployment_gates",
+        "proj_orion_migration"
+      ],
+      "dropped_docs": [
+        "hr_leave_policy",
+        "legal_retention_schedule",
+        "fin_procurement_approval"
+      ],
+      "baseline_scores": [
+        2.4416,
+        -6.4075,
+        -8.8281,
+        -9.2164,
+        -9.4659
+      ],
+      "candidate_scores": [
+        2.4416,
+        -6.4075
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.3,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_exact_04",
+      "category": "exact_keyword",
+      "query": "Under POL-SEC-415, when do vendor transfer signed URLs expire and how are staging databases masked?",
+      "relevant_ids": [
+        "sec_data_classification"
+      ],
+      "status": "unchanged",
+      "baseline_chunks": 5,
+      "candidate_chunks": 5,
+      "baseline_docs": [
+        "sec_data_classification",
+        "legal_vendor_dpa",
+        "sec_access_control"
+      ],
+      "candidate_docs": [
+        "sec_data_classification",
+        "legal_vendor_dpa",
+        "sec_access_control"
+      ],
+      "dropped_docs": [],
+      "baseline_scores": [
+        2.6567,
+        -3.3215,
+        -5.2555,
+        -5.3828,
+        -6.4045
+      ],
+      "candidate_scores": [
+        2.6567,
+        -3.3215,
+        -5.2555,
+        -5.3828,
+        -6.4045
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_sem_01",
+      "category": "semantic",
+      "query": "Once someone leaves the company, how rapidly must their single sign-on access and API credentials be disabled?",
+      "relevant_ids": [
+        "sec_access_control"
+      ],
+      "status": "unchanged",
+      "baseline_chunks": 5,
+      "candidate_chunks": 5,
+      "baseline_docs": [
+        "sec_access_control",
+        "legal_vendor_dpa",
+        "legal_retention_schedule",
+        "hr_leave_policy",
+        "ops_disaster_recovery"
+      ],
+      "candidate_docs": [
+        "sec_access_control",
+        "legal_vendor_dpa",
+        "legal_retention_schedule",
+        "hr_leave_policy",
+        "ops_disaster_recovery"
+      ],
+      "dropped_docs": [],
+      "baseline_scores": [
+        4.5122,
+        -6.4106,
+        -7.1865,
+        -7.563,
+        -7.96
+      ],
+      "candidate_scores": [
+        4.5122,
+        -6.4106,
+        -7.1865,
+        -7.563,
+        -7.96
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_sem_02",
+      "category": "semantic",
+      "query": "Which support level troubleshoots failing webhook retries and SQL report mismatches, and what is their response SLA?",
+      "relevant_ids": [
+        "support_escalation_tiers"
+      ],
+      "status": "improved",
+      "baseline_chunks": 2,
+      "candidate_chunks": 1,
+      "baseline_docs": [
+        "support_escalation_tiers",
+        "eng_api_rate_limits"
+      ],
+      "candidate_docs": [
+        "support_escalation_tiers"
+      ],
+      "dropped_docs": [
+        "eng_api_rate_limits"
+      ],
+      "baseline_scores": [
+        3.1266,
+        -8.4312
+      ],
+      "candidate_scores": [
+        3.1266
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.5,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_sem_03",
+      "category": "semantic",
+      "query": "Are bar-only alcohol tabs or unitemized restaurant bills above two thousand rupees allowed on travel claims?",
+      "relevant_ids": [
+        "hr_expense_reimbursement"
+      ],
+      "status": "chunks_trimmed_same_doc_metrics",
+      "baseline_chunks": 2,
+      "candidate_chunks": 1,
+      "baseline_docs": [
+        "hr_expense_reimbursement"
+      ],
+      "candidate_docs": [
+        "hr_expense_reimbursement"
+      ],
+      "dropped_docs": [],
+      "baseline_scores": [
+        -6.1491,
+        -9.6596
+      ],
+      "candidate_scores": [
+        -6.1491
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_sem_04",
+      "category": "semantic",
+      "query": "What happens to scheduled automated deletion of emails and records during an active lawsuit?",
+      "relevant_ids": [
+        "legal_retention_schedule"
+      ],
+      "status": "chunks_trimmed_same_doc_metrics",
+      "baseline_chunks": 3,
+      "candidate_chunks": 2,
+      "baseline_docs": [
+        "legal_retention_schedule",
+        "legal_vendor_dpa"
+      ],
+      "candidate_docs": [
+        "legal_retention_schedule",
+        "legal_vendor_dpa"
+      ],
+      "dropped_docs": [],
+      "baseline_scores": [
+        2.7562,
+        -7.3064,
+        -9.9338
+      ],
+      "candidate_scores": [
+        2.7562,
+        -7.3064
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_multi_01",
+      "category": "multi_source",
+      "query": "How far ahead of Day-1 does IT provision hardware tokens for a new employee, and what time limit applies if an operator issues a temporary reset pass later?",
+      "relevant_ids": [
+        "hr_onboarding_checklist",
+        "sec_mfa_recovery"
+      ],
+      "status": "unchanged",
+      "baseline_chunks": 5,
+      "candidate_chunks": 5,
+      "baseline_docs": [
+        "sec_mfa_recovery",
+        "hr_onboarding_checklist",
+        "sec_access_control",
+        "hr_leave_policy",
+        "fin_refund_policy"
+      ],
+      "candidate_docs": [
+        "sec_mfa_recovery",
+        "hr_onboarding_checklist",
+        "sec_access_control",
+        "hr_leave_policy",
+        "fin_refund_policy"
+      ],
+      "dropped_docs": [],
+      "baseline_scores": [
+        3.8866,
+        0.7667,
+        -2.9766,
+        -4.9543,
+        -5.5797
+      ],
+      "candidate_scores": [
+        3.8866,
+        0.7667,
+        -2.9766,
+        -4.9543,
+        -5.5797
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": 0.0,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_multi_02",
+      "category": "multi_source",
+      "query": "How many idle minutes trigger corporate workstation screen lock, and how many hours can a privileged PostgreSQL bastion session stay open?",
+      "relevant_ids": [
+        "sec_access_control",
+        "sec_endpoint_compliance"
+      ],
+      "status": "unchanged",
+      "baseline_chunks": 5,
+      "candidate_chunks": 5,
+      "baseline_docs": [
+        "sec_access_control",
+        "sec_endpoint_compliance",
+        "ops_disaster_recovery",
+        "eng_api_rate_limits",
+        "eng_deployment_gates"
+      ],
+      "candidate_docs": [
+        "sec_access_control",
+        "sec_endpoint_compliance",
+        "ops_disaster_recovery",
+        "eng_api_rate_limits",
+        "eng_deployment_gates"
+      ],
+      "dropped_docs": [],
+      "baseline_scores": [
+        4.1284,
+        1.5257,
+        -3.226,
+        -4.5574,
+        -5.1104
+      ],
+      "candidate_scores": [
+        4.1284,
+        1.5257,
+        -3.226,
+        -4.5574,
+        -5.1104
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": 0.0,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_multi_03",
+      "category": "multi_source",
+      "query": "What per-token requests-per-minute limit protects the FastAPI gateway, and how many days are API gateway access logs kept in online storage?",
+      "relevant_ids": [
+        "eng_api_rate_limits",
+        "legal_retention_schedule"
+      ],
+      "status": "unchanged",
+      "baseline_chunks": 5,
+      "candidate_chunks": 5,
+      "baseline_docs": [
+        "eng_api_rate_limits",
+        "legal_retention_schedule",
+        "sec_access_control",
+        "sec_mfa_recovery",
+        "ops_disaster_recovery"
+      ],
+      "candidate_docs": [
+        "eng_api_rate_limits",
+        "legal_retention_schedule",
+        "sec_access_control",
+        "sec_mfa_recovery",
+        "ops_disaster_recovery"
+      ],
+      "dropped_docs": [],
+      "baseline_scores": [
+        5.5726,
+        -2.1804,
+        -3.0098,
+        -4.0973,
+        -7.9701
+      ],
+      "candidate_scores": [
+        5.5726,
+        -2.1804,
+        -3.0098,
+        -4.0973,
+        -7.9701
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": 0.0,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_multi_04",
+      "category": "multi_source",
+      "query": "What maximum urgent outage spend can VP Engineering approve verbally, and what telemetry must engineers preserve before rebooting compromised hosts?",
+      "relevant_ids": [
+        "fin_procurement_approval",
+        "ops_incident_response"
+      ],
+      "status": "improved",
+      "baseline_chunks": 5,
+      "candidate_chunks": 3,
+      "baseline_docs": [
+        "fin_procurement_approval",
+        "ops_incident_response",
+        "support_escalation_tiers",
+        "hr_expense_reimbursement"
+      ],
+      "candidate_docs": [
+        "fin_procurement_approval",
+        "ops_incident_response"
+      ],
+      "dropped_docs": [
+        "support_escalation_tiers",
+        "hr_expense_reimbursement"
+      ],
+      "baseline_scores": [
+        5.1211,
+        -0.5104,
+        -6.9731,
+        -8.1193,
+        -8.261
+      ],
+      "candidate_scores": [
+        5.1211,
+        -0.5104,
+        -6.9731
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": 0.0,
+      "returned_precision_at_5_delta": 0.5,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_hop_01",
+      "category": "multi_hop",
+      "query": "For the Bengaluru database modernization scheduled for 15 November 2026, what CSV normalization safeguard applies and what 30-minute post-release monitoring is required?",
+      "relevant_ids": [
+        "eng_deployment_gates",
+        "proj_orion_migration"
+      ],
+      "status": "improved",
+      "baseline_chunks": 5,
+      "candidate_chunks": 4,
+      "baseline_docs": [
+        "proj_orion_migration",
+        "legal_vendor_dpa",
+        "proj_apollo_brief",
+        "sec_access_control"
+      ],
+      "candidate_docs": [
+        "proj_orion_migration",
+        "legal_vendor_dpa",
+        "proj_apollo_brief"
+      ],
+      "dropped_docs": [
+        "sec_access_control"
+      ],
+      "baseline_scores": [
+        0.4448,
+        -6.4686,
+        -6.8552,
+        -7.6631,
+        -8.0709
+      ],
+      "candidate_scores": [
+        0.4448,
+        -6.4686,
+        -6.8552,
+        -7.6631
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": 0.0,
+      "returned_precision_at_5_delta": 0.08333333333333331,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_hop_02",
+      "category": "multi_hop",
+      "query": "What scheduled Sunday exclusion notice applies to Project Apollo's assigned service tier, and what cumulative monthly billing credit cap applies across interruptions?",
+      "relevant_ids": [
+        "ops_platform_sla",
+        "proj_apollo_brief"
+      ],
+      "status": "unchanged",
+      "baseline_chunks": 4,
+      "candidate_chunks": 4,
+      "baseline_docs": [
+        "ops_platform_sla",
+        "proj_apollo_brief",
+        "proj_apollo_mirror"
+      ],
+      "candidate_docs": [
+        "ops_platform_sla",
+        "proj_apollo_brief",
+        "proj_apollo_mirror"
+      ],
+      "dropped_docs": [],
+      "baseline_scores": [
+        -0.6001,
+        -0.8927,
+        -3.6029,
+        -6.538
+      ],
+      "candidate_scores": [
+        -0.6001,
+        -0.8927,
+        -3.6029,
+        -6.538
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": 0.0,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_hop_03",
+      "category": "multi_hop",
+      "query": "How many days are immutable Chroma vector persistence snapshots retained for disaster recovery, and how many concurrent bulk upload workers per tenant prevent Chroma write starvation?",
+      "relevant_ids": [
+        "eng_api_rate_limits",
+        "ops_disaster_recovery"
+      ],
+      "status": "improved",
+      "baseline_chunks": 5,
+      "candidate_chunks": 4,
+      "baseline_docs": [
+        "ops_disaster_recovery",
+        "eng_api_rate_limits",
+        "legal_retention_schedule",
+        "sec_access_control",
+        "legal_vendor_dpa"
+      ],
+      "candidate_docs": [
+        "ops_disaster_recovery",
+        "eng_api_rate_limits",
+        "legal_retention_schedule",
+        "sec_access_control"
+      ],
+      "dropped_docs": [
+        "legal_vendor_dpa"
+      ],
+      "baseline_scores": [
+        3.7508,
+        -0.1276,
+        -4.5413,
+        -7.9703,
+        -8.0053
+      ],
+      "candidate_scores": [
+        3.7508,
+        -0.1276,
+        -4.5413,
+        -7.9703
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": 0.0,
+      "returned_precision_at_5_delta": 0.09999999999999998,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_dist_01",
+      "category": "distractor",
+      "query": "Who is the QA Lead attending Project Apollo's Wednesday steering reviews and what UAT concurrency benchmark is required before launch?",
+      "relevant_ids": [
+        "proj_apollo_brief",
+        "proj_apollo_mirror"
+      ],
+      "status": "improved",
+      "baseline_chunks": 5,
+      "candidate_chunks": 3,
+      "baseline_docs": [
+        "proj_apollo_mirror",
+        "proj_apollo_brief",
+        "sec_data_classification"
+      ],
+      "candidate_docs": [
+        "proj_apollo_mirror",
+        "proj_apollo_brief"
+      ],
+      "dropped_docs": [
+        "sec_data_classification"
+      ],
+      "baseline_scores": [
+        2.6812,
+        2.5867,
+        -3.9315,
+        -8.1806,
+        -8.6379
+      ],
+      "candidate_scores": [
+        2.6812,
+        2.5867,
+        -3.9315
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": 0.0,
+      "returned_precision_at_5_delta": 0.33333333333333337,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_dist_02",
+      "category": "distractor",
+      "query": "What nightly lodging limit applies specifically to Tier-2 domestic cities versus the fixed traveler meal cap?",
+      "relevant_ids": [
+        "hr_expense_reimbursement"
+      ],
+      "status": "improved",
+      "baseline_chunks": 2,
+      "candidate_chunks": 1,
+      "baseline_docs": [
+        "hr_expense_reimbursement",
+        "hr_remote_work"
+      ],
+      "candidate_docs": [
+        "hr_expense_reimbursement"
+      ],
+      "dropped_docs": [
+        "hr_remote_work"
+      ],
+      "baseline_scores": [
+        4.2335,
+        -9.9039
+      ],
+      "candidate_scores": [
+        4.2335
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.5,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_dist_03",
+      "category": "distractor",
+      "query": "Under SLA-PLAT-9995, how many hours ahead must Sunday maintenance be announced and when are customer-script outages excluded from credits?",
+      "relevant_ids": [
+        "ops_platform_sla"
+      ],
+      "status": "unchanged",
+      "baseline_chunks": 5,
+      "candidate_chunks": 5,
+      "baseline_docs": [
+        "ops_platform_sla",
+        "hr_leave_policy",
+        "eng_deployment_gates",
+        "sec_mfa_recovery"
+      ],
+      "candidate_docs": [
+        "ops_platform_sla",
+        "hr_leave_policy",
+        "eng_deployment_gates",
+        "sec_mfa_recovery"
+      ],
+      "dropped_docs": [],
+      "baseline_scores": [
+        6.1389,
+        -4.7994,
+        -6.5564,
+        -7.5535,
+        -7.6641
+      ],
+      "candidate_scores": [
+        6.1389,
+        -4.7994,
+        -6.5564,
+        -7.5535,
+        -7.6641
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_dist_04",
+      "category": "distractor",
+      "query": "On what condition can an annual enterprise subscription be canceled for breach after the 14-day refund period passes?",
+      "relevant_ids": [
+        "fin_refund_policy"
+      ],
+      "status": "improved",
+      "baseline_chunks": 5,
+      "candidate_chunks": 2,
+      "baseline_docs": [
+        "fin_refund_policy",
+        "legal_vendor_dpa",
+        "legal_retention_schedule",
+        "sec_access_control"
+      ],
+      "candidate_docs": [
+        "fin_refund_policy",
+        "legal_vendor_dpa"
+      ],
+      "dropped_docs": [
+        "legal_retention_schedule",
+        "sec_access_control"
+      ],
+      "baseline_scores": [
+        7.2794,
+        -6.4143,
+        -8.5519,
+        -9.5925,
+        -9.9884
+      ],
+      "candidate_scores": [
+        7.2794,
+        -6.4143
+      ],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.25,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": null
+    },
+    {
+      "case_id": "hold_unans_01",
+      "category": "unanswerable",
+      "query": "What relocation reimbursement cap applies for international private elementary school tuition?",
+      "relevant_ids": [],
+      "status": "improved",
+      "baseline_chunks": 1,
+      "candidate_chunks": 0,
+      "baseline_docs": [
+        "hr_remote_work"
+      ],
+      "candidate_docs": [],
+      "dropped_docs": [
+        "hr_remote_work"
+      ],
+      "baseline_scores": [
+        -9.8399
+      ],
+      "candidate_scores": [],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": 1.0
+    },
+    {
+      "case_id": "hold_unans_02",
+      "category": "unanswerable",
+      "query": "Which corporate credit card vendor issues virtual cards with 2% airline points rebates?",
+      "relevant_ids": [],
+      "status": "improved",
+      "baseline_chunks": 3,
+      "candidate_chunks": 0,
+      "baseline_docs": [
+        "hr_expense_reimbursement",
+        "ops_platform_sla"
+      ],
+      "candidate_docs": [],
+      "dropped_docs": [
+        "hr_expense_reimbursement",
+        "ops_platform_sla"
+      ],
+      "baseline_scores": [
+        -9.0967,
+        -9.6373,
+        -9.6765
+      ],
+      "candidate_scores": [],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": 1.0
+    },
+    {
+      "case_id": "hold_unans_03",
+      "category": "unanswerable",
+      "query": "What minimum GPU VRAM is required for warehouse barcode scanners in retail stores?",
+      "relevant_ids": [],
+      "status": "improved",
+      "baseline_chunks": 1,
+      "candidate_chunks": 0,
+      "baseline_docs": [
+        "prod_enterprise_skus"
+      ],
+      "candidate_docs": [],
+      "dropped_docs": [
+        "prod_enterprise_skus"
+      ],
+      "baseline_scores": [
+        -9.4393
+      ],
+      "candidate_scores": [],
+      "recall_at_5_delta": 0.0,
+      "mrr_at_5_delta": 0.0,
+      "hit_at_5_delta": 0.0,
+      "multi_source_coverage_at_5_delta": null,
+      "returned_precision_at_5_delta": 0.0,
+      "precision_at_5_delta": 0.0,
+      "unanswerable_rejection_delta": 1.0
+    }
+  ]
+}

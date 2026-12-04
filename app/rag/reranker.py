@@ -8,9 +8,19 @@ class CrossEncoderReranker:
         self,
         model_name: str = "cross-encoder/ms-marco-MiniLM-L6-v2",
         model=None,
+        batch_size: int = 8,
+        max_length: int = 512,
+        local_files_only: bool = False,
     ) -> None:
+        if isinstance(batch_size, bool) or not isinstance(batch_size, int) or batch_size <= 0:
+            raise ValueError("batch_size must be a positive integer.")
+        if isinstance(max_length, bool) or not isinstance(max_length, int) or max_length <= 0:
+            raise ValueError("max_length must be a positive integer.")
+
         self.model_name = model_name
         self.model = model
+        self.batch_size = batch_size
+        self.max_length = max_length
         self.tokenizer = None
         self.torch = None
         self.device = None
@@ -33,9 +43,13 @@ class CrossEncoderReranker:
                 "cuda" if torch.cuda.is_available() else "cpu"
             )
 
-            self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+            self.tokenizer = AutoTokenizer.from_pretrained(
+                model_name,
+                local_files_only=local_files_only,
+            )
             self.model = AutoModelForSequenceClassification.from_pretrained(
-                model_name
+                model_name,
+                local_files_only=local_files_only,
             )
             self.model.to(self.device)
             self.model.eval()
@@ -59,14 +73,14 @@ class CrossEncoderReranker:
 
         scores = []
 
-        for start in range(0, len(pairs), 8):
-            batch = pairs[start:start + 8]
+        for start in range(0, len(pairs), self.batch_size):
+            batch = pairs[start:start + self.batch_size]
             encoded = self.tokenizer(
                 [pair[0] for pair in batch],
                 [pair[1] for pair in batch],
                 padding=True,
                 truncation=True,
-                max_length=512,
+                max_length=self.max_length,
                 return_tensors="pt",
             )
             encoded = {

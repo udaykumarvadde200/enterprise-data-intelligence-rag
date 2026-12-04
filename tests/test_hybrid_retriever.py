@@ -126,3 +126,34 @@ def test_nonpositive_top_k_raises_error(setup_retriever):
 
     with pytest.raises(ValueError, match="top_k must be greater than zero"):
         retriever.search("confidential", top_k=0)
+
+
+def test_supports_injected_sparse_retriever_without_documents():
+    class FakeSparse:
+        def __init__(self):
+            self.last_query = None
+            self.last_k = None
+
+        def search(self, query: str, k: int = 4) -> list[Document]:
+            self.last_query = query
+            self.last_k = k
+            return [make_doc("Sparse hit", "sparse.txt")]
+
+    dense = FakeVectorStore([make_doc("Dense hit", "dense.txt")])
+    sparse = FakeSparse()
+
+    retriever = HybridRetriever(
+        documents=None,
+        vector_store=dense,
+        dense_k=3,
+        sparse_k=4,
+        sparse_retriever=sparse,
+    )
+    results = retriever.search("security", top_k=2)
+
+    assert dense.last_k == 3
+    assert sparse.last_k == 4
+    assert {doc.metadata["source"] for doc in results} == {
+        "dense.txt",
+        "sparse.txt",
+    }

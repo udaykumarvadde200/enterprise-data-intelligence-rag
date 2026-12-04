@@ -4,6 +4,7 @@ from pathlib import Path
 
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
+from langchain_core.embeddings import Embeddings
 from langchain_ollama import OllamaEmbeddings
 
 
@@ -15,11 +16,16 @@ class ChromaVectorStore:
         persist_directory: str = "chroma_db",
         collection_name: str = "enterprise_knowledge",
         embedding_model: str = "nomic-embed-text",
+        embeddings: Embeddings | None = None,
     ) -> None:
         self.persist_directory = str(Path(persist_directory))
         self.collection_name = collection_name
 
-        self.embeddings = OllamaEmbeddings(model=embedding_model)
+        self.embeddings = (
+            embeddings
+            if embeddings is not None
+            else OllamaEmbeddings(model=embedding_model)
+        )
 
         self.store = Chroma(
             collection_name=collection_name,

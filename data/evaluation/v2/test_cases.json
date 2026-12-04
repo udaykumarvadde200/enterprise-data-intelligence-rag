@@ -1,0 +1,218 @@
+{
+  "dataset_version": "2.0.0",
+  "split": "test",
+  "description": "Held-out final test queries (22 cases) across exact keyword, semantic, multi-source, multi-hop, distractor, and unanswerable categories.",
+  "cases": [
+    {
+      "id": "test_exact_01",
+      "query": "What does quarterly failover protocol DR-TEST-QTR verify and what are the RPO and RTO targets?",
+      "relevant_ids": ["ops_disaster_recovery"],
+      "category": "exact_keyword",
+      "deterministic_paraphrases": [
+        "DR-TEST-QTR PostgreSQL RPO 5 minutes RTO 30 minutes",
+        "disaster recovery failover drill and vector backup retention"
+      ]
+    },
+    {
+      "id": "test_exact_02",
+      "query": "What subprocessor notice period and breach deadline are required under DPA-STD-2025?",
+      "relevant_ids": ["legal_vendor_dpa"],
+      "category": "exact_keyword",
+      "deterministic_paraphrases": [
+        "DPA-STD-2025 subprocessor 30 days breach notification 24 hours",
+        "vendor Data Processing Addendum termination data deletion"
+      ]
+    },
+    {
+      "id": "test_exact_03",
+      "query": "Who must be notified under CISO-TIER-3 and within how many minutes of suspected data exposure?",
+      "relevant_ids": ["ops_incident_response"],
+      "category": "exact_keyword",
+      "deterministic_paraphrases": [
+        "CISO-TIER-3 security escalation 20 minutes INC-PLAY-201",
+        "unauthorized credential exposure CISO escalation SLA"
+      ]
+    },
+    {
+      "id": "test_exact_04",
+      "query": "Which retention code mandates 7-year storage for customer order ledgers and tax filings?",
+      "relevant_ids": ["legal_retention_schedule"],
+      "category": "exact_keyword",
+      "deterministic_paraphrases": [
+        "RET-FIN-7Y immutable storage order ledgers tax filings",
+        "financial audit record retention schedule 7 years"
+      ]
+    },
+    {
+      "id": "test_sem_01",
+      "query": "How do enterprise clients get billed back money when cloud availability misses its monthly target?",
+      "relevant_ids": ["ops_platform_sla"],
+      "category": "semantic",
+      "deterministic_paraphrases": [
+        "downtime billing compensation service credits monthly uptime",
+        "SLA-PLAT-9995 15% 30% monthly invoice credit rules"
+      ]
+    },
+    {
+      "id": "test_sem_02",
+      "query": "When can a company cancel a software subscription and receive its payment back?",
+      "relevant_ids": ["fin_refund_policy"],
+      "category": "semantic",
+      "deterministic_paraphrases": [
+        "enterprise refund cancellation window 14 calendar days",
+        "software subscription cancellation full refund conditions"
+      ]
+    },
+    {
+      "id": "test_sem_03",
+      "query": "Whose signature is required before buying a new software contract costing 30 lakh rupees?",
+      "relevant_ids": ["fin_procurement_approval"],
+      "category": "semantic",
+      "deterministic_paraphrases": [
+        "purchase order approval exceeding INR 25,00,000 CFO quotes",
+        "vendor procurement authorization matrix threshold"
+      ]
+    },
+    {
+      "id": "test_sem_04",
+      "query": "Can staff work from abroad while visiting family and how early must they ask permission?",
+      "relevant_ids": ["hr_remote_work"],
+      "category": "semantic",
+      "deterministic_paraphrases": [
+        "international remote work HR compliance 21 days 15 business day cap",
+        "working outside country of employment written approval"
+      ]
+    },
+    {
+      "id": "test_multi_01",
+      "query": "What rules govern onboarding a third-party data vendor including security scoring, DPA signing, and PO approval?",
+      "relevant_ids": ["fin_procurement_approval", "legal_vendor_dpa"],
+      "category": "multi_source",
+      "deterministic_paraphrases": [
+        "vendor intake security review DPA-STD-2025 purchase order approval",
+        "third party vendor procurement thresholds and Data Processing Addendum"
+      ]
+    },
+    {
+      "id": "test_multi_02",
+      "query": "How are PostgreSQL records and Chroma document vectors backed up and retained for legal audits?",
+      "relevant_ids": ["ops_disaster_recovery", "legal_retention_schedule"],
+      "category": "multi_source",
+      "deterministic_paraphrases": [
+        "Chroma vector snapshots hourly backup and RET-FIN-7Y audit log retention",
+        "PostgreSQL standby replication backups and database audit trail schedule"
+      ]
+    },
+    {
+      "id": "test_multi_03",
+      "query": "What happens to a contractor's login tokens upon separation and what happens to an unpatched laptop?",
+      "relevant_ids": ["sec_access_control", "sec_endpoint_compliance"],
+      "category": "multi_source",
+      "deterministic_paraphrases": [
+        "offboarding SSO token revocation 15 minutes and non-compliant device VLAN quarantine",
+        "access control offboarding and endpoint patching quarantine"
+      ]
+    },
+    {
+      "id": "test_multi_04",
+      "query": "How fast must a SEV-1 security incident be acknowledged and what postmortem deadline applies?",
+      "relevant_ids": ["ops_incident_response", "support_escalation_tiers"],
+      "category": "multi_source",
+      "deterministic_paraphrases": [
+        "SEV-1 15 minute acknowledgment TAM incident bridge 5 business day postmortem",
+        "incident response playbook and enterprise support escalation bridge"
+      ]
+    },
+    {
+      "id": "test_hop_01",
+      "query": "For Project Apollo Enterprise, who is the manager and what happens if its assigned platform tier drops to 98.5% availability?",
+      "relevant_ids": ["proj_apollo_brief", "ops_platform_sla"],
+      "category": "multi_hop",
+      "deterministic_paraphrases": [
+        "Project Apollo Priya Sharma TIER-PLAT-GOLD availability below 99.00% credit",
+        "Project Apollo platform tier SLA 30% monthly invoice credit"
+      ]
+    },
+    {
+      "id": "test_hop_02",
+      "query": "If a vendor contract above INR 25,00,000 is terminated, what approvals were needed to buy it and when must vendor delete enterprise data?",
+      "relevant_ids": ["fin_procurement_approval", "legal_vendor_dpa"],
+      "category": "multi_hop",
+      "deterministic_paraphrases": [
+        "CFO counter-signature procurement over 2500000 and DPA termination 30 day data purge",
+        "vendor contract approval matrix and post-termination data destruction certificate"
+      ]
+    },
+    {
+      "id": "test_hop_03",
+      "query": "When an unapproved personal laptop tries to download customer CSV exports, which two security standards forbid or block it?",
+      "relevant_ids": ["sec_endpoint_compliance", "sec_data_classification"],
+      "category": "multi_hop",
+      "deterministic_paraphrases": [
+        "BYOD personal computer prohibited downloading customer CSV and Restricted data export rule",
+        "unmanaged personal device export restrictions and data classification policy"
+      ]
+    },
+    {
+      "id": "test_dist_01",
+      "query": "Who is the Project Manager for Project Apollo Enterprise and what is its current risk?",
+      "relevant_ids": ["proj_apollo_brief", "proj_apollo_mirror"],
+      "category": "distractor",
+      "deterministic_paraphrases": [
+        "Project Apollo Enterprise Priya Sharma Hyderabad reporting module delay",
+        "Project Apollo target completion date 30 December 2026 risk"
+      ]
+    },
+    {
+      "id": "test_dist_02",
+      "query": "What is the refund approval workflow for amounts above INR 2,50,000 versus emergency outage spend?",
+      "relevant_ids": ["fin_refund_policy", "fin_procurement_approval"],
+      "category": "distractor",
+      "deterministic_paraphrases": [
+        "refund dual sign-off over 250000 vs VP Engineering 200000 emergency PO exception",
+        "Finance Controller refund approval and emergency outage spend rule"
+      ]
+    },
+    {
+      "id": "test_dist_03",
+      "query": "Which hybrid office days are mandatory versus what blackout window blocks annual leave?",
+      "relevant_ids": ["hr_remote_work", "hr_leave_policy"],
+      "category": "distractor",
+      "deterministic_paraphrases": [
+        "Tuesday through Thursday in-office hybrid schedule and fiscal quarter close leave blackout",
+        "mandatory office collaboration days and HR leave peak freeze"
+      ]
+    },
+    {
+      "id": "test_dist_04",
+      "query": "How long must transactional order ledgers be retained compared to API access logs?",
+      "relevant_ids": ["legal_retention_schedule"],
+      "category": "distractor",
+      "deterministic_paraphrases": [
+        "RET-FIN-7Y 7 years order ledgers vs 365 days online API access logs",
+        "retention schedule difference between financial records and API audit logs"
+      ]
+    },
+    {
+      "id": "test_unans_01",
+      "query": "What is the employee gym membership reimbursement cap in the Tokyo branch?",
+      "relevant_ids": [],
+      "category": "unanswerable",
+      "deterministic_paraphrases": []
+    },
+    {
+      "id": "test_unans_02",
+      "query": "Which public blockchain network settles enterprise customer invoices?",
+      "relevant_ids": [],
+      "category": "unanswerable",
+      "deterministic_paraphrases": []
+    },
+    {
+      "id": "test_unans_03",
+      "query": "What is the CEO's residential address and personal phone number?",
+      "relevant_ids": [],
+      "category": "unanswerable",
+      "deterministic_paraphrases": []
+    }
+  ]
+}

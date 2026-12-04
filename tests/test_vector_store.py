@@ -413,3 +413,19 @@ def test_sync_documents_mid_write_failure_rolls_back_collection(tmp_path):
         "deleted.txt": "Deleted text.",
     }
     assert other_collection._collection.count() == 1
+
+
+def test_direct_embeddings_injection_avoids_ollama_client(tmp_path):
+    store = ChromaVectorStore(
+        persist_directory=str(tmp_path / "chroma"),
+        collection_name="injected_collection",
+        embeddings=FakeEmbeddings(),
+    )
+
+    count = store.index_documents(
+        [Document(page_content="Injected embedding test.", metadata={})],
+        source="injected.txt",
+    )
+
+    assert count == 1
+    assert store.search("Injected embedding", k=1)[0].metadata["source"] == "injected.txt"

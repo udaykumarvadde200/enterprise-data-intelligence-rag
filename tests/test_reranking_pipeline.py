@@ -4,6 +4,7 @@ import pytest
 import torch
 from langchain_core.documents import Document
 
+from app.rag.config import RetrievalConfig
 from app.rag.context_filter import ContextFilter
 from app.rag.ollama_reranker import OllamaRelevanceReranker
 from app.rag.reranker import CrossEncoderReranker
@@ -317,3 +318,84 @@ def test_torch_reranker_preserves_score_and_document_association_across_batches(
         assert item.metadata["rerank_score"] == pytest.approx(
             score_by_text[item.page_content]
         )
+
+
+def test_retrieval_config_preserves_production_defaults_and_validates():
+    cfg = RetrievalConfig()
+    assert cfg.chunk_size == 800
+    assert cfg.chunk_overlap == 150
+    assert cfg.dense_k == 10
+    assert cfg.sparse_k == 10
+    assert cfg.fusion_k == 60
+    assert cfg.candidate_k == 10
+    assert cfg.rerank_k == 5
+    assert cfg.max_chunks == 5
+    assert cfg.max_characters == 6000
+    assert cfg.min_score == -8.0
+    assert cfg.multi_query_alternatives == 0
+    assert cfg.dedup_before_rerank is False
+
+    with pytest.raises(ValueError, match="chunk_overlap"):
+        RetrievalConfig(chunk_size=100, chunk_overlap=100)
+    with pytest.raises(ValueError, match="min_score"):
+        RetrievalConfig(min_score=float("nan"))
+    with pytest.raises(ValueError, match="multi_query_alternatives"):
+        RetrievalConfig(multi_query_alternatives=-1)
+
+
+def test_pipeline_dedup_before_rerank_frees_rerank_slots():
+    # Two duplicate texts across distinct sources followed by a unique doc.
+    docs = [
+        doc("Shared summary text.", source="doc_a.txt"),
+        doc("Shared summary text.", source="doc_b.txt"),
+        doc("Unique third document.", source="doc_c.txt"),
+    ]
+
+    class SpyReranker:
+        def __init__(self):
+            self.seen_inputs = []
+
+        def rerank(self, query, documents, top_k=5):
+            self.seen_inputs.append([d.page_content for d in documents])
+            return [
+                Document(
+                    page_content=d.page_content,
+                    metadata={**d.metadata, "rerank_score": 1.0},
+                )
+                for d in documents[:top_k]
+            ]
+
+    reranker_after = SpyReranker()
+    pipeline_after = RetrievalPipeline(
+        hybrid_retriever=FakeHybridRetriever(docs),
+        reranker=reranker_after,
+        context_filter=ContextFilter(max_chunks=5),
+        candidate_k=3,
+        rerank_k=2,
+        query_generator=FakeQueryGenerator(),
+        dedup_before_rerank=False,
+    )
+    out_after = pipeline_after.search("test query")
+    assert reranker_after.seen_inputs == [
+        ["Shared summary text.", "Shared summary text.", "Unique third document."]
+    ]
+    assert [d.page_content for d in out_after] == ["Shared summary text."]
+
+    reranker_before = SpyReranker()
+    pipeline_before = RetrievalPipeline(
+        hybrid_retriever=FakeHybridRetriever(docs),
+        reranker=reranker_before,
+        context_filter=ContextFilter(max_chunks=5),
+        candidate_k=3,
+        rerank_k=2,
+        query_generator=FakeQueryGenerator(),
+        dedup_before_rerank=True,
+    )
+    out_before = pipeline_before.search("test query")
+    assert reranker_before.seen_inputs == [
+        ["Shared summary text.", "Unique third document."]
+    ]
+    assert [d.page_content for d in out_before] == [
+        "Shared summary text.",
+        "Unique third document.",
+    ]

@@ -1,0 +1,178 @@
+{
+  "dataset_version": "2.0.0",
+  "split": "validation",
+  "description": "Validation queries (18 cases) for ContextFilter threshold calibration and dedup-vs-rerank ablation.",
+  "cases": [
+    {
+      "id": "val_exact_01",
+      "query": "What triggers diagnostic code ERR-AUTH-719 and how long is the lockout?",
+      "relevant_ids": ["sec_access_control"],
+      "category": "exact_keyword",
+      "deterministic_paraphrases": [
+        "ERR-AUTH-719 privilege escalation lockout duration",
+        "POL-SEC-402 authentication lockout diagnostic code"
+      ]
+    },
+    {
+      "id": "val_exact_02",
+      "query": "What is the base annual price and seat limit for SKU-ENT-8400?",
+      "relevant_ids": ["prod_enterprise_skus"],
+      "category": "exact_keyword",
+      "deterministic_paraphrases": [
+        "SKU-ENT-8400 pricing and named analyst seats",
+        "Enterprise Data Intelligence Suite license seat quota"
+      ]
+    },
+    {
+      "id": "val_exact_03",
+      "query": "What does alert code IAM-BYPASS-09 track and how long is a temporary bypass token valid?",
+      "relevant_ids": ["sec_mfa_recovery"],
+      "category": "exact_keyword",
+      "deterministic_paraphrases": [
+        "IAM-BYPASS-09 temporary hardware reset pass expiry",
+        "IT Service Desk MFA bypass token duration"
+      ]
+    },
+    {
+      "id": "val_sem_01",
+      "query": "How many vacation days off do staff earn per year and how many can roll over?",
+      "relevant_ids": ["hr_leave_policy"],
+      "category": "semantic",
+      "deterministic_paraphrases": [
+        "annual paid leave entitlement carryover limit",
+        "employee paid time off accrual and carry forward"
+      ]
+    },
+    {
+      "id": "val_sem_02",
+      "query": "How much money can new remote hires spend on setting up their home desk and chair?",
+      "relevant_ids": ["hr_remote_work"],
+      "category": "semantic",
+      "deterministic_paraphrases": [
+        "home workstation equipment allowance stipend",
+        "remote work ergonomic chair monitor reimbursement"
+      ]
+    },
+    {
+      "id": "val_sem_03",
+      "query": "What happens if an employee loses their two-factor login device?",
+      "relevant_ids": ["sec_mfa_recovery"],
+      "category": "semantic",
+      "deterministic_paraphrases": [
+        "lost authenticator emergency backup verification codes",
+        "MFA credential recovery runbook Service Desk"
+      ]
+    },
+    {
+      "id": "val_multi_01",
+      "query": "What encryption and retention rules apply to customer tax and payment records?",
+      "relevant_ids": ["sec_data_classification", "legal_retention_schedule"],
+      "category": "multi_source",
+      "deterministic_paraphrases": [
+        "Restricted data AES-256 encryption and 7 year financial retention",
+        "customer payment identifier security and immutable storage schedule"
+      ]
+    },
+    {
+      "id": "val_multi_02",
+      "query": "What are the endpoint compliance requirements and what happens if a new hire skips security training?",
+      "relevant_ids": ["sec_endpoint_compliance", "hr_onboarding_checklist"],
+      "category": "multi_source",
+      "deterministic_paraphrases": [
+        "managed laptop encryption quarantine and SEC-101 training suspension",
+        "device patching compliance and new hire onboarding security training"
+      ]
+    },
+    {
+      "id": "val_multi_03",
+      "query": "What are the API upload size and SQL timeout limits along with the pre-release rollback and canary monitoring rules?",
+      "relevant_ids": ["eng_api_rate_limits", "eng_deployment_gates"],
+      "category": "multi_source",
+      "deterministic_paraphrases": [
+        "FastAPI 15 MiB upload cap 10000 ms SQL timeout GATE-PROD-48H rollback canary",
+        "API rate limits query timeout and production release canary monitoring"
+      ]
+    },
+    {
+      "id": "val_hop_01",
+      "query": "What uptime percentage and invoice credit apply to Project Apollo's production service tier if uptime drops to 99.5%?",
+      "relevant_ids": ["proj_apollo_brief", "ops_platform_sla"],
+      "category": "multi_hop",
+      "deterministic_paraphrases": [
+        "Project Apollo TIER-PLAT-GOLD monthly uptime commitment and billing credit",
+        "TIER-PLAT-GOLD SLA availability below 99.95% compensation"
+      ]
+    },
+    {
+      "id": "val_hop_02",
+      "query": "Before Project Orion executes a database schema cutover, what 48-hour release readiness checks and Friday restrictions apply?",
+      "relevant_ids": ["proj_orion_migration", "eng_deployment_gates"],
+      "category": "multi_hop",
+      "deterministic_paraphrases": [
+        "Project Orion GATE-PROD-48H rollback script and Friday change freeze",
+        "GATE-PROD-48H deployment gate testing and release freeze window"
+      ]
+    },
+    {
+      "id": "val_hop_03",
+      "query": "If a Tier-2 specialist detects a multi-customer outage, which incident bridge code applies and how fast must leadership acknowledge?",
+      "relevant_ids": ["support_escalation_tiers", "ops_incident_response"],
+      "category": "multi_hop",
+      "deterministic_paraphrases": [
+        "Tier-2 escalation to INC-SEV1-15M Incident Commander acknowledgment",
+        "SEV-1 multi-account outage escalation playbook response time"
+      ]
+    },
+    {
+      "id": "val_dist_01",
+      "query": "Who is the Project Manager for Project Orion and what is its main data risk?",
+      "relevant_ids": ["proj_orion_migration"],
+      "category": "distractor",
+      "deterministic_paraphrases": [
+        "Project Orion Project Manager Arjun Nair CSV encoding drift risk",
+        "Project Orion Bengaluru cutover date and risk register"
+      ]
+    },
+    {
+      "id": "val_dist_02",
+      "query": "What hotel lodging cap applies in Tier-1 metro cities like Hyderabad during business travel?",
+      "relevant_ids": ["hr_expense_reimbursement"],
+      "category": "distractor",
+      "deterministic_paraphrases": [
+        "corporate travel domestic hotel cap INR 9500 Bengaluru Hyderabad",
+        "expense reimbursement lodging and daily meal allowance"
+      ]
+    },
+    {
+      "id": "val_dist_03",
+      "query": "What weekly steering cadence and beta walkthrough actions exist for Project Apollo?",
+      "relevant_ids": ["proj_apollo_brief", "proj_apollo_mirror"],
+      "category": "distractor",
+      "deterministic_paraphrases": [
+        "Project Apollo Wednesday steering review and October UAT action items",
+        "Project Apollo stakeholder cadence and committee tracker"
+      ]
+    },
+    {
+      "id": "val_unans_01",
+      "query": "What is the company cafeteria lunch menu and pricing on Fridays?",
+      "relevant_ids": [],
+      "category": "unanswerable",
+      "deterministic_paraphrases": []
+    },
+    {
+      "id": "val_unans_02",
+      "query": "What quarterly cash dividend per share did the board declare in Q4?",
+      "relevant_ids": [],
+      "category": "unanswerable",
+      "deterministic_paraphrases": []
+    },
+    {
+      "id": "val_unans_03",
+      "query": "How do retail consumers claim screen warranty repairs for personal smartphones?",
+      "relevant_ids": [],
+      "category": "unanswerable",
+      "deterministic_paraphrases": []
+    }
+  ]
+}

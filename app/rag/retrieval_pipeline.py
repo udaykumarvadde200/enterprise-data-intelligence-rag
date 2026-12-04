@@ -21,6 +21,14 @@ class DocumentReranker(Protocol):
         ...
 
 
+@runtime_checkable
+class QueryGenerator(Protocol):
+    """Structural interface for query expansion / multi-query generation."""
+
+    def generate(self, question: str) -> list[str]:
+        ...
+
+
 class RetrievalPipeline:
     """Generate queries, retrieve, fuse, rerank, and filter evidence."""
 
@@ -31,8 +39,9 @@ class RetrievalPipeline:
         context_filter: ContextFilter | None = None,
         candidate_k: int = 10,
         rerank_k: int = 5,
-        query_generator: MultiQueryGenerator | None = None,
+        query_generator: QueryGenerator | None = None,
         query_fusion: ReciprocalRankFusion | None = None,
+        dedup_before_rerank: bool = False,
     ) -> None:
         if candidate_k <= 0:
             raise ValueError("candidate_k must be greater than zero.")
@@ -46,6 +55,19 @@ class RetrievalPipeline:
         self.query_fusion = query_fusion or ReciprocalRankFusion()
         self.candidate_k = candidate_k
         self.rerank_k = rerank_k
+        self.dedup_before_rerank = dedup_before_rerank
+
+    @staticmethod
+    def _deduplicate_by_content(documents: list[Document]) -> list[Document]:
+        unique: list[Document] = []
+        seen: set[str] = set()
+        for document in documents:
+            identity = document.page_content.strip()
+            if not identity or identity in seen:
+                continue
+            seen.add(identity)
+            unique.append(document)
+        return unique
 
     def search(self, query: str) -> list[Document]:
         if not query.strip():
@@ -65,6 +87,9 @@ class RetrievalPipeline:
             ranked_lists,
             top_k=self.candidate_k,
         )
+
+        if self.dedup_before_rerank:
+            candidates = self._deduplicate_by_content(candidates)
 
         if not candidates:
             return []

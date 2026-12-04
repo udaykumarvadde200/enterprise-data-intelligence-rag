@@ -1,0 +1,218 @@
+{
+  "dataset_version": "2.0.0",
+  "split": "holdout",
+  "description": "Sealed fresh final holdout queries (22 cases) non-overlapping with validation and diagnostic test splits, across exact_keyword, semantic, multi_source, multi_hop, distractor, and unanswerable categories.",
+  "cases": [
+    {
+      "id": "hold_exact_01",
+      "query": "What annual pricing and seat discount documentation rules apply to SKU-PRO-4200 and SKU-ADDON-RERANK?",
+      "relevant_ids": ["prod_enterprise_skus"],
+      "category": "exact_keyword",
+      "deterministic_paraphrases": [
+        "SKU-PRO-4200 INR 180000 SKU-ADDON-RERANK GPU cross-encoder node",
+        "SKU-PRO-4200 25% educational non-profit discount Deal Desk"
+      ]
+    },
+    {
+      "id": "hold_exact_02",
+      "query": "What equipment stipend code covers ergonomic chairs and external monitors up to INR 35,000?",
+      "relevant_ids": ["hr_remote_work"],
+      "category": "exact_keyword",
+      "deterministic_paraphrases": [
+        "HR-WFH-35K home workstation equipment allowance GST tax invoice",
+        "HR-WFH-35K ergonomic chair noise-canceling headset reimbursement"
+      ]
+    },
+    {
+      "id": "hold_exact_03",
+      "query": "What Friday rollout freeze rule and emergency waiver condition apply under GATE-PROD-48H?",
+      "relevant_ids": ["eng_deployment_gates"],
+      "category": "exact_keyword",
+      "deterministic_paraphrases": [
+        "GATE-PROD-48H Friday 2:00 PM IST freeze SEV-1 hotfix waiver",
+        "production deployment freeze Friday afternoon dual peer review"
+      ]
+    },
+    {
+      "id": "hold_exact_04",
+      "query": "Under POL-SEC-415, when do vendor transfer signed URLs expire and how are staging databases masked?",
+      "relevant_ids": ["sec_data_classification"],
+      "category": "exact_keyword",
+      "deterministic_paraphrases": [
+        "POL-SEC-415 24 hours signed URL expiry deterministic synthetic tokens",
+        "Restricted fields staging synthetic masking and vendor transfer expiry"
+      ]
+    },
+    {
+      "id": "hold_sem_01",
+      "query": "Once someone leaves the company, how rapidly must their single sign-on access and API credentials be disabled?",
+      "relevant_ids": ["sec_access_control"],
+      "category": "semantic",
+      "deterministic_paraphrases": [
+        "employee separation IAM SSO token revocation 15 minutes API keys",
+        "offboarding entitlement cleanup identity management"
+      ]
+    },
+    {
+      "id": "hold_sem_02",
+      "query": "Which support level troubleshoots failing webhook retries and SQL report mismatches, and what is their response SLA?",
+      "relevant_ids": ["support_escalation_tiers"],
+      "category": "semantic",
+      "deterministic_paraphrases": [
+        "Tier-2 Technical Specialists webhook retry failures SQL discrepancy 2 business hours",
+        "customer support triage API error investigation window"
+      ]
+    },
+    {
+      "id": "hold_sem_03",
+      "query": "Are bar-only alcohol tabs or unitemized restaurant bills above two thousand rupees allowed on travel claims?",
+      "relevant_ids": ["hr_expense_reimbursement"],
+      "category": "semantic",
+      "deterministic_paraphrases": [
+        "non-reimbursable alcohol-only receipts itemized tax receipt above INR 1500",
+        "expense reimbursement non-eligible claims and Finance audit"
+      ]
+    },
+    {
+      "id": "hold_sem_04",
+      "query": "What happens to scheduled automated deletion of emails and records during an active lawsuit?",
+      "relevant_ids": ["legal_retention_schedule"],
+      "category": "semantic",
+      "deterministic_paraphrases": [
+        "General Counsel litigation legal hold freeze automated purge schedule",
+        "regulatory hold override archive preservation protocol"
+      ]
+    },
+    {
+      "id": "hold_multi_01",
+      "query": "How far ahead of Day-1 does IT provision hardware tokens for a new employee, and what time limit applies if an operator issues a temporary reset pass later?",
+      "relevant_ids": ["hr_onboarding_checklist", "sec_mfa_recovery"],
+      "category": "multi_source",
+      "deterministic_paraphrases": [
+        "IT pre-start provisioning 5 business days and 6 hour hardware-reset pass",
+        "new hire Day-1 hardware key setup and temporary MFA bypass validity"
+      ]
+    },
+    {
+      "id": "hold_multi_02",
+      "query": "How many idle minutes trigger corporate workstation screen lock, and how many hours can a privileged PostgreSQL bastion session stay open?",
+      "relevant_ids": ["sec_endpoint_compliance", "sec_access_control"],
+      "category": "multi_source",
+      "deterministic_paraphrases": [
+        "5 minutes workstation idle screen lock and 4 hour bastion session cap",
+        "managed device screen timeout and production database FIDO2 session limit"
+      ]
+    },
+    {
+      "id": "hold_multi_03",
+      "query": "What per-token requests-per-minute limit protects the FastAPI gateway, and how many days are API gateway access logs kept in online storage?",
+      "relevant_ids": ["eng_api_rate_limits", "legal_retention_schedule"],
+      "category": "multi_source",
+      "deterministic_paraphrases": [
+        "60 requests per minute client token limit and 365 days online API access logs",
+        "API gateway rate limiting and operational access log retention"
+      ]
+    },
+    {
+      "id": "hold_multi_04",
+      "query": "What maximum urgent outage spend can VP Engineering approve verbally, and what telemetry must engineers preserve before rebooting compromised hosts?",
+      "relevant_ids": ["fin_procurement_approval", "ops_incident_response"],
+      "category": "multi_source",
+      "deterministic_paraphrases": [
+        "VP Engineering INR 200000 emergency outage spend and volatile logs memory snapshots",
+        "emergency outage PO remediation exception and incident containment evidence"
+      ]
+    },
+    {
+      "id": "hold_hop_01",
+      "query": "For the Bengaluru database modernization scheduled for 15 November 2026, what CSV normalization safeguard applies and what 30-minute post-release monitoring is required?",
+      "relevant_ids": ["proj_orion_migration", "eng_deployment_gates"],
+      "category": "multi_hop",
+      "deterministic_paraphrases": [
+        "Project Orion 15 November 2026 UTF-8-SIG normalization and GATE-PROD-48H 30 minute canary",
+        "Bengaluru warehouse cutover CSV encoding mitigation and canary monitoring window"
+      ]
+    },
+    {
+      "id": "hold_hop_02",
+      "query": "What scheduled Sunday exclusion notice applies to Project Apollo's assigned service tier, and what cumulative monthly billing credit cap applies across interruptions?",
+      "relevant_ids": ["proj_apollo_brief", "ops_platform_sla"],
+      "category": "multi_hop",
+      "deterministic_paraphrases": [
+        "Project Apollo TIER-PLAT-GOLD 72 hours Sunday maintenance notice and 35% credit cap",
+        "TIER-PLAT-GOLD SLA Sunday maintenance exclusion and recurring fee credit limit"
+      ]
+    },
+    {
+      "id": "hold_hop_03",
+      "query": "How many days are immutable Chroma vector persistence snapshots retained for disaster recovery, and how many concurrent bulk upload workers per tenant prevent Chroma write starvation?",
+      "relevant_ids": ["ops_disaster_recovery", "eng_api_rate_limits"],
+      "category": "multi_hop",
+      "deterministic_paraphrases": [
+        "Chroma vector snapshot 35 days retention and 2 concurrent upload workers per tenant",
+        "immutable regional Chroma backup retention and bulk ingestion concurrency throttling"
+      ]
+    },
+    {
+      "id": "hold_dist_01",
+      "query": "Who is the QA Lead attending Project Apollo's Wednesday steering reviews and what UAT concurrency benchmark is required before launch?",
+      "relevant_ids": ["proj_apollo_brief", "proj_apollo_mirror"],
+      "category": "distractor",
+      "deterministic_paraphrases": [
+        "Project Apollo QA Lead Meera Nair Wednesday steering and 500 concurrent dashboard sessions",
+        "Project Apollo UAT load testing sign-off dependencies"
+      ]
+    },
+    {
+      "id": "hold_dist_02",
+      "query": "What nightly lodging limit applies specifically to Tier-2 domestic cities versus the fixed traveler meal cap?",
+      "relevant_ids": ["hr_expense_reimbursement"],
+      "category": "distractor",
+      "deterministic_paraphrases": [
+        "Tier-2 cities domestic hotel INR 6500 per night and INR 2000 meal cap",
+        "travel reimbursement Tier-2 lodging allowance vs daily per diem"
+      ]
+    },
+    {
+      "id": "hold_dist_03",
+      "query": "Under SLA-PLAT-9995, how many hours ahead must Sunday maintenance be announced and when are customer-script outages excluded from credits?",
+      "relevant_ids": ["ops_platform_sla"],
+      "category": "distractor",
+      "deterministic_paraphrases": [
+        "SLA-PLAT-9995 72 hours advance Sunday maintenance and customer-supplied scripts exclusion",
+        "platform SLA scheduled maintenance announcement lead time and billing exclusions"
+      ]
+    },
+    {
+      "id": "hold_dist_04",
+      "query": "On what condition can an annual enterprise subscription be canceled for breach after the 14-day refund period passes?",
+      "relevant_ids": ["fin_refund_policy"],
+      "category": "distractor",
+      "deterministic_paraphrases": [
+        "uncured material breach 30 calendar days written notice Vendor Legal cancellation",
+        "multi-year enterprise contract post-14-day proration exception"
+      ]
+    },
+    {
+      "id": "hold_unans_01",
+      "query": "What relocation reimbursement cap applies for international private elementary school tuition?",
+      "relevant_ids": [],
+      "category": "unanswerable",
+      "deterministic_paraphrases": []
+    },
+    {
+      "id": "hold_unans_02",
+      "query": "Which corporate credit card vendor issues virtual cards with 2% airline points rebates?",
+      "relevant_ids": [],
+      "category": "unanswerable",
+      "deterministic_paraphrases": []
+    },
+    {
+      "id": "hold_unans_03",
+      "query": "What minimum GPU VRAM is required for warehouse barcode scanners in retail stores?",
+      "relevant_ids": [],
+      "category": "unanswerable",
+      "deterministic_paraphrases": []
+    }
+  ]
+}

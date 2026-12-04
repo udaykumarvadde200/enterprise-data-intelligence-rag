@@ -18,12 +18,15 @@ from app.ingestion.text_splitter import TextChunker
 from app.llm.ollama_client import OllamaClient
 from app.memory.long_term_memory import LongTermMemory
 from app.rag.answer_generator import GroundedAnswerGenerator
+from app.rag.config import RetrievalConfig
 from app.rag.context_filter import ContextFilter
 from app.rag.hybrid_retriever import HybridRetriever
+from app.rag.multi_query_generator import MultiQueryGenerator
 from app.rag.reranker import CrossEncoderReranker
 from app.rag.query_rewriter import QueryRewriter
 from app.rag.rag_service import RAGService
 from app.rag.retrieval_pipeline import RetrievalPipeline
+from app.rag.rrf import ReciprocalRankFusion
 from app.rag.vector_store import ChromaVectorStore
 from app.sql.sql_pipeline import SQLPipeline
 from app.writes.parser import (
@@ -75,11 +78,13 @@ class EnterpriseWorkflow:
         rag_service: RAGService | None = None,
         long_term_memory: LongTermMemory | None = None,
         purchase_writer: PurchaseWriter | None = None,
+        retrieval_config: RetrievalConfig | None = None,
     ):
         self.router = QueryRouter()
         self.sql_pipelines: dict[tuple[str, str], SQLPipeline] = {}
         self.checkpointer = MemorySaver()
         self._rag_service = rag_service
+        self.retrieval_config = retrieval_config or RetrievalConfig()
         self.long_term_memory = long_term_memory or LongTermMemory()
         self.query_rewriter = QueryRewriter()
         self.purchase_writer = purchase_writer or PurchaseWriter()
@@ -149,8 +154,12 @@ class EnterpriseWorkflow:
                 f"Document directory not found: {documents_dir.resolve()}"
             )
 
+        config = self.retrieval_config
         loader = DocumentLoader()
-        chunker = TextChunker()
+        chunker = TextChunker(
+            chunk_size=config.chunk_size,
+            chunk_overlap=config.chunk_overlap,
+        )
         all_chunks: list[Document] = []
         documents_by_source: dict[str, list[Document]] = {}
 
@@ -189,9 +198,9 @@ class EnterpriseWorkflow:
             )
 
         vector_store = ChromaVectorStore(
-            persist_directory="chroma_db",
-            collection_name="enterprise_knowledge",
-            embedding_model="nomic-embed-text",
+            persist_directory=config.persist_directory,
+            collection_name=config.collection_name,
+            embedding_model=config.embedding_model,
         )
 
         try:
@@ -203,23 +212,32 @@ class EnterpriseWorkflow:
             hybrid_retriever = HybridRetriever(
                 documents=all_chunks,
                 vector_store=vector_store,
-                dense_k=10,
-                sparse_k=10,
-                fusion_k=60,
+                dense_k=config.dense_k,
+                sparse_k=config.sparse_k,
+                fusion_k=config.fusion_k,
+            )
+
+            query_generator = MultiQueryGenerator(
+                max_alternatives=config.multi_query_alternatives,
             )
 
             retrieval_pipeline = RetrievalPipeline(
                 hybrid_retriever=hybrid_retriever,
                 reranker=CrossEncoderReranker(
-                    model_name="cross-encoder/ms-marco-MiniLM-L6-v2",
+                    model_name=config.reranker_model,
+                    batch_size=config.rerank_batch_size,
+                    max_length=config.rerank_max_length,
                 ),
                 context_filter=ContextFilter(
-                    max_chunks=5,
-                    max_characters=6000,
-                    min_score=-10.0,
+                    max_chunks=config.max_chunks,
+                    max_characters=config.max_characters,
+                    min_score=config.min_score,
                 ),
-                candidate_k=10,
-                rerank_k=5,
+                candidate_k=config.candidate_k,
+                rerank_k=config.rerank_k,
+                query_generator=query_generator,
+                query_fusion=ReciprocalRankFusion(k=config.fusion_k),
+                dedup_before_rerank=config.dedup_before_rerank,
             )
 
             self._rag_service = RAGService(
