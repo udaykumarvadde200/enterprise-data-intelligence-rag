@@ -1,6 +1,7 @@
 
 from contextlib import asynccontextmanager
 from pathlib import Path
+import re
 from threading import Lock
 from typing import Any
 import logging
@@ -49,6 +50,7 @@ app = FastAPI(
 DOCUMENTS_DIR = Path("data/documents")
 SUPPORTED_EXTENSIONS = DocumentLoader.SUPPORTED_EXTENSIONS
 MAX_UPLOAD_BYTES = 15 * 1024 * 1024  # 15 MiB
+SAFE_IDENTIFIER_RE = re.compile(r"^[A-Za-z0-9_.:@-]{1,128}$")
 
 
 class AskRequest(BaseModel):
@@ -87,16 +89,22 @@ def ask(request: AskRequest) -> AskResponse:
             detail="Question must not be empty.",
         )
 
-    if not thread_id:
+    if not thread_id or not SAFE_IDENTIFIER_RE.fullmatch(thread_id):
         raise HTTPException(
             status_code=422,
-            detail="Thread ID must not be empty.",
+            detail=(
+                "Thread ID must be 1-128 characters using letters, numbers, "
+                "or _ . : @ -."
+            ),
         )
 
-    if not user_id:
+    if not user_id or not SAFE_IDENTIFIER_RE.fullmatch(user_id):
         raise HTTPException(
             status_code=422,
-            detail="User ID must not be empty.",
+            detail=(
+                "User ID must be 1-128 characters using letters, numbers, "
+                "or _ . : @ -."
+            ),
         )
 
     try:
@@ -188,6 +196,11 @@ async def upload_document(
 
     DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
     destination = DOCUMENTS_DIR / filename
+    if destination.resolve().parent != DOCUMENTS_DIR.resolve():
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid filename.",
+        )
 
     # Exclusive creation prevents accidental overwrites.
     try:

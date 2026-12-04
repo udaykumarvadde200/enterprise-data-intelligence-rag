@@ -56,6 +56,22 @@ def test_ask_rejects_blank_question():
     assert response.status_code == 422
 
 
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"question": "Hi", "thread_id": "../escape"},
+        {"question": "Hi", "user_id": "bad\nuser"},
+        {"question": "Hi", "user_id": "   "},
+    ],
+)
+def test_ask_rejects_unsafe_client_identifiers(payload):
+    client = TestClient(main.app)
+
+    response = client.post("/ask", json=payload)
+
+    assert response.status_code == 422
+
+
 def test_upload_document_and_refresh_workflow(tmp_path, monkeypatch):
     fake = FakeWorkflow()
     monkeypatch.setattr(main, "workflow", fake)
