@@ -1,0 +1,19 @@
+customer_id,product,amount,order_date
+2,SKU-ENT-8400 License,480000.00,2026-10-15
+2,USB-C Adapter,450.00,2026-11-02
+3,Workstation Laptop,115000.00,2026-10-20
+3,SKU-ADDON-RERANK Node,95000.00,2026-11-18
+4,SKU-PRO-4200 Pack,180000.00,2026-10-25
+4,Monitor,32000.00,2026-11-12
+5,Ethernet Patch Cable,299.00,2026-11-05
+5,Mechanical Keyboard,6500.00,2026-11-22
+6,PostgreSQL Support Retainer,150000.00,2026-09-30
+6,Wireless Mouse Pad,350.00,2026-11-19
+7,Standing Desk,28500.00,2026-10-08
+7,Ergonomic Chair,24000.00,2026-10-08
+8,SKU-ENT-8400 License,480000.00,2026-11-01
+8,Cloud Backup Storage,42000.00,2026-11-28
+9,Workstation Laptop,115000.00,2026-10-14
+9,Laptop Sleeve,490.00,2026-11-25
+10,Webcam Privacy Cover,199.00,2026-11-10
+10,Monitor,32000.00,2026-11-29
