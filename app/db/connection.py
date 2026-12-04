@@ -9,7 +9,7 @@ from typing import Iterator
 from dotenv import load_dotenv
 import psycopg
 from psycopg.conninfo import make_conninfo
-from psycopg_pool import ConnectionPool
+from psycopg_pool import ConnectionPool, PoolTimeout
 
 load_dotenv()
 
@@ -320,6 +320,23 @@ class DatabaseConnection:
         return self.validate_config().make_conninfo()
 
     @staticmethod
+    def _probe_connection_error(
+        settings: DatabaseSettings, conninfo: str
+    ) -> str | None:
+        """Probe once after pool open timeout to expose auth/host cause."""
+        try:
+            with psycopg.connect(
+                conninfo,
+                connect_timeout=min(settings.connect_timeout, 2),
+            ):
+                return None
+        except Exception as probe_exc:
+            msg = str(probe_exc).strip().splitlines()[0]
+            if settings.password and settings.password in msg:
+                msg = msg.replace(settings.password, "***")
+            return msg
+
+    @staticmethod
     def _configure_readonly_connection(conn: psycopg.Connection) -> None:
         conn.read_only = True
 
@@ -361,6 +378,18 @@ class DatabaseConnection:
             )
             try:
                 pool.open(wait=wait, timeout=settings.timeout)
+            except PoolTimeout as exc:
+                _close_pool_safely(pool)
+                detail = self._probe_connection_error(settings, conninfo)
+                role_kind = "read-only " if self.readonly else ""
+                if detail:
+                    raise RuntimeError(
+                        f"PostgreSQL {role_kind}pool initialization failed "
+                        f"for user {settings.user!r} on "
+                        f"{settings.host}:{settings.port}/{settings.dbname}: "
+                        f"{detail}"
+                    ) from exc
+                raise
             except Exception:
                 _close_pool_safely(pool)
                 raise

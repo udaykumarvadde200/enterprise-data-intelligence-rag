@@ -1,5 +1,4 @@
 
-import os
 from uuid import uuid4
 
 import pytest
@@ -7,29 +6,51 @@ import pytest
 from app.db.connection import DatabaseConnection
 from app.db.migrations import MigrationRunner
 from app.memory.long_term_memory import LongTermMemory
+from tests.conftest import create_test_database, drop_test_database
 
 
 @pytest.fixture
-def postgres_memory():
-    """Run only when real PostgreSQL integration testing is enabled."""
-    if os.getenv("RUN_POSTGRES_INTEGRATION") != "1":
-        pytest.skip(
-            "Set RUN_POSTGRES_INTEGRATION=1 to enable PostgreSQL tests."
-        )
-
-    db = DatabaseConnection()
-    MigrationRunner(db=db).apply_migrations()
-    memory = LongTermMemory(db=db)
-    memory.initialize()
-
-    user_id = f"pytest-user-{uuid4().hex}"
-    memory_key = f"pytest-memory-{uuid4().hex}"
-
+def postgres_memory(real_postgres_server):
+    """Run against a unique isolated test database on the ephemeral server."""
+    dbname = create_test_database(real_postgres_server, prefix="rag_mem_")
+    db = DatabaseConnection(
+        host=real_postgres_server["host"],
+        port=real_postgres_server["port"],
+        dbname=dbname,
+        user=real_postgres_server["admin_user"],
+        password=real_postgres_server["admin_password"],
+        min_size=1,
+        max_size=3,
+    )
     try:
-        yield memory, user_id, memory_key
+        MigrationRunner(db=db).apply_migrations()
+        memory = LongTermMemory(db=db)
+        memory.initialize()
+
+        user_id = f"pytest-user-{uuid4().hex}"
+        memory_key = f"pytest-memory-{uuid4().hex}"
+
+        try:
+            yield memory, user_id, memory_key
+        finally:
+            memory.delete(user_id, memory_key)
     finally:
-        memory.delete(user_id, memory_key)
         db.close()
+        drop_test_database(real_postgres_server, dbname)
+
+
+def test_postgres_memory_fixture_uses_isolated_database(
+    postgres_memory, real_postgres_server
+):
+    memory, _, _ = postgres_memory
+    with memory.db.connect() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT current_database();")
+            current_db = cur.fetchone()[0]
+
+    assert current_db.startswith("rag_mem_")
+    assert current_db != "enterprise_rag"
+    assert memory.db.validate_config().port == real_postgres_server["port"]
 
 
 def test_postgres_memory_persists_and_updates(postgres_memory):

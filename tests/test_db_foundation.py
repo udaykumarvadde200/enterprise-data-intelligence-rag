@@ -127,6 +127,48 @@ def test_readonly_requires_separate_readonly_credentials(monkeypatch):
         DatabaseConnection.assert_distinct_roles(app_explicit, ro_explicit)
 
 
+def test_app_and_readonly_resolve_distinct_env_credentials(monkeypatch):
+    _set_valid_pg_env(monkeypatch)
+    app_settings = DatabaseConnection().validate_config()
+    ro_settings = DatabaseConnection.for_readonly().validate_config()
+
+    assert app_settings.user == "rag_app"
+    assert app_settings.password == "app-secret-pass"
+    assert ro_settings.user == "rag_readonly"
+    assert ro_settings.password == "ro-secret-pass"
+    assert ro_settings.readonly is True
+
+
+def test_pool_timeout_surfaces_sanitized_auth_failure(monkeypatch):
+    from psycopg_pool import PoolTimeout
+
+    _set_valid_pg_env(monkeypatch)
+    broken_pool = MagicMock()
+    broken_pool.closed = False
+    broken_pool.open.side_effect = PoolTimeout("pool initialization incomplete")
+
+    with (
+        patch("app.db.connection.ConnectionPool", return_value=broken_pool),
+        patch(
+            "app.db.connection.psycopg.connect",
+            side_effect=RuntimeError(
+                'FATAL: password authentication failed for user "rag_readonly" '
+                "(secret ro-secret-pass)"
+            ),
+        ),
+    ):
+        ro_db = DatabaseConnection.for_readonly()
+        with pytest.raises(RuntimeError) as exc_info:
+            ro_db.initialize_pool(wait=True)
+
+    msg = str(exc_info.value)
+    assert "read-only pool initialization failed" in msg
+    assert "rag_readonly" in msg
+    assert "password authentication failed" in msg
+    assert "ro-secret-pass" not in msg
+    broken_pool.close.assert_called_once()
+
+
 @pytest.mark.parametrize(
     "overrides",
     [

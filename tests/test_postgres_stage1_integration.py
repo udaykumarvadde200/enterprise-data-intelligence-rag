@@ -1,10 +1,5 @@
 from datetime import datetime, timezone
-import os
 from pathlib import Path
-import shutil
-import socket
-import subprocess
-import tempfile
 from threading import Event
 from types import SimpleNamespace
 from uuid import uuid4
@@ -29,184 +24,18 @@ from app.sql.sql_pipeline import SQLPipeline
 from app.sql.sql_validator import SQLValidator
 from app.writes.parser import parse_purchase
 from app.writes.service import PurchaseWriter
+from tests.conftest import create_test_database, drop_test_database
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ROLES_SQL_PATH = REPO_ROOT / "db" / "roles" / "setup_readonly_role.sql"
 
 
-def _find_pg_bin_dir() -> Path | None:
-    configured = os.getenv("POSTGRES_BIN_DIR")
-    if configured:
-        candidate = Path(configured)
-        if (candidate / "initdb.exe").is_file() or (candidate / "initdb").is_file():
-            return candidate
-
-    pg_ctl = shutil.which("pg_ctl")
-    initdb = shutil.which("initdb")
-    if pg_ctl and initdb:
-        return Path(pg_ctl).parent
-
-    win_base = Path(r"C:\Program Files\PostgreSQL")
-    if win_base.is_dir():
-        for version_dir in sorted(win_base.iterdir(), reverse=True):
-            bin_dir = version_dir / "bin"
-            if (bin_dir / "initdb.exe").is_file() and (bin_dir / "pg_ctl.exe").is_file():
-                return bin_dir
-
-    return None
-
-
-def _free_port() -> int:
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-        sock.bind(("127.0.0.1", 0))
-        return sock.getsockname()[1]
-
-
-@pytest.fixture(scope="module")
-def real_postgres_server(tmp_path_factory):
-    """
-    Provide a real PostgreSQL instance for integration testing.
-
-    Skips unless RUN_POSTGRES_INTEGRATION=1. Uses externally configured
-    POSTGRES_* credentials if provided, otherwise boots an isolated ephemeral
-    PostgreSQL cluster from local PostgreSQL binaries.
-    """
-    if os.getenv("RUN_POSTGRES_INTEGRATION") != "1":
-        pytest.skip(
-            "Set RUN_POSTGRES_INTEGRATION=1 to run real PostgreSQL integration tests."
-        )
-
-    if os.getenv("POSTGRES_HOST") and os.getenv("POSTGRES_PORT"):
-        yield {
-            "host": os.environ["POSTGRES_HOST"],
-            "port": int(os.environ["POSTGRES_PORT"]),
-            "admin_user": os.environ["POSTGRES_USER"],
-            "admin_password": os.environ["POSTGRES_PASSWORD"],
-            "admin_db": os.environ["POSTGRES_DB"],
-            "ephemeral": False,
-        }
-        return
-
-    pg_bin = _find_pg_bin_dir()
-    if pg_bin is None:
-        pytest.skip(
-            "PostgreSQL binaries not found and POSTGRES_HOST/POSTGRES_PORT not set."
-        )
-
-    suffix = ".exe" if os.name == "nt" else ""
-    initdb_bin = str(pg_bin / f"initdb{suffix}")
-    pg_ctl_bin = str(pg_bin / f"pg_ctl{suffix}")
-
-    with tempfile.TemporaryDirectory(prefix="pg_stage1_") as tmp_dir:
-        root = Path(tmp_dir)
-        data_dir = root / "data"
-        log_file = root / "postgres.log"
-        pw_file = root / "pw.txt"
-        ctl_out = root / "pg_ctl.out"
-        admin_pw = "pg_stage1_admin_pw"
-        pw_file.write_text(admin_pw, encoding="utf-8")
-
-        init_res = subprocess.run(
-            [
-                initdb_bin,
-                "-D",
-                str(data_dir),
-                "-U",
-                "postgres",
-                "--auth=scram-sha-256",
-                f"--pwfile={pw_file}",
-                "-E",
-                "UTF8",
-                "--no-sync",
-            ],
-            input="",
-            capture_output=True,
-            text=True,
-            timeout=60,
-            check=False,
-        )
-        if init_res.returncode != 0:
-            pytest.fail(f"initdb failed:\n{init_res.stdout}\n{init_res.stderr}")
-
-        port = _free_port()
-        with ctl_out.open("w", encoding="utf-8") as out_handle:
-            start_res = subprocess.run(
-                [
-                    pg_ctl_bin,
-                    "-D",
-                    str(data_dir),
-                    "-l",
-                    str(log_file),
-                    "-o",
-                    f"-p {port} -h 127.0.0.1",
-                    "-w",
-                    "start",
-                ],
-                stdout=out_handle,
-                stderr=subprocess.STDOUT,
-                timeout=60,
-                check=False,
-            )
-        if start_res.returncode != 0:
-            details = ctl_out.read_text(errors="replace")
-            pg_log = log_file.read_text(errors="replace") if log_file.exists() else ""
-            pytest.fail(f"pg_ctl start failed:\n{details}\n{pg_log}")
-
-        try:
-            yield {
-                "host": "127.0.0.1",
-                "port": port,
-                "admin_user": "postgres",
-                "admin_password": admin_pw,
-                "admin_db": "postgres",
-                "ephemeral": True,
-            }
-        finally:
-            subprocess.run(
-                [pg_ctl_bin, "-D", str(data_dir), "-m", "immediate", "stop"],
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                timeout=30,
-                check=False,
-            )
-
-
 def _create_test_database(server: dict) -> str:
-    dbname = f"rag_stage1_{uuid4().hex[:10]}"
-    with psycopg.connect(
-        host=server["host"],
-        port=server["port"],
-        dbname=server["admin_db"],
-        user=server["admin_user"],
-        password=server["admin_password"],
-        autocommit=True,
-    ) as conn:
-        with conn.cursor() as cur:
-            cur.execute(f'CREATE DATABASE "{dbname}";')
-    return dbname
+    return create_test_database(server, prefix="rag_stage1_")
 
 
 def _drop_test_database(server: dict, dbname: str) -> None:
-    if server.get("ephemeral"):
-        return
-    with psycopg.connect(
-        host=server["host"],
-        port=server["port"],
-        dbname=server["admin_db"],
-        user=server["admin_user"],
-        password=server["admin_password"],
-        autocommit=True,
-    ) as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                """
-                SELECT pg_terminate_backend(pid)
-                FROM pg_stat_activity
-                WHERE datname = %s AND pid <> pg_backend_pid();
-                """,
-                (dbname,),
-            )
-            cur.execute(f'DROP DATABASE IF EXISTS "{dbname}";')
+    drop_test_database(server, dbname)
 
 
 def test_clean_database_migration_initializes_tables_and_is_idempotent(
