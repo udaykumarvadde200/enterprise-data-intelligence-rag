@@ -86,6 +86,11 @@ def test_conversation_still_routes_to_general(question):
         "What is the maximum document upload size?",
         "What happens when a client receives HTTP 429?",
         "How many concurrent ingestion workers are allowed?",
+        "What protections prevent long-running SQL queries from affecting the database?",
+        "What are all the limits imposed on API requests and document uploads?",
+        "Compare API request throttling with document ingestion throttling.",
+        "Do internal health probes bypass rate limiting?",
+        "How many concurrent ingestion workers are allowed per tenant?",
     ],
 )
 def test_api_specification_and_rate_limit_queries_route_to_rag(question):

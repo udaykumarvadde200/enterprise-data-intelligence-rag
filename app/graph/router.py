@@ -144,6 +144,14 @@ class QueryRouter:
         "invoice credit",
         "service credit",
         "cutover",
+        # System & database protection specification terms
+        "protections",
+        "long-running",
+        "statement timeout",
+        "query timeout",
+        "sql queries",
+        "result cap",
+        "row cap",
     )
 
     RAG_PATTERNS = (
@@ -216,6 +224,24 @@ class QueryRouter:
         "revenue",
         "total sales",
     )
+    SYSTEM_SPEC_PHRASES = (
+        "protections",
+        "long-running",
+        "statement timeout",
+        "query timeout",
+        "sql queries",
+        "result cap",
+        "row cap",
+    )
+    DATA_ENTITY_KEYWORDS = (
+        "customer",
+        "customers",
+        "order",
+        "orders",
+        "database records",
+        "revenue",
+        "total sales",
+    )
 
     # Everything else in SQL_KEYWORDS ("customers", "orders", "show me", ...)
     # is a weak signal: those words also appear in ordinary document
@@ -262,8 +288,12 @@ class QueryRouter:
             and self._contains_phrase(normalized, self.SQL_ENTITY_KEYWORDS)
         )
 
+        is_system_spec = self._contains_phrase(
+            normalized, self.SYSTEM_SPEC_PHRASES
+        ) and not self._contains_phrase(normalized, self.DATA_ENTITY_KEYWORDS)
+
         # Document intent plus a clear request for database work is hybrid.
-        if has_rag_intent and has_strong_sql_intent:
+        if has_rag_intent and has_strong_sql_intent and not is_system_spec:
             return "hybrid"
 
         # Document intent wins over incidental database nouns such as

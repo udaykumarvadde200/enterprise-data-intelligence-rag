@@ -511,6 +511,30 @@ def test_split_claims_handles_bullets_and_preamble():
     ]
 
 
+def test_leading_attribution_with_citation_verifies_full_factual_claim():
+    good = (
+        "According to Section 1: Project Apollo Overview [S1], "
+        "the project manager of Project Apollo Enterprise is Priya Sharma."
+    )
+    verifier = ScriptedVerifier(
+        lambda c, e: "Priya Sharma" in c and "Priya Sharma" in e
+    )
+    res = run(good, verifier)
+    assert res.answer == good
+    assert res.citation_ids == ["S1"]
+    assert len(verifier.calls) == 1
+    assert "Priya Sharma" in verifier.calls[0][0]
+
+    unsupported = (
+        "According to Section 1: Project Apollo Overview [S1], "
+        "the budget is 5 crore."
+    )
+    bad_verifier = ScriptedVerifier(lambda c, _e: "5 crore" not in c)
+    abstained = run(unsupported, bad_verifier)
+    assert abstained.answer == ABSTAIN
+    assert abstained.citation_ids == []
+
+
 def test_answer_with_no_claims_fails_closed():
     generator = GroundedAnswerGenerator(
         llm=FakeLLM("x"), verifier=ScriptedVerifier()
