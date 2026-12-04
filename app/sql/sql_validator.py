@@ -1,9 +1,15 @@
+from collections.abc import Iterable
 from typing import Any
 
 import sqlglot
 from sqlglot import exp
 from sqlglot.errors import SqlglotError
 from sqlglot.optimizer.scope import traverse_scope
+
+from app.db.schema import (
+    DEFAULT_ALLOWED_SQL_TABLES,
+    DISALLOWED_SQL_SCHEMAS,
+)
 
 
 class SQLValidator:
@@ -29,11 +35,57 @@ class SQLValidator:
         if hasattr(exp, name)
     )
 
+    # Non-anonymous AST functions that expose DB metadata or amplify CPU/rows.
+    _DISALLOWED_FUNCTION_NAMES = (
+        "CurrentVersion",
+        "CurrentUser",
+        "SessionUser",
+        "CurrentDatabase",
+        "CurrentSchema",
+        "ExplodingGenerateSeries",
+        "XMLTable",
+    )
+    DISALLOWED_FUNCTION_NODES = tuple(
+        getattr(exp, name)
+        for name in _DISALLOWED_FUNCTION_NAMES
+        if hasattr(exp, name)
+    )
+
     # sqlglot parses functions it does not model as exp.Anonymous. Those are
     # rejected unless allowlisted. This blocks pg_sleep, pg_read_file,
     # nextval, lo_import, dblink, set_config and similar side-effecting or
     # file/network-reaching functions.
     ALLOWED_ANONYMOUS_FUNCTIONS = frozenset({"age"})
+
+    DISALLOWED_SYSTEM_SCHEMAS = DISALLOWED_SQL_SCHEMAS
+
+    def __init__(
+        self,
+        allowed_tables: Iterable[str] | None = None,
+        allowed_schemas: Iterable[str] | None = None,
+    ) -> None:
+        tables = (
+            DEFAULT_ALLOWED_SQL_TABLES
+            if allowed_tables is None
+            else frozenset(
+                str(name).strip() for name in allowed_tables if str(name).strip()
+            )
+        )
+        if not tables:
+            raise ValueError("allowed_tables must not be empty.")
+        self.allowed_tables = tables
+
+        if allowed_schemas is None:
+            self.allowed_schemas = None
+        else:
+            schemas = frozenset(
+                str(name).strip().lower()
+                for name in allowed_schemas
+                if str(name).strip()
+            )
+            if not schemas:
+                raise ValueError("allowed_schemas must not be empty.")
+            self.allowed_schemas = schemas
 
     def validate_syntax(self, sql: str) -> bool:
         try:
@@ -43,10 +95,6 @@ class SQLValidator:
             # ParseError and TokenError (e.g. prose containing an
             # apostrophe) must both be reported as invalid SQL.
             return False
-
-    DISALLOWED_SYSTEM_SCHEMAS = frozenset(
-        {"pg_catalog", "information_schema", "pg_toast", "pg_temp"}
-    )
 
     @staticmethod
     def _pg_identifier(node) -> str | None:
@@ -66,20 +114,22 @@ class SQLValidator:
             "pg_temp"
         )
 
-    @classmethod
-    def _allowed_schemas(cls, schema: dict) -> set[str]:
+    def _allowed_schemas(self, schema: dict) -> set[str]:
         if "schemas" in schema and schema["schemas"]:
-            configured = {str(name) for name in schema["schemas"]}
+            configured = {str(name).lower() for name in schema["schemas"]}
         elif schema.get("schema"):
-            configured = {str(schema["schema"])}
+            configured = {str(schema["schema"]).lower()}
         else:
             configured = {"public"}
 
-        return {
+        allowed = {
             name
             for name in configured
-            if not cls._is_disallowed_schema(name)
+            if not self._is_disallowed_schema(name)
         }
+        if self.allowed_schemas is not None:
+            allowed &= self.allowed_schemas
+        return allowed
 
     @classmethod
     def _cte_lookup(cls, scope: Any) -> dict[str, Any]:
@@ -242,9 +292,18 @@ class SQLValidator:
             return False
 
         valid_schema: dict[str, set[str]] = {}
+        effective_allowed = set(self.allowed_tables)
+        if schema.get("allowed_tables") is not None:
+            effective_allowed &= {
+                str(table).strip()
+                for table in schema["allowed_tables"]
+                if str(table).strip()
+            }
 
         for table_name in schema.get("tables", []):
-            valid_schema.setdefault(str(table_name), set())
+            table_str = str(table_name)
+            if table_str in effective_allowed:
+                valid_schema.setdefault(table_str, set())
 
         for (
             table_name,
@@ -254,7 +313,9 @@ class SQLValidator:
             _default,
             _position,
         ) in schema["columns"]:
-            valid_schema.setdefault(table_name, set()).add(column_name)
+            table_str = str(table_name)
+            if table_str in effective_allowed:
+                valid_schema.setdefault(table_str, set()).add(str(column_name))
 
         allowed_schemas = self._allowed_schemas(schema)
 
@@ -366,6 +427,13 @@ class SQLValidator:
 
         # Reject data-modifying statements nested anywhere in the query.
         if self.WRITE_NODES and parsed_sql.find(*self.WRITE_NODES):
+            return False
+
+        # Reject built-in functions that expose metadata or amplify rows/CPU.
+        if (
+            self.DISALLOWED_FUNCTION_NODES
+            and parsed_sql.find(*self.DISALLOWED_FUNCTION_NODES)
+        ):
             return False
 
         # Reject functions sqlglot does not recognize, unless allowlisted.

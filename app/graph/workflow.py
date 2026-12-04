@@ -11,6 +11,11 @@ from langchain_core.documents import Document
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
+from app.db.connection import DatabaseConnection
+from app.db.schema import (
+    DEFAULT_ALLOWED_SQL_TABLES,
+    DatabaseSchemaInspector,
+)
 from app.graph.router import QueryRouter
 from app.graph.state import WorkflowState
 from app.ingestion.document_loader import DocumentLoader
@@ -79,15 +84,28 @@ class EnterpriseWorkflow:
         long_term_memory: LongTermMemory | None = None,
         purchase_writer: PurchaseWriter | None = None,
         retrieval_config: RetrievalConfig | None = None,
+        app_db: DatabaseConnection | None = None,
+        readonly_db: DatabaseConnection | None = None,
+        schema_inspector: DatabaseSchemaInspector | None = None,
     ):
         self.router = QueryRouter()
+        self.app_db = app_db or DatabaseConnection()
+        self.readonly_db = readonly_db or DatabaseConnection.for_readonly()
+        self.schema_inspector = schema_inspector or DatabaseSchemaInspector(
+            self.readonly_db,
+            allowed_tables=DEFAULT_ALLOWED_SQL_TABLES,
+        )
         self.sql_pipelines: dict[tuple[str, str], SQLPipeline] = {}
         self.checkpointer = MemorySaver()
         self._rag_service = rag_service
         self.retrieval_config = retrieval_config or RetrievalConfig()
-        self.long_term_memory = long_term_memory or LongTermMemory()
+        self.long_term_memory = long_term_memory or LongTermMemory(
+            db=self.app_db
+        )
         self.query_rewriter = QueryRewriter()
-        self.purchase_writer = purchase_writer or PurchaseWriter()
+        self.purchase_writer = purchase_writer or PurchaseWriter(
+            db=self.app_db
+        )
         # Unsaved data-entry requests waiting for the user's yes/no,
         # keyed by (user_id, thread_id).
         self.pending_writes: dict[tuple[str, str], PendingPurchase] = {}
@@ -125,6 +143,47 @@ class EnterpriseWorkflow:
 
         self.graph = builder.compile(checkpointer=self.checkpointer)
 
+    def initialize_databases(self) -> None:
+        """Validate distinct RW/RO roles, open pools, and verify migrated tables."""
+        if (
+            isinstance(self.app_db, DatabaseConnection)
+            and isinstance(self.readonly_db, DatabaseConnection)
+        ):
+            DatabaseConnection.assert_distinct_roles(
+                self.app_db, self.readonly_db
+            )
+
+        try:
+            self.app_db.initialize_pool(wait=True)
+            self.readonly_db.initialize_pool(wait=True)
+
+            if isinstance(self.readonly_db, DatabaseConnection):
+                with self.readonly_db.connect() as connection:
+                    with connection.cursor() as cursor:
+                        cursor.execute(
+                            """
+                            SELECT
+                                to_regclass('public.customers') IS NOT NULL,
+                                to_regclass('public.orders') IS NOT NULL;
+                            """
+                        )
+                        row = cursor.fetchone()
+                if not row or not (row[0] and row[1]):
+                    raise RuntimeError(
+                        "Required PostgreSQL business tables (public.customers, "
+                        "public.orders) are missing or inaccessible. Run "
+                        "'python -m app.db.migrations' and apply "
+                        "'db/roles/setup_readonly_role.sql' first."
+                    )
+        except Exception:
+            self.close()
+            raise
+
+    def close(self) -> None:
+        """Close PostgreSQL connection pools cleanly on shutdown."""
+        self.app_db.close()
+        self.readonly_db.close()
+
     def refresh_documents(self) -> None:
         """Invalidate the cached RAG service after documents change."""
         self._rag_service = None
@@ -138,7 +197,10 @@ class EnterpriseWorkflow:
         cache_key = (user_id, thread_id)
 
         if cache_key not in self.sql_pipelines:
-            self.sql_pipelines[cache_key] = SQLPipeline()
+            self.sql_pipelines[cache_key] = SQLPipeline(
+                db=self.readonly_db,
+                schema_inspector=self.schema_inspector,
+            )
 
         return self.sql_pipelines[cache_key]
 

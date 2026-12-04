@@ -190,18 +190,19 @@ def main():
 
     try:
         # Leaving the `with` block commits; any error rolls everything back.
-        with DatabaseConnection().connect() as connection:
-            tables = load_schema(connection)
+        with DatabaseConnection() as db:
+            with db.connect() as connection:
+                tables = load_schema(connection)
 
-            if not args.table and not args.csv:
-                print_schema(tables)
-                print("Add rows with: python add_data.py --table NAME --csv FILE")
-                return 0
+                if not args.table and not args.csv:
+                    print_schema(tables)
+                    print("Add rows with: python add_data.py --table NAME --csv FILE")
+                    return 0
 
-            if not args.table or not args.csv:
-                raise UserError("Use --table and --csv together.")
+                if not args.table or not args.csv:
+                    raise UserError("Use --table and --csv together.")
 
-            import_csv(connection, tables, args.table, args.csv, args.commit)
+                import_csv(connection, tables, args.table, args.csv, args.commit)
         return 0
 
     except UserError as exc:

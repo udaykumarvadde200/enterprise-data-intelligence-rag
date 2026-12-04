@@ -4,6 +4,8 @@ from uuid import uuid4
 
 import pytest
 
+from app.db.connection import DatabaseConnection
+from app.db.migrations import MigrationRunner
 from app.memory.long_term_memory import LongTermMemory
 
 
@@ -15,7 +17,9 @@ def postgres_memory():
             "Set RUN_POSTGRES_INTEGRATION=1 to enable PostgreSQL tests."
         )
 
-    memory = LongTermMemory()
+    db = DatabaseConnection()
+    MigrationRunner(db=db).apply_migrations()
+    memory = LongTermMemory(db=db)
     memory.initialize()
 
     user_id = f"pytest-user-{uuid4().hex}"
@@ -25,6 +29,7 @@ def postgres_memory():
         yield memory, user_id, memory_key
     finally:
         memory.delete(user_id, memory_key)
+        db.close()
 
 
 def test_postgres_memory_persists_and_updates(postgres_memory):

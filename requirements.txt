@@ -9,6 +9,7 @@ python-dotenv==1.2.4
 
 # Database and SQL validation
 psycopg[binary]==3.3.6
+psycopg-pool==3.3.3
 sqlglot==30.21.0
 
 # LangChain and workflow orchestration

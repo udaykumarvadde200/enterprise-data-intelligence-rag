@@ -166,10 +166,11 @@ def test_schema_respects_postgresql_quoted_and_unquoted_identifiers(validator):
             ("MixedTable", "MixedCol", "text", "NO", None, 1),
         ]
     }
-    assert validator.validate_schema(
+    mixed_validator = SQLValidator(allowed_tables={"MixedTable"})
+    assert mixed_validator.validate_schema(
         'SELECT "MixedCol" FROM "MixedTable"', mixed_schema
     ) is True
-    assert validator.validate_schema(
+    assert mixed_validator.validate_schema(
         "SELECT MixedCol FROM MixedTable", mixed_schema
     ) is False
 

@@ -1,7 +1,11 @@
 import re
 
 from app.db.connection import DatabaseConnection
-from app.db.schema import DatabaseSchemaInspector
+from app.db.schema import (
+    DEFAULT_ALLOWED_SQL_SCHEMAS,
+    DEFAULT_ALLOWED_SQL_TABLES,
+    DatabaseSchemaInspector,
+)
 from app.llm.ollama_client import OllamaClient
 from app.sql.ambiguity_checker import AmbiguityChecker
 from app.sql.customer_reference_extractor import CustomerReferenceExtractor
@@ -14,16 +18,27 @@ from app.sql.clarification_resolver import ClarificationResolver
 
 
 class SQLPipeline:
-    def __init__(self):
-        self.db = DatabaseConnection()
+    def __init__(
+        self,
+        db: DatabaseConnection | None = None,
+        schema_inspector: DatabaseSchemaInspector | None = None,
+        sql_validator: SQLValidator | None = None,
+    ):
+        self.db = db or DatabaseConnection.for_readonly()
 
-        self.schema_inspector = DatabaseSchemaInspector(self.db)
+        self.schema_inspector = schema_inspector or DatabaseSchemaInspector(
+            self.db,
+            allowed_tables=DEFAULT_ALLOWED_SQL_TABLES,
+        )
         self.schema_formatter = SchemaFormatter()
 
         self.llm = OllamaClient()
 
         self.sql_generator = SQLGenerator(self.llm)
-        self.sql_validator = SQLValidator()
+        self.sql_validator = sql_validator or SQLValidator(
+            allowed_tables=DEFAULT_ALLOWED_SQL_TABLES,
+            allowed_schemas=DEFAULT_ALLOWED_SQL_SCHEMAS,
+        )
         self.sql_executor = SQLExecutor(self.db)
 
         self.customer_reference_extractor = (
@@ -196,16 +211,17 @@ class SQLPipeline:
                 }
 
         # ---------------------------------------------------------
-        # 4. Get database schema
+        # 4 & 5. Get and format database schema (allowlisted, 1-conn, cached)
         # ---------------------------------------------------------
-        schema = self.schema_inspector.get_schema()
-
-        # ---------------------------------------------------------
-        # 5. Format schema
-        # ---------------------------------------------------------
-        formatted_schema = (
-            self.schema_formatter.format_schema(schema)
-        )
+        if hasattr(self.schema_inspector, "get_schema_with_formatted"):
+            schema, formatted_schema = (
+                self.schema_inspector.get_schema_with_formatted(
+                    self.schema_formatter
+                )
+            )
+        else:
+            schema = self.schema_inspector.get_schema()
+            formatted_schema = self.schema_formatter.format_schema(schema)
 
         # ---------------------------------------------------------
         # 6. Generate SQL

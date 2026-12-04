@@ -10,26 +10,50 @@ class LongTermMemory:
     def __init__(self, db: DatabaseConnection | None = None):
         self.db = db or DatabaseConnection()
 
-    def initialize(self) -> None:
-        """Create the memory table if it does not already exist."""
+    def verify_schema(self) -> None:
+        """Verify app_internal.long_term_memories exists without executing DDL."""
         query = """
-            CREATE TABLE IF NOT EXISTS long_term_memories (
-                id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-                user_id VARCHAR(128) NOT NULL,
-                memory_key VARCHAR(200) NOT NULL,
-                memory_value TEXT NOT NULL,
-                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-                updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-                UNIQUE (user_id, memory_key)
-            );
-
-            CREATE INDEX IF NOT EXISTS idx_long_term_memories_user
-                ON long_term_memories (user_id);
+            SELECT
+                to_regnamespace('app_internal') IS NOT NULL,
+                to_regclass('app_internal.long_term_memories') IS NOT NULL,
+                to_regclass('public.long_term_memories') IS NOT NULL;
         """
 
         with self.db.connect() as connection:
             with connection.cursor() as cursor:
                 cursor.execute(query)
+                row = cursor.fetchone()
+
+        if not row:
+            raise RuntimeError(
+                "Unable to verify PostgreSQL memory schema readiness."
+            )
+
+        schema_exists, table_exists, legacy_exists = (
+            bool(row[0]),
+            bool(row[1]),
+            bool(row[2]),
+        )
+        if schema_exists and table_exists:
+            return
+
+        if legacy_exists:
+            raise RuntimeError(
+                "Database migrations have not been applied: legacy table "
+                "'public.long_term_memories' exists and "
+                "'app_internal.long_term_memories' is missing. "
+                "Run 'python -m app.db.migrations' first."
+            )
+
+        raise RuntimeError(
+            "Database schema is not initialized: "
+            "'app_internal.long_term_memories' is missing. "
+            "Run 'python -m app.db.migrations' first."
+        )
+
+    def initialize(self) -> None:
+        """Verify that migrations created the isolated app_internal memory table."""
+        self.verify_schema()
 
     def save(
         self,
@@ -48,7 +72,7 @@ class LongTermMemory:
             )
 
         query = """
-            INSERT INTO long_term_memories (
+            INSERT INTO app_internal.long_term_memories (
                 user_id, memory_key, memory_value
             )
             VALUES (%s, %s, %s)
@@ -95,7 +119,7 @@ class LongTermMemory:
 
         sql = f"""
             SELECT memory_key, memory_value, updated_at
-            FROM long_term_memories
+            FROM app_internal.long_term_memories
             WHERE user_id = %s AND ({conditions})
             ORDER BY updated_at DESC
             LIMIT %s;
@@ -124,7 +148,7 @@ class LongTermMemory:
 
         query = """
             SELECT memory_key, memory_value, created_at, updated_at
-            FROM long_term_memories
+            FROM app_internal.long_term_memories
             WHERE user_id = %s
             ORDER BY updated_at DESC;
         """
@@ -153,7 +177,7 @@ class LongTermMemory:
             raise ValueError("user_id and memory_key must not be empty.")
 
         query = """
-            DELETE FROM long_term_memories
+            DELETE FROM app_internal.long_term_memories
             WHERE user_id = %s AND memory_key = %s;
         """
 

@@ -20,17 +20,22 @@ workflow_lock = Lock()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Initialize PostgreSQL memory when the API starts."""
+    """Initialize PostgreSQL memory and connection pools on startup/shutdown."""
     try:
         workflow.long_term_memory.initialize()
+        workflow.initialize_databases()
     except Exception:
         logger.exception(
-            "Long-term memory initialization failed. "
+            "Database initialization failed. "
             "API startup aborted."
         )
+        workflow.close()
         raise
 
-    yield
+    try:
+        yield
+    finally:
+        workflow.close()
 
 
 app = FastAPI(
