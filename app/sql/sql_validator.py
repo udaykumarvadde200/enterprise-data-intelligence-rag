@@ -326,6 +326,13 @@ class SQLValidator:
             if sources is None:
                 return False
 
+            select_aliases = {
+                alias_name
+                for item in getattr(scope.expression, "selects", [])
+                if isinstance(item, exp.Alias)
+                and (alias_name := self._pg_identifier(item.args.get("alias")))
+            }
+
             # Validate only columns belonging to this SELECT,
             # excluding columns inside nested SELECT expressions.
             for column in (
@@ -378,6 +385,12 @@ class SQLValidator:
                         return False
 
                 else:
+                    if (
+                        column_name in select_aliases
+                        and column.find_ancestor(exp.Order) is not None
+                    ):
+                        continue
+
                     matching_sources = []
 
                     for source in sources.values():

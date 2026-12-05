@@ -320,6 +320,26 @@ class GroundedAnswerGenerator:
         return any(phrase in lowered for phrase in cls.INSUFFICIENCY_PHRASES)
 
     @classmethod
+    def _strip_leaked_rewrite_prefix(cls, answer: str) -> str:
+        """Remove echoed retry headers like 'Here is the rewritten answer:'."""
+        lines = answer.splitlines()
+        while lines:
+            first = lines[0].strip()
+            if not first:
+                lines.pop(0)
+                continue
+            if re.fullmatch(
+                r"(?:here\s+(?:is|are)\s+the\s+rewritten\s+(?:draft\s+)?answer\b[^.!?\n]*|"
+                r"(?:draft|cited|verified\s+grounded)\s+answer)\s*[:,.]?",
+                first,
+                re.IGNORECASE,
+            ):
+                lines.pop(0)
+                continue
+            break
+        return "\n".join(lines).strip()
+
+    @classmethod
     def _sanitize_citations(
         cls, raw_answer: str, valid_ids: set[str]
     ) -> tuple[str, list[str]]:
@@ -331,6 +351,7 @@ class GroundedAnswerGenerator:
             return ""
 
         cleaned = cls.CITATION_PATTERN.sub(validate_citation, raw_answer.strip())
+        cleaned = cls._strip_leaked_rewrite_prefix(cleaned)
         citation_ids = list(
             dict.fromkeys(
                 f"S{match}" for match in cls.CITATION_PATTERN.findall(cleaned)
