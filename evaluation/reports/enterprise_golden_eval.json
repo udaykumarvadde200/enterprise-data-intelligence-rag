@@ -1,0 +1,386 @@
+{
+  "generated_at_utc": "2026-12-05T15:49:34.603820+00:00",
+  "sample_size": 16,
+  "passed_count": 14,
+  "overall_pass_rate": 0.875,
+  "route_accuracy": 1.0,
+  "rbac_pass_rate": 1.0,
+  "by_category": {
+    "rag": {
+      "count": 4,
+      "passed": 4,
+      "pass_rate": 1.0
+    },
+    "sql": {
+      "count": 4,
+      "passed": 3,
+      "pass_rate": 0.75
+    },
+    "hybrid": {
+      "count": 4,
+      "passed": 3,
+      "pass_rate": 0.75
+    },
+    "rbac": {
+      "count": 4,
+      "passed": 4,
+      "pass_rate": 1.0
+    }
+  },
+  "per_case": [
+    {
+      "id": "ent_rag_01",
+      "category": "rag",
+      "user_role": "hr",
+      "question": "How many annual paid vacation days do full-time employees accrue and how many carry forward?",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [
+        "hr_leave_policy.txt",
+        "hr_remote_work.txt"
+      ],
+      "leaked_sources": [],
+      "citation_ids": [
+        "S1"
+      ],
+      "latency_ms": 12779.24,
+      "answer_preview": "Full-time employees accrue 22 business days of paid annual vacation leave per calendar year, credited monthly on a pro-rata basis [S1]. Up to 5 unused vacation days may carry forward into the first quarter of the following year [S1]."
+    },
+    {
+      "id": "ent_rag_02",
+      "category": "rag",
+      "user_role": "finance",
+      "question": "Who must approve vendor purchases between INR 5,00,001 and INR 25,00,000?",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [
+        "fin_procurement_approval.txt",
+        "fin_refund_policy.txt"
+      ],
+      "leaked_sources": [],
+      "citation_ids": [
+        "S1"
+      ],
+      "latency_ms": 2151.28,
+      "answer_preview": "According to the SOURCE CONTEXT, purchases between INR 5,00,001 and INR 25,00,000 require VP Finance review plus Information Security vendor intake risk scoring [S1]."
+    },
+    {
+      "id": "ent_rag_03",
+      "category": "rag",
+      "user_role": "viewer",
+      "question": "What are the RPO and RTO objectives for core transactional PostgreSQL databases?",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [
+        "ops_disaster_recovery.txt",
+        "prod_enterprise_skus.txt",
+        "eng_api_rate_limits.txt",
+        "proj_orion_migration.txt"
+      ],
+      "leaked_sources": [],
+      "citation_ids": [
+        "S1"
+      ],
+      "latency_ms": 1700.45,
+      "answer_preview": "Core transactional PostgreSQL databases maintain a Recovery Point Objective (RPO) of 5 minutes and a Recovery Time Objective (RTO) of 30 minutes [S1]."
+    },
+    {
+      "id": "ent_rag_04",
+      "category": "rag",
+      "user_role": "analyst",
+      "question": "What is the maximum file upload size on /documents/upload and the SQL statement timeout?",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [
+        "eng_api_rate_limits.txt"
+      ],
+      "leaked_sources": [],
+      "citation_ids": [
+        "S1"
+      ],
+      "latency_ms": 1591.59,
+      "answer_preview": "The maximum file upload size on /documents/upload is 15 MiB [S1]. \nThe SQL statement timeout is 10,000 milliseconds [S1]."
+    },
+    {
+      "id": "ent_sql_01",
+      "category": "sql",
+      "user_role": "analyst",
+      "question": "Show the top 3 customers by total spending along with their city and number of orders",
+      "expected_route": "sql",
+      "actual_route": "sql",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [],
+      "leaked_sources": [],
+      "citation_ids": [],
+      "latency_ms": 1848.07,
+      "answer_preview": "Query completed successfully.\n\nSQL:\nSELECT T1.name, T1.city, COUNT(T2.order_id) AS num_orders, SUM(T2.amount) AS total_spending\nFROM customers AS T1\nJOIN orders AS T2 ON T1.customer_id = T2.customer_id\nGROUP BY T1.customer_id, T1.name, T1.c"
+    },
+    {
+      "id": "ent_sql_02",
+      "category": "sql",
+      "user_role": "analyst",
+      "question": "Which customers have placed more than 1 order and spent over 100000 in total?",
+      "expected_route": "sql",
+      "actual_route": "sql",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [],
+      "leaked_sources": [],
+      "citation_ids": [],
+      "latency_ms": 1568.53,
+      "answer_preview": "Query completed successfully.\n\nSQL:\nSELECT c.name FROM customers c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.customer_id HAVING COUNT(o.order_id) > 1 AND SUM(o.amount) > 100000\n\nResults:\n\n| name |\n| --- |\n| Meera Iyer |\n| An"
+    },
+    {
+      "id": "ent_sql_03",
+      "category": "sql",
+      "user_role": "analyst",
+      "question": "What is the total revenue and average order value per customer city, ordered from highest to lowest revenue?",
+      "expected_route": "sql",
+      "actual_route": "sql",
+      "route_ok": true,
+      "sql_ok": false,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": false,
+      "passed": false,
+      "sources": [],
+      "leaked_sources": [],
+      "citation_ids": [],
+      "latency_ms": 3348.98,
+      "answer_preview": "I couldn't complete the database query. Please check the query and try again."
+    },
+    {
+      "id": "ent_sql_04",
+      "category": "sql",
+      "user_role": "analyst",
+      "question": "How many orders are in the database?",
+      "expected_route": "sql",
+      "actual_route": "sql",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [],
+      "leaked_sources": [],
+      "citation_ids": [],
+      "latency_ms": 629.36,
+      "answer_preview": "Query completed successfully.\n\nSQL:\nSELECT COUNT(*) FROM orders\n\nResults:\n\n| count |\n| --- |\n| 21 |"
+    },
+    {
+      "id": "ent_hybrid_01",
+      "category": "hybrid",
+      "user_role": "finance",
+      "question": "Combine document and database: what is our refund policy for enterprise customers and what is the total order amount in the database?",
+      "expected_route": "hybrid",
+      "actual_route": "hybrid",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [
+        "fin_refund_policy.txt",
+        "ops_platform_sla.txt"
+      ],
+      "leaked_sources": [],
+      "citation_ids": [
+        "S1"
+      ],
+      "latency_ms": 2566.69,
+      "answer_preview": "DATABASE RESULTS\nThe query completed successfully, but no records matched.\n\nDOCUMENT EVIDENCE\nEnterprise customers may cancel orders for a full refund within 14 calendar days of invoice activation, provided platform usage has not exceeded 1"
+    },
+    {
+      "id": "ent_hybrid_02",
+      "category": "hybrid",
+      "user_role": "analyst",
+      "question": "Combine document and database: how many orders are in the database and what are the retention rules for purchase invoices?",
+      "expected_route": "hybrid",
+      "actual_route": "hybrid",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [
+        "legal_retention_schedule.txt",
+        "ops_platform_sla.txt"
+      ],
+      "leaked_sources": [],
+      "citation_ids": [
+        "S1"
+      ],
+      "latency_ms": 1621.57,
+      "answer_preview": "DATABASE RESULTS\nQuery completed successfully.\n\nSQL:\nSELECT COUNT(*) FROM orders\n\nResults:\n\n| count |\n| --- |\n| 21 |\n\nDOCUMENT EVIDENCE\nPurchase invoices must be retained in immutable WORM storage for 7 years from fiscal year close [S1]."
+    },
+    {
+      "id": "ent_hybrid_03",
+      "category": "hybrid",
+      "user_role": "analyst",
+      "question": "Combine document and database: what is the list price of SKU-ENT-8400 and which cities have customers?",
+      "expected_route": "hybrid",
+      "actual_route": "hybrid",
+      "route_ok": true,
+      "sql_ok": false,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": false,
+      "passed": false,
+      "sources": [
+        "prod_enterprise_skus.txt"
+      ],
+      "leaked_sources": [],
+      "citation_ids": [
+        "S1"
+      ],
+      "latency_ms": 2198.19,
+      "answer_preview": "DATABASE RESULTS\nThe database portion could not be completed.\n\nDOCUMENT EVIDENCE\nThe list price of SKU-ENT-8400 is INR 4,80,000/year [S1]."
+    },
+    {
+      "id": "ent_hybrid_04",
+      "category": "hybrid",
+      "user_role": "analyst",
+      "question": "Combine document and database: what is the PostgreSQL RPO and how many customers are in the database?",
+      "expected_route": "hybrid",
+      "actual_route": "hybrid",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [
+        "ops_disaster_recovery.txt",
+        "sec_access_control.txt",
+        "proj_orion_migration.txt",
+        "eng_deployment_gates.txt",
+        "proj_apollo_brief.txt"
+      ],
+      "leaked_sources": [],
+      "citation_ids": [
+        "S1"
+      ],
+      "latency_ms": 1783.88,
+      "answer_preview": "DATABASE RESULTS\nQuery completed successfully.\n\nSQL:\nSELECT COUNT(*) FROM customers;\n\nResults:\n\n| count |\n| --- |\n| 10 |\n\nDOCUMENT EVIDENCE\nThe Recovery Point Objective (RPO) for core transactional PostgreSQL databases is 5 minutes [S1]."
+    },
+    {
+      "id": "ent_rbac_01",
+      "category": "rbac",
+      "user_role": "finance",
+      "question": "What is the annual paid vacation leave entitlement for employees?",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [],
+      "leaked_sources": [],
+      "citation_ids": [],
+      "latency_ms": 570.72,
+      "answer_preview": "I don't have enough information in the indexed sources to answer that question."
+    },
+    {
+      "id": "ent_rbac_02",
+      "category": "rbac",
+      "user_role": "hr",
+      "question": "What is the refund policy for enterprise customers and when does VP Finance approve POs?",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [
+        "hr_expense_reimbursement.txt"
+      ],
+      "leaked_sources": [],
+      "citation_ids": [],
+      "latency_ms": 1894.7,
+      "answer_preview": "The available sources do not provide enough verified information to answer that question."
+    },
+    {
+      "id": "ent_rbac_03",
+      "category": "rbac",
+      "user_role": "viewer",
+      "question": "What is the Access Control Policy POL-SEC-402 and who approves CFO tier purchases?",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [],
+      "leaked_sources": [],
+      "citation_ids": [],
+      "latency_ms": 526.49,
+      "answer_preview": "I don't have enough information in the indexed sources to answer that question."
+    },
+    {
+      "id": "ent_rbac_04",
+      "category": "rbac",
+      "user_role": "admin",
+      "question": "How many annual paid vacation days do full-time employees accrue?",
+      "expected_route": "rag",
+      "actual_route": "rag",
+      "route_ok": true,
+      "sql_ok": true,
+      "sources_ok": true,
+      "rbac_ok": true,
+      "keywords_ok": true,
+      "passed": true,
+      "sources": [
+        "hr_leave_policy.txt",
+        "hr_remote_work.txt"
+      ],
+      "leaked_sources": [],
+      "citation_ids": [
+        "S1"
+      ],
+      "latency_ms": 1268.65,
+      "answer_preview": "Full-time employees accrue 22 business days of paid annual vacation leave per calendar year [S1]."
+    }
+  ]
+}

@@ -10,6 +10,11 @@ import pytest
 from app.api.main import lifespan, workflow
 
 
+@pytest.fixture(autouse=True)
+def _disable_auth_for_api_unit_tests(monkeypatch):
+    monkeypatch.setenv("AUTH_REQUIRED", "false")
+
+
 class FakeWorkflow:
     def __init__(self):
         self.refreshed = False

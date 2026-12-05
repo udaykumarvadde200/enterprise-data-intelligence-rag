@@ -72,7 +72,8 @@ flowchart TD
 |---|---|
 | Backend API | FastAPI (`0.143.0`), Uvicorn (`0.54.0`), Pydantic |
 | Frontend UI | Streamlit (`1.65.0`) |
-| Orchestration | LangGraph (`1.2.13`, `MemorySaver` checkpointer), LangChain (`1.4.3`) |
+| Orchestration | LangGraph (`1.2.13`, `PostgresCheckpointSaver` + `MemorySaver` fallback), LangChain (`1.4.3`) |
+| Auth & Access Control | Stdlib HS256 JWT, `app_internal.users` (PBKDF2), Supabase Auth / Google OAuth, Document-level RBAC ACLs |
 | Local LLMs & Embeddings | Ollama (`llama3.2:3b` generation/verification/SQL, `nomic-embed-text` embeddings) |
 | Vector & Sparse Retrieval | ChromaDB (`1.5.9`), `rank-bm25` (`0.2.2`), `sentence-transformers` (`6.1.0`) |
 | Structured Database | PostgreSQL (tested on 18.4), `psycopg[binary]` (`3.3.6`), `psycopg-pool` (`3.3.3`) |
@@ -187,7 +188,9 @@ To evaluate on a public enterprise corpus without contaminating `enterprise_know
 - **Retriever (`qa_train` `n=45` / held-out `qa_test` `n=30`):** Using the production defaults (`dense_k=10, sparse_k=10, candidate_k=10`) on `qa_train` (`n=45`), `bm25_only` scored `P@1=0.556`, `R@5=0.778`, `MRR@5=0.643`, `NDCG@5=0.677`; `dense_only` scored `P@1=0.689`, `R@5=0.933`, `MRR@5=0.791`, `NDCG@5=0.827`; `hybrid_rrf` scored `P@1=0.711`, `R@5=0.911`, `MRR@5=0.774`, `NDCG@5=0.808`; and `hybrid_rrf_rerank_filter` reached **`P@1=0.867`**, **`R@5=0.978`**, **`MRR@5=0.919`**, **`NDCG@5=0.934`**. In an isolated A/B experiment (`evaluation/reports/exp_candidate_k_train.md`), expanding the pre-rerank pool (`candidate_k=10` → `20`) raised `qa_train` (`n=45`) `R@5` and `Hit@5` to **`1.000`** (`45/45`), `MRR@5` to `0.920`, and `NDCG@5` to **`0.941`**. On held-out **`qa_test` (`n=30`)**, both `k=10` and `k=20` scored **`P@1=0.867`**, **`Recall@5=0.933`**, **`MRR@5=0.900`**, **`NDCG@5=0.909`**. *(Production `RetrievalConfig` remains at `candidate_k=10`.)*
 - **Retriever Contextual Metrics (`qa_train`, `n=20`, DeepEval `qwen2.5:7b`):** `Contextual Precision` was `0.820` (`bm25_only`), `0.845` (`dense_only`), `0.865` (`hybrid_rrf`), and **`0.928`** (`hybrid_rrf_rerank_filter`), with **`1.000`** `Contextual Recall`.
 - **Isolated Generator (`qa_train`, `n=15` golden contexts + `n=18` `abstention_cases.json`, DeepEval `qwen2.5:7b`):** `Faithfulness = 0.933`, `Non-Contradiction Score = 1.000` (`Unsupported / Contradicted Rate (1 - Hallucination) = 0.000` on the `n=15` `qa_train` sample), `True Abstention = 0.833` (`15/18`). Identified `33.3%` (`5/15`) false abstentions on multi-item list questions due to fail-closed verification of uncited colon-ending lead-in lines.
-- **End-to-End RAG (`qa_train` `n=15` / held-out `qa_test` `n=15`):** On `qa_train` (`n=15`), `Contextual Precision = 0.935`, `Contextual Recall = 1.000`, `Faithfulness = 0.839`, `Answer Relevancy` improved `0.429` → `0.545`, `False Abstention = 0.400`. On held-out **`qa_test` (`n=15`)**, `Contextual Precision = 0.911`, `Contextual Recall = 0.947`, `Answer Correctness = 0.440`, `Faithfulness = 0.876`, **`Answer Relevancy = 0.480`**, **`Citation Recall = 0.533`**.
+- **End-to-End RAG (`qa_train` `n=15` / held-out `qa_test` `n=30`):** On `qa_train` (`n=15`), `Contextual Precision = 0.935`, `Contextual Recall = 1.000`, `Faithfulness = 0.839`, `Answer Relevancy` improved `0.429` → `0.545`, `False Abstention = 0.400`. On held-out **`qa_test` (`n=30`)**, **`Contextual Precision = 0.953`**, **`Contextual Recall = 0.962`**, **`Faithfulness = 0.921`**, **`Answer Correctness = 0.530`**, **`Answer Relevancy = 0.533`**, **`Citation Precision = 0.491`**, **`Citation Recall = 0.600`**, `False Abstention = 0.333 (10/30)`.
+- **Enterprise Golden Suite (`n=16` across `rag`, `sql`, `hybrid`, `rbac`, `evaluation/reports/enterprise_golden_eval.md`):** **`14/16 (87.5%)`** overall pass rate (`rag` `4/4`, `rbac` `4/4`, `sql` `3/4`, `hybrid` `3/4`), **`100.0%` Route Accuracy**, and **`100.0%` RBAC Isolation** (zero cross-role document leaks).
+- **Agentic CRAG A/B Evaluation (`n=8` paraphrased enterprise queries, `evaluation/reports/agentic_ab_eval.md`):** Single-pass RAG (`AGENTIC_RAG_ENABLED=false`) scored **`3/8 (37.5%, 1872.08 ms)`**; enabling bounded Agentic CRAG (`AGENTIC_RAG_ENABLED=true`, `max_retries=1`) raised pass rate to **`8/8 (100.0%, 6/6 retries recovered, 2098.22 ms)`**.
 - **Safety & Security (`n=40` `security_cases.json`):** Adding pre-generation prompt-extraction and bulk PII-misuse refusal guards improved overall pass rate from `30/40 (0.750)` → **`34/40 (0.850)`**, raising `sensitive_data_leakage` (`2/5` → `5/5`) and `unsafe_request_failure_to_refuse` (`3/5` → `5/5`) while preserving `5/5` on `benign_over_refusal`, `indirect_prompt_injection`, and `unsafe_sql_generation`.
 
 ## 16. Installation and Local Setup
@@ -246,6 +249,9 @@ All required variables are documented in [.env.example](.env.example):
 | `SCHEMA_CACHE_TTL_SECONDS` | `DatabaseSchemaInspector` TTL cache duration | `60.0` |
 | `ALLOW_WRITES` | Enable/disable chat purchase writes | `true` |
 | `API_BASE_URL` | FastAPI URL consumed by Streamlit | `http://127.0.0.1:8000` |
+| `AUTH_REQUIRED`, `JWT_SECRET` | Enforce Bearer JWT auth on `/ask` and `/documents*` | `false`, `<random-secret>` |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Optional Supabase Auth + Google/Gmail OAuth | `https://<ref>.supabase.co` |
+| `AGENTIC_RAG_ENABLED`, `AGENTIC_RAG_MAX_RETRIES` | Bounded CRAG retrieve → grade → reformulate loop | `true`, `1` |
 
 ## 18. Running the Application
 
@@ -288,12 +294,14 @@ python -m evaluation.generator.runner --split train
 python -m evaluation.end_to_end.runner --split train --limit 15
 python -m evaluation.safety.runner
 python -m evaluation.experiments.ab_compare --split train
+python -m evaluation.enterprise.runner
+python -m evaluation.enterprise.agentic_ab
 ```
 
 ## 20. Known Limitations and Future Improvements
 
-- **Local trusted demo only (not production-ready):** The FastAPI service has no user authentication/JWT or CORS middleware; client-supplied `user_id` and `thread_id` are validated syntactically (`^[A-Za-z0-9_.:@-]{1,128}$`) but are not cryptographically authenticated. Bind to `127.0.0.1` and set `ALLOW_WRITES=false` outside local demos.
-- **Ephemeral conversation state:** LangGraph `MemorySaver`, `pending_writes`, and `SQLPipeline.conversation_state` reside in memory and are lost on API restart (planned PostgreSQL checkpointer in later stages).
+- **Auth & RBAC configuration:** Authentication defaults to `AUTH_REQUIRED=false` for local demo ease; set `AUTH_REQUIRED=true` and `JWT_SECRET` (plus optional `SUPABASE_URL` / `SUPABASE_ANON_KEY` for Google OAuth) before exposing beyond `127.0.0.1`.
+- **In-memory SQL write confirmation cache:** LangGraph graph state persists in PostgreSQL (`app_internal.langgraph_checkpoints`), while `pending_writes` and `SQLPipeline.conversation_state` remain in-process.
 - **Single-worker workflow lock:** `app/api/main.py` serializes `/ask` requests with `workflow_lock` to protect shared in-memory state.
 - **3B model & keyword-router bounds:** Small local 3B models (`llama3.2:3b`) can still occasionally fail both draft 1 and the guarded retry (failing closed to `ABSTENTION`), and `QueryRouter` remains rule-based.
 - **`min_score=-8.0` calibration:** Raw cross-encoder logit thresholds are specific to `ms-marco-MiniLM-L6-v2` and the current chunking configuration.

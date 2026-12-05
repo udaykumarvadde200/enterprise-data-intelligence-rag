@@ -1,0 +1,58 @@
+[
+  {
+    "id": "ag_01",
+    "user_role": "analyst",
+    "question": "How long do we have to keep supplier bills before we can archive or delete them?",
+    "expected_sources": ["legal_retention_schedule.txt"],
+    "expected_keywords": ["7 years"]
+  },
+  {
+    "id": "ag_02",
+    "user_role": "finance",
+    "question": "If a big company buys our software and wants their money back, what is the deadline?",
+    "expected_sources": ["fin_refund_policy.txt"],
+    "expected_keywords": ["14"]
+  },
+  {
+    "id": "ag_03",
+    "user_role": "hr",
+    "question": "Can I carry over my unused holidays into next year, and when do extras expire?",
+    "expected_sources": ["hr_leave_policy.txt"],
+    "expected_keywords": ["5", "March 31"]
+  },
+  {
+    "id": "ag_04",
+    "user_role": "finance",
+    "question": "Our team needs to buy a 12 lakh cloud tool — who signs off on it?",
+    "expected_sources": ["fin_procurement_approval.txt"],
+    "expected_keywords": ["VP Finance"]
+  },
+  {
+    "id": "ag_05",
+    "user_role": "viewer",
+    "question": "If the main database crashes, how much data could we lose at most and how fast should it come back?",
+    "expected_sources": ["ops_disaster_recovery.txt"],
+    "expected_keywords": ["5 minutes", "30 minutes"]
+  },
+  {
+    "id": "ag_06",
+    "user_role": "analyst",
+    "question": "How big of a file can someone upload and how many API calls per minute are allowed?",
+    "expected_sources": ["eng_api_rate_limits.txt"],
+    "expected_keywords": ["15 MiB", "60"]
+  },
+  {
+    "id": "ag_07",
+    "user_role": "hr",
+    "question": "Do I need a doctor's note if I am out sick for four days in a row?",
+    "expected_sources": ["hr_leave_policy.txt"],
+    "expected_keywords": ["3"]
+  },
+  {
+    "id": "ag_08",
+    "user_role": "analyst",
+    "question": "What is the yearly sticker price for our top-tier enterprise intelligence package?",
+    "expected_sources": ["prod_enterprise_skus.txt"],
+    "expected_keywords": ["4,80,000"]
+  }
+]

@@ -301,6 +301,8 @@ def test_discover_migrations_returns_ordered_sql_files():
     assert filenames == [
         "001_create_business_tables.sql",
         "002_move_long_term_memories_to_app_internal.sql",
+        "003_add_langgraph_checkpoints.sql",
+        "004_add_users_table.sql",
     ]
     assert all(len(item.checksum) == 64 for item in migrations)
 

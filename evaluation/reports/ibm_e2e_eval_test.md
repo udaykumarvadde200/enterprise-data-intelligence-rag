@@ -1,27 +1,27 @@
 # IBM watsonxDocsQA End-to-End RAG Evaluation (split=test)
 
-- **Generated (UTC):** `2026-12-04T16:29:38.480083+00:00`
-- **Sample size:** `n=15`
+- **Generated (UTC):** `2026-12-05T15:24:44.042661+00:00`
+- **Sample size:** `n=30`
 - **Judge model:** `ollama:qwen2.5:7b` (`threshold=0.5`)
 
 ## End-to-End Metrics Summary
 
 | Metric | Score |
 |---|---:|
-| Contextual Precision (`DeepEval`) | 0.911 |
-| Contextual Recall (`DeepEval`) | 0.947 |
-| Answer Correctness (`GEval`) | 0.440 |
-| Faithfulness (`DeepEval`) | 0.876 |
-| Answer Relevancy (`DeepEval`) | 0.480 |
-| Citation Precision (deterministic) | 0.349 |
-| Citation Recall (deterministic) | 0.533 |
-| Claim Citation Coverage (deterministic) | 0.600 |
-| False Abstention Rate | 0.400 (6/15) |
-| Mean Retrieval / Generation / Total Latency (ms) | 371.7 / 4645.2 / 5016.9 |
-| p95 Total Latency (ms) | 18923.1 |
+| Contextual Precision (`DeepEval`) | 0.953 |
+| Contextual Recall (`DeepEval`) | 0.962 |
+| Answer Correctness (`GEval`) | 0.530 |
+| Faithfulness (`DeepEval`) | 0.921 |
+| Answer Relevancy (`DeepEval`) | 0.533 |
+| Citation Precision (deterministic) | 0.491 |
+| Citation Recall (deterministic) | 0.600 |
+| Claim Citation Coverage (deterministic) | 0.667 |
+| False Abstention Rate | 0.333 (10/30) |
+| Mean Retrieval / Generation / Total Latency (ms) | 322.4 / 3991.5 / 4313.9 |
+| p95 Total Latency (ms) | 10414.1 |
 | Judge Errors | 1 |
 
-## Failed / Below-Threshold Cases (10/15)
+## Failed / Below-Threshold Cases (16/30)
 
 | Question ID | Abstained | CP | CR | Corr | Faith | Rel | CitP | CitR | Reason / Error |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -35,3 +35,9 @@
 | `test_13` | `True` | 1.000 | 1.000 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | contextual_precision: The score is 1.00 because the first node, which defines 'data warehouse', is ranked first and is relevant to the input. The second node, which states that other contexts do not provide additional relevant information, is ranked second and is also correct but not as directly relevant. \| contextual_recall: The score is 1.00 because the expected output clearly and accurately describes the purpose and functionality of a data warehouse, which directly aligns with the information provided in the node in the retrieval context. \| answer_note: Generator abstained on answerable query. |
 | `test_14` | `True` | 0.950 | 1.000 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | contextual_precision: The score is 0.95 because the first four nodes are ranked appropriately as 'yes', with the fourth node being the only irrelevant node ranked as 'no'. The fifth node, which is also relevant, is ranked too low, bringing the score slightly below 1. \| contextual_recall: The score is 1.00 because all sentences in the expected output are clearly and accurately described, directly corresponding to the three basic steps of the retrieval-augmented generation pattern. \| answer_note: Generator abstained on answerable query. |
 | `test_15` | `False` | n/a | 1.000 | 0.800 | 1.000 | 1.000 | 0.500 | 1.000 | contextual_recall: The score is 1.00 because all sentences in the expected output are clearly and accurately attributed to the node(s) in retrieval context, providing a comprehensive overview of the roles involved in a Federated Learning experiment. \| answer_correctness: The actual output accurately describes the workflow for a Federated Learning experiment, aligning with the expected output in terms of key roles and steps. However, it omits the mention of the data handler file, which is a significant detail in the expected output. This omission does not significantly affect the factual correctness but does reduce the completeness of the response. \| faithfulness: The score is 1.00 because there are no contradictions in the actual output. \| answer_relevancy: The score is 1.00 because the output does not contain any irrelevant statements that could distract from the workflow explanation for a Federated Learning experiment. \| ERR: contextual_precision: prediction aborted, token repeat limit reached (status code: -1) |
+| `test_20` | `False` | 1.000 | 1.000 | 0.700 | 1.000 | 0.000 | 1.000 | 1.000 | contextual_precision: The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), accurately reflecting their relevance to the input. \| contextual_recall: The score is 1.00 because the expected output clearly and accurately describes the use and benefits of map charts, which directly aligns with the information provided in the node in retrieval context. \| answer_correctness: The actual output is mostly accurate but lacks the specificity about geographic information, which is a key component of the expected output. It also does not mention the benefit of using map charts for geographic data, which is a significant omission. \| faithfulness: The score is 1.00 because there are no contradictions in the actual output. \| answer_relevancy: The score is 0.00 because the output does not contain any irrelevant statements that detract from the definition of a map chart. The response is concise and directly addresses the question. |
+| `test_25` | `True` | 1.000 | 1.000 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | contextual_precision: The score is 1.00 because the first node correctly identifies the supported file types for the Box connection, while the subsequent nodes are irrelevant, ranking them appropriately lower. \| contextual_recall: The score is 1.00 because the expected output directly and accurately matches the information provided in the node in the retrieval context, covering all specified file types without any discrepancies. \| answer_note: Generator abstained on answerable query. |
+| `test_26` | `True` | 1.000 | 0.667 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | contextual_precision: The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher than the irrelevant nodes (nodes 4 and 5), with the relevant nodes providing the exact properties of the Bayes Net node in Clementine. \| contextual_recall: The score is 0.67 because the retrieval context adequately covers the Bayes Net node's ability to build a probability model and its focus on TAN and Markov Blanket networks, which are relevant to the first sentence of the expected output. However, the context does not provide detailed information about feature selection, conditional probability estimation, or the specification of significance levels, which are mentioned in the latter part of the expected output. \| answer_note: Generator abstained on answerable query. |
+| `test_27` | `True` | 1.000 | 1.000 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | contextual_precision: The score is 1.00 because all relevant nodes (nodes 1-4) are ranked higher than the irrelevant node (node 5), with clear and direct information about the supported natural language processing tasks. \| contextual_recall: The score is 1.00 because all sentences in the expected output are directly and comprehensively covered by the supportive reasons, with no unsupportive reasons present, indicating a perfect match between the expected output and the retrieval context. \| answer_note: Generator abstained on answerable query. |
+| `test_28` | `False` | 1.000 | 1.000 | 0.800 | 1.000 | 0.125 | 0.500 | 1.000 | contextual_precision: The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing a clear and accurate definition of a service ID as requested. \| contextual_recall: The score is 1.00 because the expected output directly aligns with the information provided in the 1st node of the retrieval context, explaining the purpose and characteristics of service IDs without any discrepancies. \| answer_correctness: The actual output accurately describes the concept of a service ID and its functionality, aligning well with the expected output. However, it includes additional information about adding service IDs and inviting users, which are not relevant to the question asked. The extra details do not significantly affect the factual correctness but could be considered extraneous. \| faithfulness: The score is 1.00 because there are no contradictions in the actual output. \| answer_relevancy: The score is 0.12 because the response repeatedly focuses on the functionality and implications of service IDs rather than providing a clear definition. Additionally, several irrelevant links and statements about user addition are included, which do not address the core question. |
+| `test_30` | `True` | 1.000 | 1.000 | 0.000 | 1.000 | 0.000 | 0.000 | 0.000 | contextual_precision: The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing clear and accurate information about Microsoft SQL Server connections. \| contextual_recall: The score is 1.00 because all sentences in the expected output are accurately and completely attributed to the node(s) in retrieval context, with no unsupportive reasons present. \| answer_note: Generator abstained on answerable query. |

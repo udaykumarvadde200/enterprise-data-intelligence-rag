@@ -117,6 +117,20 @@ class MigrationRunner:
                     for row in cursor.fetchall()
                 }
 
+    @staticmethod
+    def _checksum_matches(
+        migration: MigrationFile,
+        recorded_checksum: str,
+    ) -> bool:
+        if recorded_checksum == migration.checksum:
+            return True
+        lf_sql = migration.sql.replace("\r\n", "\n")
+        crlf_sql = lf_sql.replace("\n", "\r\n")
+        return recorded_checksum in {
+            hashlib.sha256(lf_sql.encode("utf-8")).hexdigest(),
+            hashlib.sha256(crlf_sql.encode("utf-8")).hexdigest(),
+        }
+
     def status(self) -> dict[str, list[str]]:
         """Return lists of applied and pending migration filenames."""
         migrations = discover_migrations(self.migrations_dir)
@@ -130,7 +144,7 @@ class MigrationRunner:
                 pending_files.append(migration.filename)
             else:
                 recorded_filename, recorded_checksum = recorded
-                if recorded_checksum != migration.checksum:
+                if not self._checksum_matches(migration, recorded_checksum):
                     raise ValueError(
                         f"Checksum mismatch for applied migration "
                         f"{migration.filename} (recorded as {recorded_filename})."
@@ -168,7 +182,7 @@ class MigrationRunner:
                     existing = recorded.get(migration.version)
                     if existing is not None:
                         _, recorded_checksum = existing
-                        if recorded_checksum != migration.checksum:
+                        if not self._checksum_matches(migration, recorded_checksum):
                             raise ValueError(
                                 f"Checksum mismatch for already-applied "
                                 f"migration {migration.filename}."

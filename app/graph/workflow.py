@@ -8,9 +8,9 @@ from typing import Any
 
 from dotenv import load_dotenv
 from langchain_core.documents import Document
-from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
+from app.auth.rbac import format_allowed_roles_metadata, roles_for_document
 from app.db.connection import DatabaseConnection
 from app.db.schema import (
     DEFAULT_ALLOWED_SQL_TABLES,
@@ -22,6 +22,8 @@ from app.ingestion.document_loader import DocumentLoader
 from app.ingestion.text_splitter import TextChunker
 from app.llm.ollama_client import OllamaClient
 from app.memory.long_term_memory import LongTermMemory
+from app.memory.postgres_checkpointer import PostgresCheckpointSaver
+from app.rag.agentic_rag import AgenticRAGService
 from app.rag.answer_generator import GroundedAnswerGenerator
 from app.rag.config import RetrievalConfig
 from app.rag.context_filter import ContextFilter
@@ -87,6 +89,7 @@ class EnterpriseWorkflow:
         app_db: DatabaseConnection | None = None,
         readonly_db: DatabaseConnection | None = None,
         schema_inspector: DatabaseSchemaInspector | None = None,
+        checkpointer: Any | None = None,
     ):
         self.router = QueryRouter()
         self.app_db = app_db or DatabaseConnection()
@@ -96,8 +99,9 @@ class EnterpriseWorkflow:
             allowed_tables=DEFAULT_ALLOWED_SQL_TABLES,
         )
         self.sql_pipelines: dict[tuple[str, str], SQLPipeline] = {}
-        self.checkpointer = MemorySaver()
+        self.checkpointer = checkpointer or PostgresCheckpointSaver(self.app_db)
         self._rag_service = rag_service
+        self._agentic_rag: AgenticRAGService | None = None
         self.retrieval_config = retrieval_config or RetrievalConfig()
         self.long_term_memory = long_term_memory or LongTermMemory(
             db=self.app_db
@@ -249,6 +253,9 @@ class EnterpriseWorkflow:
                 chunk.metadata["ingestion_source"] = (
                     self.DOCUMENTS_INGESTION_SOURCE
                 )
+                chunk.metadata["allowed_roles"] = format_allowed_roles_metadata(
+                    roles_for_document(source)
+                )
 
             if chunks:
                 documents_by_source[source] = chunks
@@ -308,6 +315,7 @@ class EnterpriseWorkflow:
                     llm=OllamaClient(),
                 ),
             )
+            self._agentic_rag = AgenticRAGService(self._rag_service)
 
             return self._rag_service
 
@@ -350,20 +358,26 @@ class EnterpriseWorkflow:
 
         route = self.router.route(rewritten_question)
 
-        if route == "general":
-            return {
-                "route": "general",
-                "memories": memories,
-                "rewritten_question": rewritten_question,
-            }
-
         pipeline = self._get_sql_pipeline(
             thread_id,
             user_id,
         )
 
         if pipeline.conversation_state.status == "awaiting_clarification":
-            route = "sql"
+            if route in {"rag", "hybrid"} or len(question.split()) > 6:
+                pipeline.conversation_state.status = None
+                pipeline.conversation_state.pending_question = None
+                pipeline.conversation_state.pending_customer_reference = None
+                pipeline.conversation_state.pending_customers = []
+            else:
+                route = "sql"
+
+        if route == "general":
+            return {
+                "route": "general",
+                "memories": memories,
+                "rewritten_question": rewritten_question,
+            }
 
         return {
             "route": route,
@@ -641,10 +655,43 @@ class EnterpriseWorkflow:
             return "success"
         return "insufficient_evidence"
 
+    @staticmethod
+    def _extract_document_subquery(question: str) -> str:
+        """Isolate the document/policy portion of a hybrid query for RAG."""
+        cleaned = re.sub(
+            r"^\s*combine\s+(?:document\s+and\s+database|database\s+and\s+document)\s*:\s*",
+            "",
+            question.strip(),
+            flags=re.IGNORECASE,
+        )
+        parts = [p.strip() for p in re.split(r"\s+and\s+", cleaned, flags=re.IGNORECASE) if p.strip()]
+        if len(parts) < 2:
+            return question
+        db_only_re = re.compile(
+            r"\b(?:in the database|how many (?:orders|customers)|total order|which cities have customers)\b",
+            re.IGNORECASE,
+        )
+        doc_parts = [p for p in parts if not db_only_re.search(p)]
+        if doc_parts and len(doc_parts) < len(parts):
+            return " and ".join(doc_parts)
+        return question
+
+    def _ask_rag(self, query: str, user_role: str | None = None):
+        rag_service = self._get_rag_service()
+        if self._agentic_rag is not None:
+            return self._agentic_rag.ask(query, user_role=user_role)
+        if user_role is None:
+            return rag_service.ask(query)
+        try:
+            return rag_service.ask(query, user_role=user_role)
+        except TypeError:
+            return rag_service.ask(query)
+
     def rag_node(self, state: WorkflowState) -> dict[str, Any]:
         try:
-            answer_result = self._get_rag_service().ask(
-                state.get("rewritten_question") or state["question"]
+            answer_result = self._ask_rag(
+                state.get("rewritten_question") or state["question"],
+                state.get("user_role"),
             )
 
             result = {
@@ -653,6 +700,8 @@ class EnterpriseWorkflow:
                 "sources": answer_result.sources,
                 "citation_ids": answer_result.citation_ids,
             }
+            if self._agentic_rag is not None and self._agentic_rag.last_trace is not None:
+                result["agentic"] = self._agentic_rag.last_trace.to_dict()
 
             return {
                 "answer": answer_result.answer,
@@ -707,7 +756,8 @@ class EnterpriseWorkflow:
             }
 
         try:
-            answer_result = self._get_rag_service().ask(question)
+            doc_question = self._extract_document_subquery(question)
+            answer_result = self._ask_rag(doc_question, state.get("user_role"))
 
             rag_part = {
                 "status": self._rag_status(answer_result),
@@ -811,6 +861,7 @@ class EnterpriseWorkflow:
         question: str,
         thread_id: str = "default",
         user_id: str = "local-user",
+        user_role: str | None = None,
     ) -> dict[str, Any]:
         """Run the workflow with conversation and user-specific memory."""
         question = question.strip()
@@ -893,6 +944,8 @@ class EnterpriseWorkflow:
             "thread_id": thread_id,
             "user_id": user_id,
         }
+        if user_role is not None:
+            state["user_role"] = user_role
 
         conversation_id = f"{user_id}:{thread_id}"
 

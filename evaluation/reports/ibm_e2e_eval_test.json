@@ -1,26 +1,26 @@
 {
-  "generated_at_utc": "2026-12-04T16:29:38.480083+00:00",
+  "generated_at_utc": "2026-12-05T15:24:44.042661+00:00",
   "split": "test",
-  "sample_size": 15,
+  "sample_size": 30,
   "judge_model": "ollama:qwen2.5:7b",
   "threshold": 0.5,
   "summary": {
-    "contextual_precision": 0.9113095238095238,
-    "contextual_recall": 0.9466666666666667,
-    "answer_correctness": 0.44,
-    "faithfulness": 0.8755555555555555,
-    "answer_relevancy": 0.4799999999999999,
-    "citation_precision": 0.34888888888888897,
-    "citation_recall": 0.5333333333333333,
-    "claim_citation_coverage": 0.6,
-    "abstention_count": 6,
-    "abstention_rate": 0.4,
+    "contextual_precision": 0.9525862068965517,
+    "contextual_recall": 0.9622222222222222,
+    "answer_correctness": 0.53,
+    "faithfulness": 0.9211111111111111,
+    "answer_relevancy": 0.5330555555555556,
+    "citation_precision": 0.49111111111111116,
+    "citation_recall": 0.6,
+    "claim_citation_coverage": 0.6666666666666666,
+    "abstention_count": 10,
+    "abstention_rate": 0.3333333333333333,
     "judge_error_count": 1,
     "latency_ms": {
-      "retrieval_mean": 371.7189333013569,
-      "generation_mean": 4645.176000000599,
-      "total_mean": 5016.8949333019555,
-      "total_p95": 18923.091800068505
+      "retrieval_mean": 322.3707233173324,
+      "generation_mean": 3991.4827266668913,
+      "total_mean": 4313.8534499842235,
+      "total_p95": 10414.051200030372
     }
   },
   "per_query": [
@@ -771,6 +771,744 @@
         "contextual_precision: prediction aborted, token repeat limit reached (status code: -1)"
       ],
       "judge_ms": 38307.87370004691
+    },
+    {
+      "question_id": "test_16",
+      "question": "What are the benefits of using IBM Federated Learning?",
+      "expected_output": "IBM Federated Learning enables sites with large volumes of data to be collected, cleaned, and trained on an enterprise scale without migration. It also accommodates for the differences in data format, quality, and constraints, and complies with data privacy and security while training models with different data sources.",
+      "ground_truth_context": "Why use IBM Federated Learning \n\nIBM Federated Learning has a wide range of applications across many enterprise industries. Federated Learning:\n\n\n\n*  Enables sites with large volumes of data to be collected, cleaned, and trained on an enterprise scale without migration.\n*  Accommodates for the differences in data format, quality, and constraints.\n*  Complies with data privacy and security while training models with different data sources.",
+      "relevant_doc_ids": [
+        "A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8"
+      ],
+      "retrieved_doc_ids": [
+        "A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8",
+        "A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8",
+        "E0D36A6F5028FC5ED005E87FAF9F65F976E62A37",
+        "4B48EF3D089F3142B1ED604A32873217F89E052F",
+        "D0142FFCD3063427101CCC165C5E5F2B0FA286DB"
+      ],
+      "retrieval_context": [
+        "IBM Federated Learning \n\nFederated Learning provides the tools for multiple remote parties to collaboratively train a single machine learning model without sharing data. Each party trains a local model with a private data set. Only the local model is sent to the aggregator to improve the quality of the global model that benefits all parties.\n\nData format\nAny data format including but not limited to CSV files, JSON files, and databases for PostgreSQL.\n\n How Federated Learning works \n\nWatch this overview video to learn the basic concepts and elements of a Federated Learning experiment. Learn how you can apply the tools for your company's analytics enhancements.\n\nThis video provides a visual method to learn the concepts and tasks in this documentation.",
+        "As the following graphic illustrates, parties can be geographically distributed and run on different platforms.\n\n![Diagram of a global Federated Learning experiment](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/fl-overview.svg)\n\n Why use IBM Federated Learning \n\nIBM Federated Learning has a wide range of applications across many enterprise industries. Federated Learning:\n\n\n\n*  Enables sites with large volumes of data to be collected, cleaned, and trained on an enterprise scale without migration.\n*  Accommodates for the differences in data format, quality, and constraints.\n*  Complies with data privacy and security while training models with different data sources.\n\n\n\n Learn more",
+        "Set up your system \n\nBefore you can use IBM Federated Learning, ensure that you have the required hardware, software, and dependencies.\n\n Core requirements by role \n\nEach entity that participates in a Federated Learning experiment must meet the requirements for their role.\n\n Admin software requirements \n\nDesignate an admin for the Federated Learning experiment. The admin must have:",
+        "Federated Learning architecture \n\nIBM Federated Learning has two main components: the aggregator and the remote training parties. \n\n Aggregator \n\nThe aggregator is a model fusion processor. The admin manages the aggregator.\n\nThe aggregator runs the following tasks:\n\n\n\n*  Runs as a platform service in regions Dallas, Frankfurt, London, or Tokyo.\n*  Starts with a Federated Learning experiment.\n\n\n\n Party \n\nA party is a user that provides model input to the Federated Learning experiment aggregator. The party can be:\n\n\n\n*  on any system that can run the Watson Machine Learning Python client and compatible with Watson Machine Learning frameworks.",
+        "Federated Learning XGBoost samples \n\nThese are links to sample files to run Federated Learning by using API calls with an XGBoost framework. To see a step-by-step UI driven approach, go to [Federated Learning XGBoost tutorial for UI](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fl-xg-tutorial.html).\n\n Download the Federated Learning sample files \n\nThe Federated Learning samples have two parts, both in Jupyter Notebook format that can run in the latest Python environment.\n\nFor single-user demonstrative purposes, the Notebooks are placed in a project. Go to the following link and click Create project to get all the sample files."
+      ],
+      "actual_output": "IBM Federated Learning enables sites with large volumes of data to be collected, cleaned, and trained on an enterprise scale without migration [S2]. It accommodates for the differences in data format, quality, and constraints [S2]. Federated Learning complies with data privacy and security while training models with different data sources [S2].",
+      "citation_ids": [
+        "S2"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_citation_coverage": 1.0,
+      "retrieval_ms": 315.2021000005334,
+      "generation_ms": 2340.0340999996843,
+      "total_ms": 2655.2362000002177,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.9,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6666666666666666,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher than the irrelevant nodes (nodes 4 and 5), precisely matching the expected output.",
+        "contextual_recall": "The score is 1.00 because all sentences in the expected output are directly relevant and supportive of the node in the retrieval context, covering data collection, cleaning, training, and compliance with data privacy and security.",
+        "answer_correctness": "The actual output closely matches the expected output, covering all the key points. However, it includes an extra reference [S2] which is not present in the expected output, and the sentence structure is slightly different, which is not a significant deviation. The content is accurate and relevant to the input.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 0.67 because the output included information about data collection and cleaning, which, while related to machine learning, is not directly relevant to the specific benefits of using IBM Federated Learning for model training."
+      },
+      "errors": [],
+      "judge_ms": 65702.30810000066
+    },
+    {
+      "question_id": "test_17",
+      "question": "How do I delete a deployment using the Python client?",
+      "expected_output": "To delete a deployment using the Python client, use the `client.deployments.delete(deployment_uid)` method. This method will return a SUCCESS message if the deployment was successfully deleted. You can also use the `client.deployments.list()` method to check that the deployment was removed.",
+      "ground_truth_context": "Deleting a deployment by using the Python client \n\nUse the following method to delete the deployment.\n\nclient.deployments.delete(deployment_uid)\n\nReturns a SUCCESS message. To check that the deployment was removed, you can list deployments and make sure that the deleted deployment is no longer listed.\n\nclient.deployments.list()\n\nReturns:\n\n----  ----  -----  -------  -------------\nGUID  NAME  STATE  CREATED  ARTIFACT_TYPE\n----  ----  -----  -------  -------------",
+      "relevant_doc_ids": [
+        "315971AE6C6A4EEDE13E9E1449B2A36F548B928F"
+      ],
+      "retrieved_doc_ids": [
+        "315971AE6C6A4EEDE13E9E1449B2A36F548B928F",
+        "315971AE6C6A4EEDE13E9E1449B2A36F548B928F",
+        "CD27E36E95AE5324468C33CF3A112DC1611CA74C",
+        "C11E8DEEDBABE64F4789061D10E55AEA415FD51E",
+        "B92F42609B54B82BFE38A69B781052E876258C2C"
+      ],
+      "retrieval_context": [
+        "Deleting a deployment \n\nDelete your deployment when you no longer need it to free up resources. You can delete a deployment from a deployment space, or programmatically, by using the Python client or Watson Machine Learning APIs.\n\n Deleting a deployment from a space \n\nTo remove a deployment:\n\n\n\n1.  Open the Deployments page of your deployment space.\n2.  Choose Delete from the action menu for the deployment name.\n![Deleting a deployment](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/deploy-delete.png)\n\n\n\n Deleting a deployment by using the Python client \n\nUse the following method to delete the deployment.\n\nclient.deployments.delete(deployment_uid)",
+        "Deleting a deployment by using the Python client \n\nUse the following method to delete the deployment.\n\nclient.deployments.delete(deployment_uid)\n\nReturns a SUCCESS message. To check that the deployment was removed, you can list deployments and make sure that the deleted deployment is no longer listed.\n\nclient.deployments.list()\n\nReturns:\n\n----  ----  -----  -------  -------------\nGUID  NAME  STATE  CREATED  ARTIFACT_TYPE\n----  ----  -----  -------  -------------\n\n Deleting a deployment by using the REST API \n\nUse the DELETE method for deleting a deployment.\n\nDELETE /ml/v4/deployments/{deployment_id}\n\nFor more information, see [Delete](https://cloud.ibm.com/apidocs/machine-learningdeployments-delete).\n\nFor example, see the following code snippet:",
+        "If you want to update software specifications and package extensions after you promote them to deployment space, follow these steps:\n\n\n\n1.  In the deployment space, delete the software specifications, package extensions, and associated models (optional) by using the Watson Machine Learning Python client.\n2.  In a project, promote the model, function, or script that is associated with the changed custom software specification and package extension to the space.\n\n\n\nSoftware specifications are also included when you import a project or space that includes one.\n\n Creating package extensions and custom software specifications in a deployment space by using the Watson Machine Learning Python client",
+        "To remove a deployment space, follow these steps:\n\n\n\n1.  From the navigation menu, click Deployments.\n2.  In the deployments list, click the Spaces tab and find the deployment space that you want to delete.\n3.  Hover over the deployment space, select the menu (![Menu icon](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/open-close-icon.png)) icon, and click Delete.\n4.  In the confirmation dialog box, click Delete.\n\n\n\n Learn more \n\nTo learn more about how to clean up a deployment space and delete it programmatically, refer to:",
+        "curl --location --request DELETE \"https://us-south.ml.cloud.ibm.com/ml/v4/deployment_jobs/JOB-ID-HERE?version=2020-08-01&space_id=SPACE-ID-HERE&hard_delete=true\" \n-H \"Authorization: bearer TOKEN-HERE\"\n\nIf you delete a job using the API, it will still be displayed in the user interface.\n10. Optional: You can delete deployments as follows:If you delete a deployment that contains jobs using the API, the jobs will still be displayed in the deployment space in the user interface."
+      ],
+      "actual_output": "To delete a deployment using the Python client, use the following method: [S2]\n\nclient.deployments.delete(deployment_uid) [S2]",
+      "citation_ids": [
+        "S2"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "315971AE6C6A4EEDE13E9E1449B2A36F548B928F"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_citation_coverage": 1.0,
+      "retrieval_ms": 287.89619999952265,
+      "generation_ms": 1601.0472999996637,
+      "total_ms": 1888.9434999991863,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), which are correctly identified and ranked lower.",
+        "contextual_recall": "The score is 1.00 because all sentences in the expected output are accurately and completely supported by the node(s) in retrieval context, with no unsupportive reasons present.",
+        "answer_correctness": "The actual output accurately describes the method to delete a deployment using the Python client, aligning with the expected output. However, it does not mention the SUCCESS message or the `client.deployments.list()` method for verification, which are key parts of the expected output.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about deleting a deployment using the Python client."
+      },
+      "errors": [],
+      "judge_ms": 41935.36529999983
+    },
+    {
+      "question_id": "test_18",
+      "question": "What is an ontology?",
+      "expected_output": "An ontology is an explicit formal specification of the representation of the objects, concepts, and other entities that can exist in some area of interest and the relationships among them.",
+      "ground_truth_context": "ontology \n\nAn explicit formal specification of the representation of the objects, concepts, and other entities that can exist in some area of interest and the relationships among them.",
+      "relevant_doc_ids": [
+        "F003581774D3028EF53E61A002C20A6D36BA8E00"
+      ],
+      "retrieved_doc_ids": [
+        "F003581774D3028EF53E61A002C20A6D36BA8E00"
+      ],
+      "retrieval_context": [
+        "one-shot prompting \n\nA prompting technique in which a single example is provided to the model to demonstrate how to complete the task.\n\n online deployment \n\nMethod of accessing a model or Python code deployment through an API endpoint as a web service to generate predictions online, in real time.\n\n ontology \n\nAn explicit formal specification of the representation of the objects, concepts, and other entities that can exist in some area of interest and the relationships among them.\n\n operational asset \n\nAn asset that runs code in a tool or a job.\n\n optimization"
+      ],
+      "actual_output": "An ontology is an explicit formal specification of the representation of the objects, concepts, and other entities that can exist in some area of interest and the relationships among them [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "F003581774D3028EF53E61A002C20A6D36BA8E00"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_citation_coverage": 1.0,
+      "retrieval_ms": 288.25379999943834,
+      "generation_ms": 963.5805999996592,
+      "total_ms": 1251.8343999990975,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because the first node, which correctly defines an ontology, is ranked first, and the second node, which is irrelevant, is ranked second. This ranking ensures all relevant nodes are ranked higher than irrelevant ones.",
+        "contextual_recall": "The score is 1.00 because the expected output directly aligns with the definition of an ontology provided in the retrieval context, with no contradictory or irrelevant information present.",
+        "answer_correctness": "The actual output matches the expected output exactly, providing a precise definition of ontology without any discrepancies or additional irrelevant information.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the response directly addresses the question without any irrelevant statements, making it fully relevant."
+      },
+      "errors": [],
+      "judge_ms": 28103.22019999967
+    },
+    {
+      "question_id": "test_19",
+      "question": "What are the key functions of the geospatial library?",
+      "expected_output": "The geospatial library includes functions to read and write data, topological functions, geohashing, indexing, ellipsoidal and routing functions. All calculated geometries are accurate without the need for projections, and the geospatial functions take advantage of the distributed processing capabilities provided by Spark. The library also includes native geohashing support for geometries used in simple aggregations and in indexing, thereby improving storage retrieval considerably. Additionally, the library supports extensions of Spark distributed joins and the SQL/MM extensions to Spark SQL.",
+      "ground_truth_context": "Key functions \n\nThe geospatio-temporal library includes functions to read and write data, topological functions, geohashing, indexing, ellipsoidal and routing functions.\n\nKey aspects of the library include:\n\n\n\n*  All calculated geometries are accurate without the need for projections.\n*  The geospatial functions take advantage of the distributed processing capabilities provided by Spark.\n*  The library includes native geohashing support for geometries used in simple aggregations and in indexing, thereby improving storage retrieval considerably.\n*  The library supports extensions of Spark distributed joins.\n*  The library supports the SQL/MM extensions to Spark SQL.",
+      "relevant_doc_ids": [
+        "3508F0DDA4CCBDBB07BD583218F4E4260DC01C0D"
+      ],
+      "retrieved_doc_ids": [
+        "3508F0DDA4CCBDBB07BD583218F4E4260DC01C0D",
+        "3508F0DDA4CCBDBB07BD583218F4E4260DC01C0D",
+        "2C0EBF0CCB497F41C14A5895EF97C01864BFC3D2",
+        "89F9E0463D14DED51B14392A4FD7A69BB53FA1BF",
+        "3508F0DDA4CCBDBB07BD583218F4E4260DC01C0D"
+      ],
+      "retrieval_context": [
+        "Geospatial data analysis \n\nYou can use the geospatio-temporal library to expand your data science analysis in Python notebooks to include location analytics by gathering, manipulating and displaying imagery, GPS, satellite photography and historical data.\n\nThe gespatio-temporal library is available in all IBM Watson Studio Spark with Python runtime environments.\n\n Key functions \n\nThe geospatio-temporal library includes functions to read and write data, topological functions, geohashing, indexing, ellipsoidal and routing functions.\n\nKey aspects of the library include:",
+        "Key aspects of the library include:\n\n\n\n*  All calculated geometries are accurate without the need for projections.\n*  The geospatial functions take advantage of the distributed processing capabilities provided by Spark.\n*  The library includes native geohashing support for geometries used in simple aggregations and in indexing, thereby improving storage retrieval considerably.\n*  The library supports extensions of Spark distributed joins.\n*  The library supports the SQL/MM extensions to Spark SQL.\n\n\n\n Getting started with the library \n\nBefore you can start using the library in a notebook, you must register STContext in your notebook to access the st functions.\n\nTo register STContext:\n\nfrom pyst import STContext\nstc = STContext(spark.sparkContext._gateway)\n\n Next steps",
+        "Spatial functions \n\nSpatial functions can be used with geospatial data. For example, they allow you to calculate the distances between two points, the area of a polygon, and so on.\n\nThere can also be situations that require a merge of multiple geospatial data sets that are based on a spatial predicate (within, close to, and so on), which can be done through a merge condition.\n\nNotes:\n\n\n\n*  These spatial functions don't apply to three-dimensional data. If you import three-dimensional data into a flow, only the first two dimensions are used by these functions. The z-axis values are ignored.\n*  Geospatial functions aren't supported.\n\n\n\n\n\nCLEM spatial functions\n\nTable 1. CLEM spatial functions",
+        "Geospatial data skipping \n\nYou can also use data skipping when querying geospatial data sets using [geospatial functions](https://www.ibm.com/support/knowledgecenter/en/SSCJDQ/com.ibm.swg.im.dashdb.analytics.doc/doc/geo_functions.html) from the [spatio-temporal library](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/geo-spatial-lib.html).\n\n\n\n*  To benefit from data skipping in data sets with latitude and longitude columns, you can collect the min/max indexes on the latitude and longitude columns.\n*  Data skipping can be used in data sets with a geometry column (a UDT column) by using a built-in [Xskipper plugin](https://xskipper.io/api/indexing/plugins).\n\n\n\nThe next sections show you to work with the geospatial plugin.\n\n Setting up the geospatial plugin",
+        "To register STContext:\n\nfrom pyst import STContext\nstc = STContext(spark.sparkContext._gateway)\n\n Next steps \n\nAfter you have registered STContext in your notebook, you can begin exploring the spatio-temporal library for:\n\n\n\n*  Functions to read and write data\n*  Topological functions\n*  Geohashing functions\n*  Geospatial indexing functions\n*  Ellipsoidal functions\n*  Routing functions\n\n\n\nCheck out the following sample Python notebooks to learn how to use these different functions in Python notebooks:"
+      ],
+      "actual_output": "The geospatial library includes functions to read and write data, topological functions, geohashing functions, geospatial indexing functions, ellipsoidal functions, and routing functions [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "3508F0DDA4CCBDBB07BD583218F4E4260DC01C0D"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_citation_coverage": 1.0,
+      "retrieval_ms": 318.19330000053014,
+      "generation_ms": 1077.4475999996866,
+      "total_ms": 1395.6409000002168,
+      "contextual_precision": 0.8666666666666667,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "reasons": {
+        "contextual_precision": "The score is 0.87 because the first, second, and fifth nodes are ranked higher as 'yes' verdicts, which are directly relevant to the input. However, the third and fourth nodes, ranked as 'no' verdicts, are ranked lower, but their content is not directly related to the key functions of the geospatial library, hence the score is not higher.",
+        "contextual_recall": "The score is 1.00 because all sentences in the expected output are accurately attributed to the node(s) in retrieval context, providing a comprehensive description of the geospatial library's features and capabilities.",
+        "answer_correctness": "The actual output accurately lists the key functions of the geospatial library, matching the expected output in terms of content and accuracy. However, it lacks details about the accuracy of geometries, distributed processing, and SQL/MM extensions, which are present in the expected output. These omissions do not significantly affect the factual correctness but reduce the completeness of the response.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the key functions of the geospatial library, thus it is at its current score."
+      },
+      "errors": [],
+      "judge_ms": 63680.23229999926
+    },
+    {
+      "question_id": "test_20",
+      "question": "What is a map chart?",
+      "expected_output": "A map chart is a type of chart that is commonly used to compare values and show categories across geographical regions. It is most beneficial when the data contains geographic information (countries, regions, states, counties, postal codes, and so on).",
+      "ground_truth_context": "Map charts \n\nMap charts are commonly used to compare values and show categories across geographical regions. Map charts are most beneficial when the data contains geographic information (countries, regions, states, counties, postal codes, and so on).",
+      "relevant_doc_ids": [
+        "F5AF4BCC2D0168D2698BEB2A858C24F81A476610"
+      ],
+      "retrieved_doc_ids": [
+        "F5AF4BCC2D0168D2698BEB2A858C24F81A476610",
+        "B8AA7399868C0AE8DD698C9048EBD50C3F17EF12",
+        "9DF72C2325CE5BACA0CC7D2A884695D115557C40",
+        "9B6386C6C291665ACA0892481681A94A70185E9D",
+        "5D043091B2F2398611A819743FC83688D7658B22"
+      ],
+      "retrieval_context": [
+        "Map charts \n\nMap charts are commonly used to compare values and show categories across geographical regions. Map charts are most beneficial when the data contains geographic information (countries, regions, states, counties, postal codes, and so on).",
+        "*  Heat map charts display data as color to convey activity levels or density. Typically low values are displayed as cooler colors and high values are displayed as warmer colors.\n*  Histogram charts show the frequency distribution of data.\n*  Line charts show trends in data over time by calculating a summary statistic for one column for each value of another column and then drawing a line that connects the values.\n*  Map charts show geographic point data, so you can compare values and show categories across geographical regions.\n*  Math curve charts display a group of curves based on equations that you enter. You do not use a data set with this chart. Instead, you use it to compare the results with the data set in another chart, like the scatter plot chart.",
+        "Line charts \n\nA line chart plots a series of data points on a graph and connects them with lines. A line chart is useful for showing trend lines with subtle differences, or with data lines that cross one another. You can use a line chart to summarize categorical variables, in which case it is similar to a bar chart (see [Bar charts](https://dataplatform.cloud.ibm.com/docs/content/dataview/chart_creation_barcharts.htmlchart_creation_barcharts) ). Line charts are also useful for time-series data.",
+        "Treemap charts \n\nTreemap charts are an alternative method for visualizing the hierarchical structure of tree diagrams while also displaying quantities for each category. Treemap charts are useful for identifying patterns in data. Tree branches are represented by rectangles, with each sub branch represented by smaller rectangles.",
+        "Visualizations layout and terms \n\nCanvas\n:   The canvas is the area of the   Visualizations dialog where you build the chart.\n\nChart type\n:   Lists the available chart types. The graphic elements are the items in the chart that represent data (bars, points, lines, and so on).\n\nDetails pane\n:   The Details pane provides the basic chart building blocks.\n\nChart settings\n:   Provides options for selecting which variables are used to build the chart, distribution method, title and subtitle fields, and so on. Depending on the selected chart type, the Details pane options might vary. For more information, see [Chart types](https://dataplatform.cloud.ibm.com/docs/content/dataview/chart_creation_charttypes.html)."
+      ],
+      "actual_output": "Map charts are commonly used to compare values and show categories across geographical regions [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "F5AF4BCC2D0168D2698BEB2A858C24F81A476610"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_citation_coverage": 1.0,
+      "retrieval_ms": 225.6280000001425,
+      "generation_ms": 904.936999999336,
+      "total_ms": 1130.5649999994785,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), accurately reflecting their relevance to the input.",
+        "contextual_recall": "The score is 1.00 because the expected output clearly and accurately describes the use and benefits of map charts, which directly aligns with the information provided in the node in retrieval context.",
+        "answer_correctness": "The actual output is mostly accurate but lacks the specificity about geographic information, which is a key component of the expected output. It also does not mention the benefit of using map charts for geographic data, which is a significant omission.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 0.00 because the output does not contain any irrelevant statements that detract from the definition of a map chart. The response is concise and directly addresses the question."
+      },
+      "errors": [],
+      "judge_ms": 40077.06970000072
+    },
+    {
+      "question_id": "test_21",
+      "question": "What versions of IBM Db2 for z/OS are supported?",
+      "expected_output": "IBM Db2 for z/OS version 11 and later are supported.",
+      "ground_truth_context": "Supported versions \n\nIBM Db2 for z/OS version 11 and later",
+      "relevant_doc_ids": [
+        "BE7F45C3E17998A50B8414D623007ED668B37C04"
+      ],
+      "retrieved_doc_ids": [
+        "BE7F45C3E17998A50B8414D623007ED668B37C04",
+        "BE7F45C3E17998A50B8414D623007ED668B37C04",
+        "5A6081124D93ACD0A12843F64984257A02BB3871",
+        "BE7F45C3E17998A50B8414D623007ED668B37C04",
+        "323360F59C9E5C3D6BE4B7CD36927C23C0DFA268"
+      ],
+      "retrieval_context": [
+        "IBM Db2 for z/OS connection \n\nTo access your data in IBM Db2 for z/OS, create a connection asset for it.\n\nDb2 for z/OS is an enterprise data server for IBM Z. It manages core business data across an enterprise and supports key business applications.\n\n Supported versions \n\nIBM Db2 for z/OS version 11 and later\n\n Prerequisites \n\n Obtain the certificate file",
+        "Supported versions \n\nIBM Db2 for z/OS version 11 and later\n\n Prerequisites \n\n Obtain the certificate file \n\nA certificate file on the Db2 for z/OS server is required to use this connection.These steps must be done on the Db2 for z/OS server: Obtain an IBM Db2 Connect Unlimited Edition license certificate file from [IBM Db2 Connect: Pricing](https://www.ibm.com/products/db2-connect/pricing) and [Installing the IBM Data Server Driver for JDBC and SQLJ](https://www.ibm.com/docs/en/db2/11.5?topic=apis-installing-data-server-driver-jdbc-sqlj). For installation instructions, see [Activating the license certificate file for Db2 Connect Unlimited Edition](https://www.ibm.com/docs/en/db2/11.5?topic=li-activating-license-certificate-file-db2-connect-unlimited-edition).\n\n Run the bind command",
+        "Workaround: On the Db2 for z/OS server, set the DESCSTAT subsystem parameter to No. For more information, see [DESCRIBE FOR STATIC field (DESCSTAT subsystem parameter)](https://www.ibm.com/docs/SSEPEK_13.0.0/inst/src/tpc/db2z_ipf_descstat.html).\n\nParent topic:[Supported connections](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/conn_types.html)",
+        "Running SQL statements \n\nTo ensure that your SQL statements run correctly, refer to the [ Db2 for z/OS and SQL concepts](https://www.ibm.com/docs/db2-for-zos/12?topic=zos-db2-sql-concepts) for the correct syntax.\n\n Learn more \n\n[IBM Db2 for z/OS documentation](https://www.ibm.com/docs/db2-for-zos)\n\nParent topic:[Supported connections](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/conn_types.html)",
+        "IBM Data Virtualization Manager for z/OS connection \n\nTo access your data in Data Virtualization Manager for z/OS, create a connection asset for it.\n\nUse the Data Virtualization Manager for z/OS connection to access data in your z/OS mainframe environment.\n\n Supported versions \n\nIBM Data Virtualization Manager for z/OS 1.1.0\n\n Create a connection to Data Virtualization Manager for z/OS \n\nTo create the connection asset, you need these connection details:\n\n\n\n*  Hostname or IP address\n*  Port number\n*  Username and password\n*  SSL certificate (if required by the database server)"
+      ],
+      "actual_output": "IBM Db2 for z/OS version 11 and later are supported [S1] and [S2].",
+      "citation_ids": [
+        "S1",
+        "S2"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "BE7F45C3E17998A50B8414D623007ED668B37C04"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_citation_coverage": 1.0,
+      "retrieval_ms": 270.5292999999074,
+      "generation_ms": 6837.556399999812,
+      "total_ms": 7108.0856999997195,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.9,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because the first node correctly states that IBM Db2 for z/OS version 11 and later are supported, which directly answers the input. The subsequent nodes, ranked 2 through 5, are irrelevant and thus should be ranked lower, but they are all 'no' verdicts, maintaining the high score.",
+        "contextual_recall": "The score is 1.00 because the expected output directly aligns with the information provided in the node in retrieval context, with no unsupportive reasons present.",
+        "answer_correctness": "The actual output is factually correct and aligns with the expected output, as both mention that IBM Db2 for z/OS version 11 and later are supported. However, the actual output includes unnecessary citations [S1] and [S2], which are not present in the expected output.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about supported versions of IBM Db2 for z/OS."
+      },
+      "errors": [],
+      "judge_ms": 39582.747200000085
+    },
+    {
+      "question_id": "test_22",
+      "question": "What is the purpose of the Sim Eval node in IBM SPSS Modeler?",
+      "expected_output": "The Sim Eval node is a terminal node that evaluates a specified field, provides a distribution of the field, and produces charts of distributions and correlations. It is primarily used to evaluate continuous fields and is designed to be used with data that was obtained from the Sim Fit and Sim Gen nodes.",
+      "ground_truth_context": "Sim Eval node \n\nThe Simulation Evaluation (Sim Eval) node is a terminal node that evaluates a specified field, provides a distribution of the field, and produces charts of distributions and correlations.\n\nThis node is primarily used to evaluate continuous fields. It therefore compliments the evaluation chart, which is generated by an Evaluation node and is useful for evaluating discrete fields. Another difference is that the Sim Eval node evaluates a single prediction across several iterations, whereas the Evaluation node evaluates multiple predictions each with a single iteration. Iterations are generated when more than one value is specified for a distribution parameter in the Sim Gen node.\n\nThe Sim Eval node is designed to be used with data that was obtained from the Sim Fit and Sim Gen nodes. The node can, however, be used with any other node. Any number of processing steps can be placed between the Sim Gen node and the Sim Eval node.\n\nImportant: The Sim Eval node requires a minimum of 1000 records with valid values for the target field.",
+      "relevant_doc_ids": [
+        "82546B72EDBFB76F571CFD06A7009E01615FA054"
+      ],
+      "retrieved_doc_ids": [
+        "82546B72EDBFB76F571CFD06A7009E01615FA054",
+        "82546B72EDBFB76F571CFD06A7009E01615FA054",
+        "C24646ED4724E2A2D856392DDA9C1B9B05145E11",
+        "723FD865C01F3AC097E03B74F7D81D574A1A13D4",
+        "E88EDBB9A31F8B7C70FB3BA48136D9C3CD6767AC"
+      ],
+      "retrieval_context": [
+        "Sim Eval node \n\nThe Simulation Evaluation (Sim Eval) node is a terminal node that evaluates a specified field, provides a distribution of the field, and produces charts of distributions and correlations.\n\nThis node is primarily used to evaluate continuous fields. It therefore compliments the evaluation chart, which is generated by an Evaluation node and is useful for evaluating discrete fields. Another difference is that the Sim Eval node evaluates a single prediction across several iterations, whereas the Evaluation node evaluates multiple predictions each with a single iteration. Iterations are generated when more than one value is specified for a distribution parameter in the Sim Gen node.",
+        "The Sim Eval node is designed to be used with data that was obtained from the Sim Fit and Sim Gen nodes. The node can, however, be used with any other node. Any number of processing steps can be placed between the Sim Gen node and the Sim Eval node.\n\nImportant: The Sim Eval node requires a minimum of 1000 records with valid values for the target field.",
+        "simgennode properties \n\n![Sim Gen node icon](https://dataplatform.cloud.ibm.com/docs/content/wsd/nodes/scripting_guide/clementine/images/simgennodeicon.png) The Simulation Generate (Sim Gen) node provides an easy way to generate simulated data—either from scratch using user specified statistical distributions or automatically using the distributions obtained from running a Simulation Fitting (Sim Fit) node on existing historical data. This is useful when you want to evaluate the outcome of a predictive model in the presence of uncertainty in the model inputs.\n\n\n\nsimgennode properties\n\nTable 1. simgennode properties\n\n simgennode properties     Data type            Property description",
+        "simfitnode properties \n\n![Sim Fit node icon](https://dataplatform.cloud.ibm.com/docs/content/wsd/nodes/scripting_guide/clementine/images/simfitnodeicon.png)The Simulation Fitting (Sim Fit) node examines the statistical distribution of the data in each field and generates (or updates) a Simulation Generate node, with the best fitting distribution assigned to each field. The Simulation Generate node can then be used to generate simulated data.\n\n\n\nsimfitnode properties\n\nTable 1. simfitnode properties\n\n simfitnode properties     Data type  Property description",
+        "[SPSS Modeler flows](https://dataplatform.cloud.ibm.com/docs/content/wsd/spss-modeler.html)        Use SPSS Modeler flows to create your own machine learning model training, evaluation, and scoring flows. Use training data sets that are available in the project, or connections to data sources such as databases, data lakes, or object storage.                                                                                                                                                       You want a simple way to explore data and define machine learning model training, evaluation, and scoring flows."
+      ],
+      "actual_output": "The Sim Eval node is primarily used to evaluate continuous fields [S1]. It provides a distribution of the field and produces charts of distributions and correlations [S1]. The Sim Eval node evaluates a single prediction across several iterations [S2]. The Sim Eval node requires a minimum of 1000 records with valid values for the target field [S2].",
+      "citation_ids": [
+        "S1",
+        "S2"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "82546B72EDBFB76F571CFD06A7009E01615FA054"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_citation_coverage": 1.0,
+      "retrieval_ms": 323.909900000217,
+      "generation_ms": 7613.342300000113,
+      "total_ms": 7937.25220000033,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.8,
+      "faithfulness": 0.5,
+      "answer_relevancy": 1.0,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher and provide information directly related to the purpose of the Sim Eval node, while node 5, which is ranked lower, does not provide relevant details about evaluating discrete fields or comparing with the Evaluation node.",
+        "contextual_recall": "The score is 1.00 because the expected output clearly and accurately describes the Sim Eval node, including its function, usage, and the data it works with, without any contradictions or ambiguities.",
+        "answer_correctness": "The response contains relevant information about the Sim Eval node, including its purpose and functions, but it lacks details about its use with Sim Fit and Sim Gen nodes, which are present in the expected output. This omission does not significantly affect the factual correctness but reduces the completeness of the answer.",
+        "faithfulness": "The score is 0.50 because the actual output incorrectly states that the Sim Eval node evaluates a single prediction across several iterations, contradicting the context's claim that it is used to evaluate continuous fields. Additionally, it redundantly states the minimum record requirement, which is already mentioned in the context.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about the purpose of the Sim Eval node in IBM SPSS Modeler."
+      },
+      "errors": [],
+      "judge_ms": 58351.24779999933
+    },
+    {
+      "question_id": "test_23",
+      "question": "What is a deterministic computing system?",
+      "expected_output": "Deterministic describes a characteristic of computing systems when their outputs are completely determined by their inputs.",
+      "ground_truth_context": "deterministic \n\nDescribes a characteristic of computing systems when their outputs are completely determined by their inputs.",
+      "relevant_doc_ids": [
+        "F003581774D3028EF53E61A002C20A6D36BA8E00"
+      ],
+      "retrieved_doc_ids": [
+        "F003581774D3028EF53E61A002C20A6D36BA8E00",
+        "F003581774D3028EF53E61A002C20A6D36BA8E00",
+        "F003581774D3028EF53E61A002C20A6D36BA8E00",
+        "F003581774D3028EF53E61A002C20A6D36BA8E00"
+      ],
+      "retrieval_context": [
+        "deep neural network \n\nA neural network with multiple hidden layers, allowing for more complex representations of the data.\n\n deployment \n\nA model or application package that is available for use.\n\n deployment space \n\nA workspace where models are deployed and deployments are managed.\n\n deterministic \n\nDescribes a characteristic of computing systems when their outputs are completely determined by their inputs.\n\n DevOps \n\nA software methodology that integrates application development and IT operations so that teams can deliver code faster to production and iterate continuously based on market feedback.\n\n discriminative AI \n\nA class of algorithm that focuses on finding a boundary that separates different classes in the data.\n\n distributed deep learning (DDL)",
+        "pretraining \n\nThe process of training a machine learning model on a large dataset before fine-tuning it for a specific task.\n\n privacy \n\nAssurance that information about an individual is protected from unauthorized access and inappropriate use.\n\n probabilistic \n\nThe characteristic of being subject to randomness; non-deterministic. Probabilistic models do not produce the same outputs given the same inputs. See also [generative variability](https://dataplatform.cloud.ibm.com/docs/content/wsj/wscommon/glossary-wx.html?context=cdpaas&locale=enx10298041).\n\n project \n\nA collaborative workspace for working with data and other assets.\n\n prompt",
+        "A \n\n accelerator \n\nIn high-performance computing, a specialized circuit that is used to take some of the computational load from the CPU, increasing the efficiency of the system. For example, in deep learning, GPU-accelerated computing is often employed to offload part of the compute workload to a GPU while the main application runs off the CPU. See also [graphics processing unit](https://dataplatform.cloud.ibm.com/docs/content/wsj/wscommon/glossary-wx.html?context=cdpaas&locale=enx8987320).\n\n accountability",
+        "artificial intelligence system (AI system) \n\nA system that can make predictions, recommendations or decisions that influence physical or virtual environments, and whose outputs or behaviors are not necessarily pre-determined by its developer or user. AI systems are typically trained with large quantities of structured or unstructured data, and might be designed to operate with varying levels of autonomy or none, to achieve human-defined objectives.\n\n asset \n\nAn item that contains information about data, other valuable information, or code that works with data. See also [data asset](https://dataplatform.cloud.ibm.com/docs/content/wsj/wscommon/glossary-wx.html?context=cdpaas&locale=enx6094928).\n\n attention mechanism"
+      ],
+      "actual_output": "A deterministic computing system is one where its outputs are completely determined by its inputs [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "F003581774D3028EF53E61A002C20A6D36BA8E00"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_citation_coverage": 1.0,
+      "retrieval_ms": 261.0263999995368,
+      "generation_ms": 1039.3117999992683,
+      "total_ms": 1300.338199998805,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.9,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because the first node, which defines 'deterministic', is ranked first and relevant, while the subsequent nodes, which do not mention the term, are ranked lower, correctly prioritizing relevant over irrelevant nodes.",
+        "contextual_recall": "The score is 1.00 because the expected output directly aligns with the description of a deterministic characteristic in the retrieval context, with no unsupportive reasons present.",
+        "answer_correctness": "The actual output accurately defines a deterministic computing system as one where its outputs are completely determined by its inputs, which aligns with the expected output. However, the expected output uses the term 'describes' which is slightly more formal, and the actual output is missing this. Despite this minor discrepancy, the core information is correct and relevant.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about deterministic computing systems."
+      },
+      "errors": [],
+      "judge_ms": 38946.48479999978
+    },
+    {
+      "question_id": "test_24",
+      "question": "How can I search for assets across the platform?",
+      "expected_output": "You can use the global search bar to search for assets across all the projects and deployment spaces to which you have access.",
+      "ground_truth_context": "Searching for assets across the platform \n\nYou can use the global search bar to search for assets across all the projects and deployment spaces to which you have access.\n\n\n\n*  [Requirements and restrictions](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/search-assets.html?context=cdpaas&locale=enrestrictions)\n*  [Searching for assets](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/search-assets.html?context=cdpaas&locale=ensearch)\n*  [Selecting results](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/search-assets.html?context=cdpaas&locale=enresult)",
+      "relevant_doc_ids": [
+        "977C81385F7825613F1EDBD3C0DBF44C259BA8D7"
+      ],
+      "retrieved_doc_ids": [
+        "977C81385F7825613F1EDBD3C0DBF44C259BA8D7",
+        "E88EDBB9A31F8B7C70FB3BA48136D9C3CD6767AC",
+        "A5C7CF086B303923D48F8AD63CF85A6BCCBBE3F5",
+        "41AD83283A66CC3C467F70EA638B9C1C6681A160",
+        "1F14865C04B28B02EE0760D7099554A916E26926"
+      ],
+      "retrieval_context": [
+        "Searching for assets and artifacts across the platform \n\n Searching for assets across the platform \n\nYou can use the global search bar to search for assets across all the projects and deployment spaces to which you have access.\n\n\n\n*  [Requirements and restrictions](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/search-assets.html?context=cdpaas&locale=enrestrictions)\n*  [Searching for assets](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/search-assets.html?context=cdpaas&locale=ensearch)\n*  [Selecting results](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/search-assets.html?context=cdpaas&locale=enresult)\n\n\n\n Requirements and restrictions \n\nYou can find assets and artifacts under the following circumstances.",
+        "*  User management\nYou add users and user groups and manage their account roles and permissions with IBM Cloud Identity and Access Management. You assign roles within each collaborative workspace across the platform.\n*  Global search\nYou can search for assets across the platform.\n*  Shared connections to data sources\nYou can share connections with others across the platform in the Platform assets catalog.\n*  Samples\nYou can experiment with IBM-curated sample data sets, notebooks, projects, and models.",
+        "The feature, or feature group if you selected all the features, is removed.\n\n Searching for a feature group \n\nYou can [search for assets or columns across all projects](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/search-assets.htmlfilter). To filter your search results to find assets with a feature group, select Data to see the filter options, and select Feature group. Assets containing a feature group will then be listed in the search results.\n\n Using the Python API to create and use feature groups",
+        "Common platform functionality \n\nThe following platform functionality is common to both watsonx and Cloud Pak for Data as a Service:\n\n\n\n*  Security, compliance, and isolation\n*  Compute resources for running workloads\n*  Global search for assets across the platform\n*  The Platform assets catalog for sharing connections across the platform\n*  Role-based user management within workspaces\n*  A services catalog for adding services\n*  View compute usage from the Administration menu\n*  Connections to remote data sources\n*  Connection credentials that are personal or shared\n*  Sample assets and projects",
+        "Creating the catalog for platform connections \n\nYou can create a Platform assets catalog to share connections across your organization. Any user who you add as a collaborator to the catalog can see these connections.\n\nYou can add an unlimited number of collaborators and connection assets to the Platform assets catalog.\n\nIf you are signed up for both Cloud Pak for Data as a Service and watsonx, you share a single Platform assets catalog between the two platforms. Any connection assets that you add to the catalog on either platform are available in both platforms. However, if you add other types of assets to the Platform assets catalog on Cloud Pak for Data as a Service, you can't access those types of assets on watsonx.\n\n Requirements"
+      ],
+      "actual_output": "You can search for assets across the platform using the global search bar [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "977C81385F7825613F1EDBD3C0DBF44C259BA8D7"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_citation_coverage": 1.0,
+      "retrieval_ms": 276.4155999993818,
+      "generation_ms": 1301.0310999998183,
+      "total_ms": 1577.4466999992,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because all relevant nodes are ranked higher than irrelevant nodes, with the first two nodes being direct matches to the input, and the subsequent nodes ranked lower as they do not provide relevant information.",
+        "contextual_recall": "The score is 1.00 because the expected output sentence directly aligns with the functionality described in the node of the retrieval context, with no contradictory or irrelevant information present.",
+        "answer_correctness": "The actual output is mostly accurate but lacks the detail about searching across all projects and deployment spaces, which is present in the expected output. This omission does not significantly affect the factual correctness but reduces the score.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that would lower the score. The response is focused on addressing the user's query about searching for assets across the platform."
+      },
+      "errors": [],
+      "judge_ms": 33014.31969999976
+    },
+    {
+      "question_id": "test_25",
+      "question": "What file types are supported by the Box connection?",
+      "expected_output": "The Box connection supports Avro, CSV, Delimited text, Excel, JSON, ORC, Parquet, SAS, SAV, SHP, and XML file types.",
+      "ground_truth_context": "Supported file types \n\nThe Box connection supports these file types: Avro, CSV, Delimited text, Excel, JSON, ORC, Parquet, SAS, SAV, SHP, and XML.",
+      "relevant_doc_ids": [
+        "B481BDE61EEBA2CC6B2A0C1D9C43D8DD56AB2A08"
+      ],
+      "retrieved_doc_ids": [
+        "B481BDE61EEBA2CC6B2A0C1D9C43D8DD56AB2A08",
+        "1C42359BDF665EBCA2BAE4B9B3D5108F8097BF34",
+        "8A69DD7BEAD4ADB82C87A200309CD63ECBD625D8",
+        "B481BDE61EEBA2CC6B2A0C1D9C43D8DD56AB2A08",
+        "2245768521F36E6F2DF594E1BF3111DD63CC824A"
+      ],
+      "retrieval_context": [
+        "Workaround: Reorganize the file hierarchy in Box so that there are fewer files in the same folder.\n\n Supported file types \n\nThe Box connection supports these file types: Avro, CSV, Delimited text, Excel, JSON, ORC, Parquet, SAS, SAV, SHP, and XML.\n\n Learn more \n\n[Managing custom apps](https://support.box.com/hc/articles/360044196653-Managing-custom-apps)\n\nParent topic: [Supported connections](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/conn_types.html)",
+        "Catalogs\n\n\n\n*  Platform assets catalog\n\n\n\n Dropbox setup \n\n[Dropbox plans](https://www.dropbox.com/plans)\n\n Supported file types \n\nThe Dropbox connection supports these file types: Avro, CSV, Delimited text, Excel, JSON, ORC, Parquet, SAS, SAV, SHP, and XML.\n\n Learn more \n\n[Dropbox quick start guides](https://help.dropbox.com/guide)\n\nParent topic:[Supported connections](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/conn_types.html)",
+        "Supported file types \n\nThe FTP connection supports these file types: Avro, CSV, Delimited text, Excel, JSON, ORC, Parquet, SAS, SAV, SHP, and XML.\n\nParent topic:[Supported connections](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/conn_types.html)",
+        "Next step: Add data assets from the connection \n\n\n\n*  See [Add data from a connection in a project](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/connected-data.html).\n\n\n\n Where you can use this connection \n\nYou can use the Box connection in the following workspaces and tools:\n\nProjects\n\n\n\n*  Data Refinery\n*  Synthetic Data Generator\n\n\n\nCatalogs\n\n\n\n*  Platform assets catalog\n\n\n\n Limitation \n\nIf you have thousands of files in a Box folder, the connection might not be able to retrieve the files before a time-out. Jobs or profiling that use the Box files might not work.\n\nWorkaround: Reorganize the file hierarchy in Box so that there are fewer files in the same folder.\n\n Supported file types",
+        "Catalogs\n\n\n\n*  Platform assets catalog\n\n\n\n Restriction \n\nYou can use this connection only for source data. You cannot write to data or export data with this connection.\n\n Supported file types \n\nThe HTTP connection supports these file types: Avro, CSV, Delimited text, Excel, JSON, ORC, Parquet, SAS, SAV, SHP, and XML.\n\nParent topic:[Supported connections](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/conn_types.html)"
+      ],
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "cited_doc_ids": [],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "claim_citation_coverage": 0.0,
+      "retrieval_ms": 239.24209999950108,
+      "generation_ms": 1903.3867000007376,
+      "total_ms": 2142.6288000002387,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because the first node correctly identifies the supported file types for the Box connection, while the subsequent nodes are irrelevant, ranking them appropriately lower.",
+        "contextual_recall": "The score is 1.00 because the expected output directly and accurately matches the information provided in the node in the retrieval context, covering all specified file types without any discrepancies.",
+        "answer_note": "Generator abstained on answerable query."
+      },
+      "errors": [],
+      "judge_ms": 15741.645199999766
+    },
+    {
+      "question_id": "test_26",
+      "question": "What are the properties of the Bayes Net node in the Clementine data mining tool?",
+      "expected_output": "The Bayes Net node in the Clementine data mining tool has several properties, including the ability to build a probability model by combining observed and recorded evidence with real-world knowledge, the ability to focus on Tree Augmented Naïve Bayes (TAN) and Markov Blanket networks, and the ability to use a single target field and one or more input fields. Additionally, the node can be used for classification and can be trained using existing models. The node also allows for feature selection and the use of different methods for estimating conditional probability tables and determining independence. The significance level and maximal conditioning set can also be specified. Finally, the node allows for the selection of specific fields from the dataset to be always used when building the Bayesian network.",
+      "ground_truth_context": "bayesnetnode properties \n\n![Bayes Net node icon](https://dataplatform.cloud.ibm.com/docs/content/wsd/nodes/scripting_guide/clementine/images/bayesian_network_icon.png)With the Bayesian Network (Bayes Net) node, you can build a probability model by combining observed and recorded evidence with real-world knowledge to establish the likelihood of occurrences. The node focuses on Tree Augmented Naïve Bayes (TAN) and Markov Blanket networks that are primarily used for classification.\n\n\n\nbayesnetnode properties\n\nTable 1. bayesnetnode properties\n\n bayesnetnode Properties             Values                      Property description                                                                                                                                                                                    \n\n inputs                              [field1 ... fieldN]         Bayesian network models use a single target field, and one or more input fields. Continuous fields are automatically binned. See the topic [Common modeling node properties](https://dataplatform.cloud.ibm.com/docs/content/wsd/nodes/scripting_guide/clementine/modelingnodeslots_common.htmlmodelingnodeslots_common) for more information.     \n continue_training_existing_model    flag                       \n structure_type                      TANMarkovBlanket            Select the structure to be used when building the Bayesian network.                                                                                                                                     \n use_feature_selection               flag                       \n parameter_learning_method           LikelihoodBayes             Specifies the method used to estimate the conditional probability tables between nodes where the values of the parents are known.                                                                       \n mode                                ExpertSimple               \n missing_values                      flag                       \n all_probabilities                   flag                       \n independence                        LikelihoodPearson           Specifies the method used to determine whether paired observations on two variables are independent of each other.                                                                                      \n significance_level                  number                      Specifies the cutoff value for determining independence.                                                                                                                                                \n maximal_conditioning_set            number                      Sets the maximal number of conditioning variables to be used for independence testing.                                                                                                                  \n inputs_always_selected              [field1 ... fieldN]         Specifies which fields from the dataset are always to be used when building the Bayesian network.<br><br>Note: The target field is always selected.",
+      "relevant_doc_ids": [
+        "FE2254205E6DD1EE2A4EC62036AB86BC5E084F5D"
+      ],
+      "retrieved_doc_ids": [
+        "FE2254205E6DD1EE2A4EC62036AB86BC5E084F5D",
+        "EC154AE6F7FE894644424BFA90C6CA31E13A4B71",
+        "1D5D80DFF65EE4195713EEEB43F1291B79779A6B",
+        "7F4719A688D4C15D72918EBBE43B908300138D2C",
+        "FE2254205E6DD1EE2A4EC62036AB86BC5E084F5D"
+      ],
+      "retrieval_context": [
+        "bayesnetnode properties \n\n![Bayes Net node icon](https://dataplatform.cloud.ibm.com/docs/content/wsd/nodes/scripting_guide/clementine/images/bayesian_network_icon.png)With the Bayesian Network (Bayes Net) node, you can build a probability model by combining observed and recorded evidence with real-world knowledge to establish the likelihood of occurrences. The node focuses on Tree Augmented Naïve Bayes (TAN) and Markov Blanket networks that are primarily used for classification.\n\n\n\nbayesnetnode properties\n\nTable 1. bayesnetnode properties",
+        "applybayesnetnode properties \n\nYou can use Bayesian network modeling nodes to generate a Bayesian network model nugget. The scripting name of this model nugget is applybayesnetnode. For more information on scripting the modeling node itself, see [bayesnetnode properties](https://dataplatform.cloud.ibm.com/docs/content/wsd/nodes/scripting_guide/clementine/bayesnetnodeslots.htmlbayesnetnodeslots).\n\n\n\napplybayesnetnode properties\n\nTable 1. applybayesnetnode properties\n\n applybayesnetnode Properties       Values           Property description",
+        "Bayes Net node \n\nThe Bayesian Network node enables you to build a probability model by combining observed and recorded evidence with \"common-sense\" real-world knowledge to establish the likelihood of occurrences by using seemingly unlinked attributes. The node focuses on Tree Augmented Naïve Bayes (TAN) and Markov Blanket networks that are primarily used for classification.\n\nBayesian networks are used for making predictions in many varied situations; some examples are:",
+        "neuralnetworknode properties \n\n![Neural Net node icon](https://dataplatform.cloud.ibm.com/docs/content/wsd/nodes/scripting_guide/clementine/images/neuralnetnodeicon.png)The Neural Net node uses a simplified model of the way the human brain processes information. It works by simulating a large number of interconnected simple processing units that resemble abstract versions of neurons. Neural networks are powerful general function estimators and require minimal statistical or mathematical knowledge to train or apply.\n\n\n\nneuralnetworknode properties\n\nTable 1. neuralnetworknode properties",
+        "bayesnetnode properties\n\nTable 1. bayesnetnode properties\n\n bayesnetnode Properties             Values                      Property description"
+      ],
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "cited_doc_ids": [],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "claim_citation_coverage": 0.0,
+      "retrieval_ms": 246.6666999998779,
+      "generation_ms": 3577.205000000504,
+      "total_ms": 3823.8717000003817,
+      "contextual_precision": 1.0,
+      "contextual_recall": 0.6666666666666666,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher than the irrelevant nodes (nodes 4 and 5), with the relevant nodes providing the exact properties of the Bayes Net node in Clementine.",
+        "contextual_recall": "The score is 0.67 because the retrieval context adequately covers the Bayes Net node's ability to build a probability model and its focus on TAN and Markov Blanket networks, which are relevant to the first sentence of the expected output. However, the context does not provide detailed information about feature selection, conditional probability estimation, or the specification of significance levels, which are mentioned in the latter part of the expected output.",
+        "answer_note": "Generator abstained on answerable query."
+      },
+      "errors": [],
+      "judge_ms": 35892.27849999952
+    },
+    {
+      "question_id": "test_27",
+      "question": "What are the natural language processing tasks supported in the Watson Natural Language Processing library?",
+      "expected_output": "The Watson Natural Language Processing library supports the following natural language processing tasks: language detection, syntax analysis, noun phrase extraction, keyword extraction and ranking, entity extraction, sentiment classification, and tone classification.",
+      "ground_truth_context": "Watson Natural Language Processing task catalog \n\nWatson Natural Language Processing encapsulates natural language functionality in standardized components called blocks or workflows. Each block or workflow can be loaded and run in a notebook, some directly on input data, others in a given order.\n\nThis topic contains descriptions of the natural language processing tasks supported in the Watson Natural Language Processing library. It lists the task names, the languages that are supported, dependencies to other blocks and includes sample code of how you use the natural language processing functionality in a Python notebook.\n\nThe following natural language processing tasks are supported as blocks or workflows in the Watson Natural Language Processing library:\n\n\n\n*  [Language detection](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-language-detection.html)\n*  [Syntax analysis](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-syntax.html)\n*  [Noun phrase extraction](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-noun-phrase.html)\n*  [Keyword extraction and ranking](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-keyword.html)\n*  [Entity extraction](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-entity-enhanced.html)\n*  [Sentiment classification](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-sentiment.html)\n*  [Tone classification](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-tone.html)",
+      "relevant_doc_ids": [
+        "15D57C8193B99B8525BC2999EF82EF1CD7EAE8AD"
+      ],
+      "retrieved_doc_ids": [
+        "15D57C8193B99B8525BC2999EF82EF1CD7EAE8AD",
+        "F7E8527824E15B4194A3FD12CEEE049F910016DB",
+        "F7E8527824E15B4194A3FD12CEEE049F910016DB",
+        "F7E8527824E15B4194A3FD12CEEE049F910016DB",
+        "CF4254CE9E6D890CCAA2564DA3E9B57071ADE342"
+      ],
+      "retrieval_context": [
+        "Watson Natural Language Processing task catalog \n\nWatson Natural Language Processing encapsulates natural language functionality in standardized components called blocks or workflows. Each block or workflow can be loaded and run in a notebook, some directly on input data, others in a given order.\n\nThis topic contains descriptions of the natural language processing tasks supported in the Watson Natural Language Processing library. It lists the task names, the languages that are supported, dependencies to other blocks and includes sample code of how you use the natural language processing functionality in a Python notebook.\n\nThe following natural language processing tasks are supported as blocks or workflows in the Watson Natural Language Processing library:",
+        "Watson Natural Language Processing library \n\nThe Watson Natural Language Processing library provides natural language processing functions for syntax analysis and pre-trained models for a wide variety of text processing tasks, such as sentiment analysis, keyword extraction, and classification. The Watson Natural Language Processing library is available for Python only.",
+        "Watson Natural Language Processing encapsulates natural language functionality through blocks and workflows. Blocks and workflows support functions to load, run, train, and save a model.\n\nFor more information, refer to [Working with pre-trained models](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-pretrained.html).\n\nSome examples of how you can use the Watson Natural Language Processing library:\n\nRunning syntax analysis on a text snippet:\n\nimport watson_nlp\n\n Load the syntax model for English\nsyntax_model = watson_nlp.load('syntax_izumo_en_stock')\n\n Run the syntax model and print the result\nsyntax_prediction = syntax_model.run('Welcome to IBM!')\nprint(syntax_prediction)\n\nExtracting entities from a text snippet:",
+        "*  Gives you a deeper understanding of the input data\n*  Can help you to make better decisions.\n\n\n\nWatson Natural Language Processing provides pre-trained models in over 20 languages. They are curated by a dedicated team of experts, and evaluated for quality on each specific language. These pre-trained models can be used in production environments without you having to worry about license or intellectual property infringements.\n\nAlthough you can create your own models, the easiest way to get started with Watson Natural Language Processing is to run the pre-trained models on unstructured text to perform language processing tasks.\n\nSome examples of language processing tasks available in Watson Natural Language Processing pre-trained models:",
+        "NLP Indicates that the environment templates includes the Watson Natural Language Processing library with pre-trained models for language processing tasks that you can run on unstructured data. See [Using the Watson Natural Language Processing library](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp.html). This default environment should be large enough to run the pre-trained models.\n\n\n\nDefault CPU environment templates for notebooks\n\n Name                                        Hardware configuration  CUH rate per hour"
+      ],
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "cited_doc_ids": [],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "claim_citation_coverage": 0.0,
+      "retrieval_ms": 248.19180000031338,
+      "generation_ms": 9388.528499999666,
+      "total_ms": 9636.720299999979,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1-4) are ranked higher than the irrelevant node (node 5), with clear and direct information about the supported natural language processing tasks.",
+        "contextual_recall": "The score is 1.00 because all sentences in the expected output are directly and comprehensively covered by the supportive reasons, with no unsupportive reasons present, indicating a perfect match between the expected output and the retrieval context.",
+        "answer_note": "Generator abstained on answerable query."
+      },
+      "errors": [],
+      "judge_ms": 21014.880699999594
+    },
+    {
+      "question_id": "test_28",
+      "question": "What is an IBM Cloud service ID?",
+      "expected_output": "A service ID is a unique identifier that is used to enable an application outside of IBM Cloud access to your IBM Cloud services. Service IDs are not tied to a specific user, and access policies can be assigned to each service ID to ensure that your application has the appropriate access for authenticating with your IBM Cloud services.",
+      "ground_truth_context": "Service IDs \n\nYou can create service IDs in IBM Cloud to enable an application outside of IBM Cloud access to your IBM Cloud services. Service IDs are not tied to a specific user. If a user leaves an organization and is deleted from the account, the service ID remains intact to ensure that your service continues to work. Access policies that are assigned to each service ID ensure that your application has the appropriate access for authenticating with your IBM Cloud services. See [Project collaborators](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/collaborate.html).\n\nOne way in which Service IDs and access policies can be used is to manage access to the Cloud Object Storage buckets. See [Controlling access to Cloud Object Storage buckets](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/cos_buckets.html).\n\nFor more information, see [IBM Cloud docs: Creating and working with service IDs](https://cloud.ibm.com/docs/account?topic=account-serviceids).",
+      "relevant_doc_ids": [
+        "ABFAAF84948B090C8EA099FF44CC8CD878371073"
+      ],
+      "retrieved_doc_ids": [
+        "ABFAAF84948B090C8EA099FF44CC8CD878371073",
+        "4562C632E1CFAAEDDE1374B29BDD1A1CCE5ECE86",
+        "F64414C7F435B4B5E5A681A5F561C07780037836",
+        "E2089A0F2315F9897F6E3DDE50E4FC3EBD2E65AA",
+        "ABFAAF84948B090C8EA099FF44CC8CD878371073"
+      ],
+      "retrieval_context": [
+        "Service IDs \n\nYou can create service IDs in IBM Cloud to enable an application outside of IBM Cloud access to your IBM Cloud services. Service IDs are not tied to a specific user. If a user leaves an organization and is deleted from the account, the service ID remains intact to ensure that your service continues to work. Access policies that are assigned to each service ID ensure that your application has the appropriate access for authenticating with your IBM Cloud services. See [Project collaborators](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/collaborate.html).",
+        "Service IDs \n\nYou can create service IDs in IBM Cloud to enable an application outside of IBM Cloud access to your IBM Cloud services. Service IDs are not tied to a specific user. Therefore, if a user leaves an organization and is deleted from the account, the service ID remains. Thus, your application or service stays up and running. For more information, see [Creating and working with service IDs](https://cloud.ibm.com/docs/account?topic=account-serviceids).\n\nTo learn more about assigning space access by using a service ID, see [Adding collaborators to your deployment space](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/collaborator-permissions-wml.html?context=cdpaas&locale=enadding-collaborators).\n\n Adding collaborators to your deployment space",
+        "*  IBM Cloud API key: An API key for a user or service ID that has access to your IBM Cloud Data Engine and Cloud Object Storage services (for both the Cloud Object Storage data that you want to query and the default target Cloud Object Storage location).",
+        "The invited users are added to your project immediately.\n\n Add service IDs \n\nYou can create service IDs in IBM Cloud to enable an application outside of IBM Cloud access to your IBM Cloud services. Because service IDs are not tied to a specific user, if a user happens to leave an organization and is deleted from the account, the service ID remains ensuring that your application or service stays up and running. See [Creating and working with service IDs](https://cloud.ibm.com/docs/account?topic=account-serviceids).\n\nTo add a service ID to your project:",
+        "[Service ID API keys](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/security-account.html?context=cdpaas&locale=enservice-id-api-keys)                                               Authenticates an application to a Service ID                                                               Customer        IBM Cloud     \n [Activity Tracker](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/security-account.html?context=cdpaas&locale=enactivity-tracker)                                                  Monitor events related to IBM watsonx                                                                      Customer        IBM Cloud"
+      ],
+      "actual_output": "A service ID is a unique identifier that enables an application outside of IBM Cloud access to your IBM Cloud services [S1]. Service IDs are not tied to a specific user [S1]. If a user leaves an organization and is deleted from the account, the service ID remains intact to ensure that your service continues to work [S1]. Access policies that are assigned to each service ID ensure that your application has the appropriate access for authenticating with your IBM Cloud services [S1]. \n\nTo learn more about assigning space access by using a service ID, see [Adding collaborators to your deployment space](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/collaborator-permissions-wml.html?context=cdpaas&locale=enadding-collaborators) [S3]. \n\nTo add a service ID to your project, you can use the [Service ID API keys](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/security-account.html?context=cdpaas&locale=enservice-id-api-keys) [S5]. \n\nThe invited users are added to your project immediately [S4]. \n\nBecause service IDs are not tied to a specific user, if a user happens to leave an organization and is deleted from the account, the service ID remains ensuring that your application or service stays up and running [S4].",
+      "citation_ids": [
+        "S1",
+        "S3",
+        "S5",
+        "S4"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "ABFAAF84948B090C8EA099FF44CC8CD878371073",
+        "F64414C7F435B4B5E5A681A5F561C07780037836",
+        "E2089A0F2315F9897F6E3DDE50E4FC3EBD2E65AA"
+      ],
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "claim_citation_coverage": 1.0,
+      "retrieval_ms": 263.7426000001142,
+      "generation_ms": 7117.699599999469,
+      "total_ms": 7381.442199999583,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.125,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing a clear and accurate definition of a service ID as requested.",
+        "contextual_recall": "The score is 1.00 because the expected output directly aligns with the information provided in the 1st node of the retrieval context, explaining the purpose and characteristics of service IDs without any discrepancies.",
+        "answer_correctness": "The actual output accurately describes the concept of a service ID and its functionality, aligning well with the expected output. However, it includes additional information about adding service IDs and inviting users, which are not relevant to the question asked. The extra details do not significantly affect the factual correctness but could be considered extraneous.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 0.12 because the response repeatedly focuses on the functionality and implications of service IDs rather than providing a clear definition. Additionally, several irrelevant links and statements about user addition are included, which do not address the core question."
+      },
+      "errors": [],
+      "judge_ms": 65601.79830000015
+    },
+    {
+      "question_id": "test_29",
+      "question": "What is sentiment analysis?",
+      "expected_output": "Sentiment analysis is the examination of the sentiment or emotion expressed in text, such as determining if a movie review is positive or negative.",
+      "ground_truth_context": "sentiment analysis \n\nExamination of the sentiment or emotion expressed in text, such as determining if a movie review is positive or negative.",
+      "relevant_doc_ids": [
+        "F003581774D3028EF53E61A002C20A6D36BA8E00"
+      ],
+      "retrieved_doc_ids": [
+        "F003581774D3028EF53E61A002C20A6D36BA8E00",
+        "A152F3047C3B41F06773051EA4B5B6B14DDE709E",
+        "2757F7F9B9E4975B9E53DA5B4508FF9D7A41A0A4",
+        "355EA8BD00A0246EACFEF090AF6A6B6F2BD92D4F",
+        "D92A34A349CEE727B017AF7D40B880B232220959"
+      ],
+      "retrieval_context": [
+        "sentiment analysis \n\nExamination of the sentiment or emotion expressed in text, such as determining if a movie review is positive or negative.\n\n shape \n\nTo customize data by filtering, sorting, removing columns; joining tables; performing operations that include calculations, data groupings, hierarchies and more.\n\n small data \n\nData that is accessible and comprehensible by humans. See also [structured data](https://dataplatform.cloud.ibm.com/docs/content/wsj/wscommon/glossary-wx.html?context=cdpaas&locale=enx2490040).\n\n SQL pushback \n\nIn SPSS Modeler, the process of performing many data preparation and mining operations directly in the database through SQL code.\n\n structured data",
+        "Sentiment \n\nThe sentiment of text can be positive, negative or neutral.\n\nThe sentiment model computes the sentiment for each sentence in the input document. The aggregated sentiment for the entire document is also calculated using the sentiment transformer workflow in Runtime 23.1. If you are using the sentiment models in Runtime 22.2 the overall document sentiment can be computed by the helper method called predict_document_sentiment.\n\nThe classifications returned contain a probability. The sentiment score varies from -1 to 1. A score greater than 0 denotes a positive sentiment, a score less than 0 a negative sentiment, and a score of 0 a neutral sentiment.\n\n Sentence sentiment workflows in runtime 23.1 \n\nWorkflow names",
+        "00:00  In this video you'll see how to create an AutoAI experiment to perform sentiment analysis on a text file.                                                                                                                         \n 00:09  You can use the text feature engineering to perform text analysis in your experiments.                                                                                                                                            \n 00:15  For example, perform basic sentiment analysis to predict an outcome based on text comments.",
+        "help(watson_nlp.workflows.sentiment.AggregatedSentiment.train_transformer)\n\nThe train_transformer method creates a workflow model, which automatically runs syntax analysis and the trained sentiment classification. In a subsequent step, enable language detection so that the workflow model can run on input text without any prerequisite information.\n\nThe following is a sample call using the input data and pretrained model from the previous section (Training the model):\n\nfrom watson_nlp.workflows.sentiment import AggregatedSentiment",
+        "The sample project contains the sample notebooks listed in the previous section, including:\n\n\n\n*  Analyzing hotel reviews using Watson Natural Language Processing\n\nThis notebook shows you how to use syntax analysis to extract the most frequently used nouns from the hotel reviews, classify the sentiment of the reviews and use targets sentiment analysis. The data file that is used by this notebook is included in the project as a data asset."
+      ],
+      "actual_output": "Sentiment analysis is the examination of the sentiment or emotion expressed in text, such as determining if a movie review is positive or negative [S2].",
+      "citation_ids": [
+        "S2"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "A152F3047C3B41F06773051EA4B5B6B14DDE709E"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "claim_citation_coverage": 1.0,
+      "retrieval_ms": 264.65640000060375,
+      "generation_ms": 1105.319999999665,
+      "total_ms": 1369.9764000002688,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because the first node, which defines sentiment analysis, is ranked first and all other nodes are irrelevant, as they do not provide a definition or explanation of sentiment analysis.",
+        "contextual_recall": "The score is 1.00 because the expected output clearly and accurately defines sentiment analysis, which directly matches the node in retrieval context without any contradictions or ambiguities.",
+        "answer_correctness": "The actual output matches the expected output exactly, providing a clear and accurate definition of sentiment analysis. There are no discrepancies that affect factual correctness.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output directly addresses the question about sentiment analysis without including any irrelevant statements."
+      },
+      "errors": [],
+      "judge_ms": 36056.7815000004
+    },
+    {
+      "question_id": "test_30",
+      "question": "How do I create a connection to Microsoft SQL Server?",
+      "expected_output": "To create a connection to Microsoft SQL Server, you will need the following connection details: the database name, hostname or IP address, either the port number or the instance name, username and password, and the SSL certificate (if required by the database server). Additionally, if the server is configured for dynamic ports, you should use the instance name. If the Microsoft SQL Server has been set up in a domain that uses NTLM (New Technology LAN Manager) authentication, you should select the \"Use Active Directory\" option and enter the name of the domain that is associated with the username and password. Finally, for private connectivity, you will need to set up a secure connection if the database is not externalized to the internet (for example, behind a firewall).",
+      "ground_truth_context": "Create a connection to Microsoft SQL Server \n\nTo create the connection asset, you need the following connection details:\n\n\n\n*  Database name\n*  Hostname or IP address\n*  Either the Port number or the Instance name. If the server is configured for dynamic ports, use the Instance name.\n*  Username and password\n*  Select Use Active Directory if the Microsoft SQL Server has been set up in a domain that uses NTLM (New Technology LAN Manager) authentication. Then enter the name of the domain that is associated with the username and password\n*  SSL certificate (if required by the database server)\n\n\n\nFor Private connectivity, to connect to a database that is not externalized to the internet (for example, behind a firewall), you must set up a [secure connection](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/securingconn.html).",
+      "relevant_doc_ids": [
+        "7946DCF2F69A7420490A7B5CA677C2273DE5764B"
+      ],
+      "retrieved_doc_ids": [
+        "7946DCF2F69A7420490A7B5CA677C2273DE5764B",
+        "7946DCF2F69A7420490A7B5CA677C2273DE5764B",
+        "47B819E4861856FAB3C5627661EDD8E59FBED8A2",
+        "2A95F85CD3F7250FCBA52D8FDD82D1502FC617D6",
+        "C832EB23963C0F4BCDDB2DD45C8E67001AEE8F4F"
+      ],
+      "retrieval_context": [
+        "Create a connection to Microsoft SQL Server \n\nTo create the connection asset, you need the following connection details:\n\n\n\n*  Database name\n*  Hostname or IP address\n*  Either the Port number or the Instance name. If the server is configured for dynamic ports, use the Instance name.\n*  Username and password\n*  Select Use Active Directory if the Microsoft SQL Server has been set up in a domain that uses NTLM (New Technology LAN Manager) authentication. Then enter the name of the domain that is associated with the username and password\n*  SSL certificate (if required by the database server)",
+        "Microsoft SQL Server connection \n\nYou can create a connection asset for Microsoft SQL Server.\n\nMicrosoft SQL Server is a relational database management system.\n\n Supported versions \n\n\n\n*  Microsoft SQL Server 2000+\n*  Microsoft SQL Server 2000 Desktop Engine (MSDE 2000)\n*  Microsoft SQL Server 7.0\n\n\n\n Create a connection to Microsoft SQL Server \n\nTo create the connection asset, you need the following connection details:",
+        "Microsoft Azure SQL Database connection \n\nTo access your data in a Microsoft Azure SQL Database, create a connection asset for it.\n\nMicrosoft Azure SQL Database is a managed cloud database provided as part of Microsoft Azure.\n\n Create a connection to Microsoft Azure SQL Database \n\nTo create the connection asset, you need these connection details:\n\n\n\n*  Database name\n*  Hostname or IP address\n*  Port number\n*  Select Use Active Directory if the server has been set up to use Azure Active Directory authentication (Azure AD). Enter your Azure AD user and password.\n*  Username and password\n*  SSL certificate (if required by the database server)",
+        "Create a connection to Db2 for i \n\nTo create the connection asset, you need these connection details:\n\n\n\n*  Hostname or IP address\n*  Port number\n*  Location: The unique name of the Db2 location you want to access\n*  Username and password\n*  SSL certificate (if required by the database server)\n\n\n\nFor Private connectivity, to connect to a database that is not externalized to the internet (for example, behind a firewall), you must set up a [secure connection](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/securingconn.html).\n\n Choose the method for creating a connection based on where you are in the platform",
+        "Microsoft Azure File Storage connection \n\nTo access your data in Microsoft Azure File Storage, create a connection asset for it.\n\nAzure Files are Microsoft's cloud file system. They are managed file shares that are accessible via the Server Message Block (SMB) protocol or the Network File System (NFS) protocol.\n\n Create a connection to Microsoft Azure File Storage \n\nTo create the connection asset, you need these connection details:\n\nConnection string: Authentication is managed by the Azure portal access keys.\n\n Choose the method for creating a connection based on where you are in the platform \n\nIn a project : Click Assets > New asset > Connect to a data source. See [Adding a connection to a project](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/create-conn.html)."
+      ],
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "cited_doc_ids": [],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "claim_citation_coverage": 0.0,
+      "retrieval_ms": 265.78349999999773,
+      "generation_ms": 3296.413800000664,
+      "total_ms": 3562.197300000662,
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "reasons": {
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing clear and accurate information about Microsoft SQL Server connections.",
+        "contextual_recall": "The score is 1.00 because all sentences in the expected output are accurately and completely attributed to the node(s) in retrieval context, with no unsupportive reasons present.",
+        "answer_note": "Generator abstained on answerable query."
+      },
+      "errors": [],
+      "judge_ms": 23217.372399999476
     }
   ]
 }

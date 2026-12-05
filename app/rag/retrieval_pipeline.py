@@ -2,6 +2,7 @@ from typing import Protocol, runtime_checkable
 
 from langchain_core.documents import Document
 
+from app.auth.rbac import filter_authorized_documents
 from app.rag.context_filter import ContextFilter
 from app.rag.hybrid_retriever import HybridRetriever
 from app.rag.multi_query_generator import MultiQueryGenerator
@@ -69,7 +70,11 @@ class RetrievalPipeline:
             unique.append(document)
         return unique
 
-    def search(self, query: str) -> list[Document]:
+    def search(
+        self,
+        query: str,
+        user_role: str | None = None,
+    ) -> list[Document]:
         if not query.strip():
             raise ValueError("Query must not be empty.")
 
@@ -100,4 +105,5 @@ class RetrievalPipeline:
             top_k=self.rerank_k,
         )
 
-        return self.context_filter.filter(reranked)
+        authorized = filter_authorized_documents(reranked, user_role)
+        return self.context_filter.filter(authorized)

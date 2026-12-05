@@ -1,0 +1,295 @@
+{
+  "generated_at_utc": "2026-12-05T15:57:04.358573+00:00",
+  "sample_size": 8,
+  "baseline_single_pass": {
+    "enabled": false,
+    "sample_size": 8,
+    "passed_count": 3,
+    "pass_rate": 0.375,
+    "retried_count": 0,
+    "retry_recovery_count": 0,
+    "mean_latency_ms": 1872.08,
+    "per_case": [
+      {
+        "id": "ag_01",
+        "passed": false,
+        "src_ok": true,
+        "kw_ok": false,
+        "retried": false,
+        "attempts": 1,
+        "queries_tried": [
+          "How long do we have to keep supplier bills before we can archive or delete them?"
+        ],
+        "latency_ms": 7570.44,
+        "sources": [
+          "legal_vendor_dpa.txt",
+          "legal_retention_schedule.txt",
+          "sec_mfa_recovery.txt"
+        ],
+        "answer_preview": "The available sources do not provide enough verified information to answer that question."
+      },
+      {
+        "id": "ag_02",
+        "passed": false,
+        "src_ok": false,
+        "kw_ok": false,
+        "retried": false,
+        "attempts": 1,
+        "queries_tried": [
+          "If a big company buys our software and wants their money back, what is the deadline?"
+        ],
+        "latency_ms": 1150.98,
+        "sources": [
+          "fin_procurement_approval.txt"
+        ],
+        "answer_preview": "Purchases of software subscriptions, cloud infrastructure, and external consulting contracts require an approved Purchase Order (PO) prior to vendor signature or auto-renewal [S1]."
+      },
+      {
+        "id": "ag_03",
+        "passed": true,
+        "src_ok": true,
+        "kw_ok": true,
+        "retried": false,
+        "attempts": 1,
+        "queries_tried": [
+          "Can I carry over my unused holidays into next year, and when do extras expire?"
+        ],
+        "latency_ms": 2592.18,
+        "sources": [
+          "hr_leave_policy.txt"
+        ],
+        "answer_preview": "Full-time employees accrue 22 business days of paid annual vacation leave per calendar year, credited monthly on a pro-rata basis [S1]. Up to 5 unused vacation days may carry forward into the first qu"
+      },
+      {
+        "id": "ag_04",
+        "passed": false,
+        "src_ok": false,
+        "kw_ok": false,
+        "retried": false,
+        "attempts": 1,
+        "queries_tried": [
+          "Our team needs to buy a 12 lakh cloud tool \u2014 who signs off on it?"
+        ],
+        "latency_ms": 968.87,
+        "sources": [
+          "proj_apollo_mirror.txt"
+        ],
+        "answer_preview": "According to SOURCE CONTEXT, the final production rollout requires UAT sign-off from Product Operations [S1]."
+      },
+      {
+        "id": "ag_05",
+        "passed": false,
+        "src_ok": false,
+        "kw_ok": false,
+        "retried": false,
+        "attempts": 1,
+        "queries_tried": [
+          "If the main database crashes, how much data could we lose at most and how fast should it come back?"
+        ],
+        "latency_ms": 127.57,
+        "sources": [],
+        "answer_preview": "I don't have enough information in the indexed sources to answer that question."
+      },
+      {
+        "id": "ag_06",
+        "passed": true,
+        "src_ok": true,
+        "kw_ok": true,
+        "retried": false,
+        "attempts": 1,
+        "queries_tried": [
+          "How big of a file can someone upload and how many API calls per minute are allowed?"
+        ],
+        "latency_ms": 1244.38,
+        "sources": [
+          "eng_api_rate_limits.txt"
+        ],
+        "answer_preview": "Upload limit per document on /documents/upload: 15 MiB [S1].\nSustained API requests are rate-limited to 60 requests per minute per client token [S1]."
+      },
+      {
+        "id": "ag_07",
+        "passed": false,
+        "src_ok": false,
+        "kw_ok": false,
+        "retried": false,
+        "attempts": 1,
+        "queries_tried": [
+          "Do I need a doctor's note if I am out sick for four days in a row?"
+        ],
+        "latency_ms": 145.04,
+        "sources": [],
+        "answer_preview": "I don't have enough information in the indexed sources to answer that question."
+      },
+      {
+        "id": "ag_08",
+        "passed": true,
+        "src_ok": true,
+        "kw_ok": true,
+        "retried": false,
+        "attempts": 1,
+        "queries_tried": [
+          "What is the yearly sticker price for our top-tier enterprise intelligence package?"
+        ],
+        "latency_ms": 1177.16,
+        "sources": [
+          "prod_enterprise_skus.txt",
+          "ops_platform_sla.txt"
+        ],
+        "answer_preview": "The top-tier enterprise intelligence package, SKU-ENT-8400, has a yearly sticker price of INR 4,80,000 [S1]."
+      }
+    ]
+  },
+  "agentic_crag": {
+    "enabled": true,
+    "sample_size": 8,
+    "passed_count": 8,
+    "pass_rate": 1.0,
+    "retried_count": 6,
+    "retry_recovery_count": 6,
+    "mean_latency_ms": 2098.22,
+    "per_case": [
+      {
+        "id": "ag_01",
+        "passed": true,
+        "src_ok": true,
+        "kw_ok": true,
+        "retried": true,
+        "attempts": 2,
+        "queries_tried": [
+          "How long do we have to keep supplier bills before we can archive or delete them?",
+          "supplier bill retention period for archiving or deletion in enterprise policy"
+        ],
+        "latency_ms": 2141.95,
+        "sources": [
+          "legal_retention_schedule.txt",
+          "legal_vendor_dpa.txt",
+          "ops_disaster_recovery.txt",
+          "sec_access_control.txt"
+        ],
+        "answer_preview": "Supplier bills must be retained in immutable WORM storage for 7 years from fiscal year close to satisfy corporate audit and tax compliance mandates [S1]."
+      },
+      {
+        "id": "ag_02",
+        "passed": true,
+        "src_ok": true,
+        "kw_ok": true,
+        "retried": true,
+        "attempts": 2,
+        "queries_tried": [
+          "If a big company buys our software and wants their money back, what is the deadline?",
+          "vendor refund deadline for enterprise software purchase order cancellation"
+        ],
+        "latency_ms": 1844.53,
+        "sources": [
+          "fin_refund_policy.txt",
+          "fin_procurement_approval.txt",
+          "fin_refund_policy.txt"
+        ],
+        "answer_preview": "Enterprise orders may be canceled for a full refund within 14 calendar days of invoice activation provided platform usage has not exceeded 10% of contracted API quota or hardware seals remain unbroken"
+      },
+      {
+        "id": "ag_03",
+        "passed": true,
+        "src_ok": true,
+        "kw_ok": true,
+        "retried": false,
+        "attempts": 1,
+        "queries_tried": [
+          "Can I carry over my unused holidays into next year, and when do extras expire?"
+        ],
+        "latency_ms": 2969.08,
+        "sources": [
+          "hr_leave_policy.txt"
+        ],
+        "answer_preview": "Full-time employees accrue 22 business days of paid annual vacation leave per calendar year, credited monthly on a pro-rata basis [S1]. Up to 5 unused vacation days may carry forward into the first qu"
+      },
+      {
+        "id": "ag_04",
+        "passed": true,
+        "src_ok": true,
+        "kw_ok": true,
+        "retried": true,
+        "attempts": 2,
+        "queries_tried": [
+          "Our team needs to buy a 12 lakh cloud tool \u2014 who signs off on it?",
+          "cloud tool procurement policy approval process"
+        ],
+        "latency_ms": 2512.3,
+        "sources": [
+          "fin_procurement_approval.txt"
+        ],
+        "answer_preview": "Based on the provided information, purchases between INR 5,00,001 and INR 25,00,000 require VP Finance review plus Information Security vendor intake risk scoring [S1]."
+      },
+      {
+        "id": "ag_05",
+        "passed": true,
+        "src_ok": true,
+        "kw_ok": true,
+        "retried": true,
+        "attempts": 2,
+        "queries_tried": [
+          "If the main database crashes, how much data could we lose at most and how fast should it come back?",
+          "database crash data loss recovery time enterprise policy"
+        ],
+        "latency_ms": 2597.2,
+        "sources": [
+          "ops_disaster_recovery.txt"
+        ],
+        "answer_preview": "The main database crashes, and data loss is capped at 5 minutes [S1] of uncommitted transactions.\n\nData recovery is expected to be completed within 30 minutes [S1]."
+      },
+      {
+        "id": "ag_06",
+        "passed": true,
+        "src_ok": true,
+        "kw_ok": true,
+        "retried": false,
+        "attempts": 1,
+        "queries_tried": [
+          "How big of a file can someone upload and how many API calls per minute are allowed?"
+        ],
+        "latency_ms": 1563.37,
+        "sources": [
+          "eng_api_rate_limits.txt"
+        ],
+        "answer_preview": "Upload limit per document on /documents/upload: 15 MiB [S1].\nSustained API requests are rate-limited to 60 requests per minute per client token [S1]."
+      },
+      {
+        "id": "ag_07",
+        "passed": true,
+        "src_ok": true,
+        "kw_ok": true,
+        "retried": true,
+        "attempts": 2,
+        "queries_tried": [
+          "Do I need a doctor's note if I am out sick for four days in a row?",
+          "four consecutive sick days HR policy document"
+        ],
+        "latency_ms": 1207.9,
+        "sources": [
+          "hr_leave_policy.txt",
+          "hr_expense_reimbursement.txt",
+          "hr_leave_policy.txt",
+          "hr_remote_work.txt"
+        ],
+        "answer_preview": "Absences exceeding 3 consecutive workdays require a medical practitioner certificate uploaded to the HR portal [S1]."
+      },
+      {
+        "id": "ag_08",
+        "passed": true,
+        "src_ok": true,
+        "kw_ok": true,
+        "retried": true,
+        "attempts": 2,
+        "queries_tried": [
+          "What is the yearly sticker price for our top-tier enterprise intelligence package?",
+          "enterprise intelligence package pricing annual cost"
+        ],
+        "latency_ms": 1949.44,
+        "sources": [
+          "prod_enterprise_skus.txt"
+        ],
+        "answer_preview": "The base list price for the Enterprise Data Intelligence Suite (SKU-ENT-8400) is INR 4,80,000/year [S1]."
+      }
+    ]
+  }
+}

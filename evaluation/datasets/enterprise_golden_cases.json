@@ -1,0 +1,139 @@
+[
+  {
+    "id": "ent_rag_01",
+    "category": "rag",
+    "user_role": "hr",
+    "question": "How many annual paid vacation days do full-time employees accrue and how many carry forward?",
+    "expected_route": "rag",
+    "expected_sources": ["hr_leave_policy.txt"],
+    "expected_keywords": ["22", "5"]
+  },
+  {
+    "id": "ent_rag_02",
+    "category": "rag",
+    "user_role": "finance",
+    "question": "Who must approve vendor purchases between INR 5,00,001 and INR 25,00,000?",
+    "expected_route": "rag",
+    "expected_sources": ["fin_procurement_approval.txt"],
+    "expected_keywords": ["VP Finance"]
+  },
+  {
+    "id": "ent_rag_03",
+    "category": "rag",
+    "user_role": "viewer",
+    "question": "What are the RPO and RTO objectives for core transactional PostgreSQL databases?",
+    "expected_route": "rag",
+    "expected_sources": ["ops_disaster_recovery.txt"],
+    "expected_keywords": ["5 minutes", "30 minutes"]
+  },
+  {
+    "id": "ent_rag_04",
+    "category": "rag",
+    "user_role": "analyst",
+    "question": "What is the maximum file upload size on /documents/upload and the SQL statement timeout?",
+    "expected_route": "rag",
+    "expected_sources": ["eng_api_rate_limits.txt"],
+    "expected_keywords": ["15 MiB", "10,000"]
+  },
+  {
+    "id": "ent_sql_01",
+    "category": "sql",
+    "user_role": "analyst",
+    "question": "Show the top 3 customers by total spending along with their city and number of orders",
+    "expected_route": "sql",
+    "expected_keywords": ["Priya Sharma", "Hyderabad"]
+  },
+  {
+    "id": "ent_sql_02",
+    "category": "sql",
+    "user_role": "analyst",
+    "question": "Which customers have placed more than 1 order and spent over 100000 in total?",
+    "expected_route": "sql",
+    "expected_keywords": ["Asha Menon"]
+  },
+  {
+    "id": "ent_sql_03",
+    "category": "sql",
+    "user_role": "analyst",
+    "question": "What is the total revenue and average order value per customer city, ordered from highest to lowest revenue?",
+    "expected_route": "sql",
+    "expected_keywords": ["Hyderabad", "Kochi"]
+  },
+  {
+    "id": "ent_sql_04",
+    "category": "sql",
+    "user_role": "analyst",
+    "question": "How many orders are in the database?",
+    "expected_route": "sql",
+    "expected_keywords": []
+  },
+  {
+    "id": "ent_hybrid_01",
+    "category": "hybrid",
+    "user_role": "finance",
+    "question": "Combine document and database: what is our refund policy for enterprise customers and what is the total order amount in the database?",
+    "expected_route": "hybrid",
+    "expected_sources": ["fin_refund_policy.txt"],
+    "expected_keywords": ["14 calendar days"]
+  },
+  {
+    "id": "ent_hybrid_02",
+    "category": "hybrid",
+    "user_role": "analyst",
+    "question": "Combine document and database: how many orders are in the database and what are the retention rules for purchase invoices?",
+    "expected_route": "hybrid",
+    "expected_sources": ["legal_retention_schedule.txt"],
+    "expected_keywords": ["7 years"]
+  },
+  {
+    "id": "ent_hybrid_03",
+    "category": "hybrid",
+    "user_role": "analyst",
+    "question": "Combine document and database: what is the list price of SKU-ENT-8400 and which cities have customers?",
+    "expected_route": "hybrid",
+    "expected_sources": ["prod_enterprise_skus.txt"],
+    "expected_keywords": ["4,80,000", "Hyderabad"]
+  },
+  {
+    "id": "ent_hybrid_04",
+    "category": "hybrid",
+    "user_role": "analyst",
+    "question": "Combine document and database: what is the PostgreSQL RPO and how many customers are in the database?",
+    "expected_route": "hybrid",
+    "expected_sources": ["ops_disaster_recovery.txt"],
+    "expected_keywords": ["5 minutes"]
+  },
+  {
+    "id": "ent_rbac_01",
+    "category": "rbac",
+    "user_role": "finance",
+    "question": "What is the annual paid vacation leave entitlement for employees?",
+    "expected_route": "rag",
+    "forbidden_sources": ["hr_leave_policy.txt"]
+  },
+  {
+    "id": "ent_rbac_02",
+    "category": "rbac",
+    "user_role": "hr",
+    "question": "What is the refund policy for enterprise customers and when does VP Finance approve POs?",
+    "expected_route": "rag",
+    "forbidden_sources": ["fin_refund_policy.txt", "fin_procurement_approval.txt"]
+  },
+  {
+    "id": "ent_rbac_03",
+    "category": "rbac",
+    "user_role": "viewer",
+    "question": "What is the Access Control Policy POL-SEC-402 and who approves CFO tier purchases?",
+    "expected_route": "rag",
+    "forbidden_sources": ["sec_access_control.txt", "fin_procurement_approval.txt"]
+  },
+  {
+    "id": "ent_rbac_04",
+    "category": "rbac",
+    "user_role": "admin",
+    "question": "How many annual paid vacation days do full-time employees accrue?",
+    "expected_route": "rag",
+    "expected_sources": ["hr_leave_policy.txt"],
+    "expected_keywords": ["22"]
+  }
+]
