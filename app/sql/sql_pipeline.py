@@ -241,15 +241,29 @@ class SQLPipeline:
             )
 
         # ---------------------------------------------------------
-        # 8. Validate database schema
+        # 8. Validate database schema (with one guarded repair retry)
         # ---------------------------------------------------------
-        if not self.sql_validator.validate_schema(
-            sql,
-            schema,
-        ):
-            raise ValueError(
-                "Generated SQL references an invalid schema."
-            )
+        if not self.sql_validator.validate_schema(sql, schema):
+            if hasattr(self.sql_generator, "repair"):
+                repaired_sql = self.sql_generator.repair(
+                    question,
+                    formatted_schema,
+                    failed_sql=sql,
+                    resolved_customer_id=resolved_customer_id,
+                )
+                if (
+                    self.sql_validator.validate_syntax(repaired_sql)
+                    and self.sql_validator.validate_schema(repaired_sql, schema)
+                ):
+                    sql = repaired_sql
+                else:
+                    raise ValueError(
+                        "Generated SQL references an invalid schema."
+                    )
+            else:
+                raise ValueError(
+                    "Generated SQL references an invalid schema."
+                )
 
         # ---------------------------------------------------------
         # 9. Validate read-only safety

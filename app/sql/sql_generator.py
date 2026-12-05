@@ -67,6 +67,10 @@ Rules:
 6. Do NOT use markdown code fences.
 7. Do NOT include explanations.
 8. Generate READ-ONLY SQL only.
+9. Check which table owns each column (e.g., name and city belong to customers;
+   amount, product, and order_date belong to orders) and JOIN the tables on
+   their foreign key whenever a query needs columns from both.
+10. Use HAVING (with GROUP BY), never WHERE, for aggregate filters like SUM() or COUNT().
 
 DATABASE SCHEMA:
 {schema}
@@ -83,6 +87,39 @@ USER QUESTION:
                 resolved_customer_id,
             )
 
+        return sql
+
+    def repair(
+        self,
+        question: str,
+        schema: str,
+        failed_sql: str,
+        resolved_customer_id: int | None = None,
+    ) -> str:
+        """One guarded retry when generated SQL fails schema validation."""
+        prompt = f"""
+You are a PostgreSQL SQL generation assistant.
+
+Your previous SQL query referenced a table or column that does not exist in
+the schema (for example, using name or city on orders without JOINing customers,
+or putting SUM/COUNT inside WHERE instead of HAVING).
+
+Rewrite the query so it is valid PostgreSQL SELECT SQL using ONLY the tables
+and columns in DATABASE SCHEMA. Join customers and orders on customer_id
+whenever columns from both tables are needed. Return ONLY the SQL query.
+
+DATABASE SCHEMA:
+{schema}
+
+USER QUESTION:
+{question}
+
+FAILED SQL:
+{failed_sql}
+"""
+        sql = self._strip_markdown_fences(self.llm.invoke(prompt))
+        if resolved_customer_id is not None:
+            sql = self._enforce_customer_id(sql, resolved_customer_id)
         return sql
 
     def _enforce_customer_id(self, sql: str, customer_id: int) -> str:
