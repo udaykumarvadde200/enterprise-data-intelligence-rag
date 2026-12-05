@@ -180,9 +180,11 @@ Chunks are deduplicated to unique `doc_id`s in rank order before computing `P@K`
 
 ### 4-Pillar IBM `watsonxDocsQA` & Security Evaluation (`evaluation/reports/`)
 
-To evaluate on a public enterprise corpus without contaminating `enterprise_knowledge`, `evaluation/` runs an isolated pipeline over `ibm-research/watsonxDocsQA` (`1,144` docs → `8,390` chunks in `evaluation/chroma_db_benchmark/`) using deterministic Python metrics and DeepEval (`4.3.7`) with a sequential local `ollama:qwen2.5:7b` judge:
+To evaluate on a public enterprise corpus without contaminating `enterprise_knowledge`, `evaluation/` runs an isolated pipeline over `ibm-research/watsonxDocsQA` (`1,144` docs → `8,390` chunks in `evaluation/chroma_db_benchmark/`) using deterministic Python metrics and DeepEval (`4.3.7`) with a sequential local `ollama:qwen2.5:7b` judge.
 
-- **Retriever (`qa_train`, `n=45` deterministic):** `hybrid_rrf_rerank_filter` improved over `bm25_only` on `P@1` (`0.556` → `0.867`), `R@5` (`0.778` → `0.978`), `MRR@5` (`0.643` → `0.919`), and `NDCG@5` (`0.677` → `0.934`). Expanding the pre-rerank candidate pool (`k=10` → `k=20`, `evaluation/reports/exp_candidate_k_train.md`) raised `R@5` and `Hit@5` to **`1.000`** (`45/45`) and `NDCG@5` to **`0.941`**; on held-out `qa_test` (`n=30`), `R@5=0.933`, `MRR@5=0.900`, `NDCG@5=0.909`.
+**Benchmark Sample Sizes:** `qa_train` (`n=45` deterministic, `n=20` contextual DeepEval, `n=15` generator/E2E) | **Held-out `qa_test`:** **`n=30`** (retriever) / **`n=15`** (E2E) | **Abstention:** **`n=18`** | **Safety:** **`n=40`**.
+
+- **Retriever (`qa_train` `n=45` / held-out `qa_test` `n=30`):** Using the production defaults (`dense_k=10, sparse_k=10, candidate_k=10`), `hybrid_rrf_rerank_filter` improved over `bm25_only` on `P@1` (`0.556` → `0.867`), `R@5` (`0.778` → `0.978`), `MRR@5` (`0.643` → `0.919`), and `NDCG@5` (`0.677` → `0.934`). In an isolated A/B experiment (`evaluation/reports/exp_candidate_k_train.md`), expanding the pre-rerank pool (`k=10` → `k=20`) raised `qa_train` `R@5` and `Hit@5` to **`1.000`** (`45/45`) and `NDCG@5` to **`0.941`**; on held-out `qa_test` (`n=30`), both `k=10` and `k=20` scored `R@5=0.933`, `MRR@5=0.900`, `NDCG@5=0.909`. *(Production `RetrievalConfig` remains at `candidate_k=10`.)*
 - **Retriever Contextual Metrics (`qa_train`, `n=20`, DeepEval `qwen2.5:7b`):** `Contextual Precision` improved from `0.820` (`bm25_only`) / `0.845` (`dense_only`) / `0.865` (`hybrid_rrf`) to **`0.928`** (`hybrid_rrf_rerank_filter`) with **`1.000`** `Contextual Recall`.
 - **Isolated Generator (`qa_train`, `n=15` golden contexts + `n=18` `abstention_cases.json`):** `Faithfulness = 0.933`, `Non-Contradiction = 1.000` (`0.000` hallucination rate), `True Abstention = 0.833` (`15/18`). Identified `33.3%` (`5/15`) false abstentions on multi-item list questions due to fail-closed verification of uncited colon-ending lead-in lines.
 - **End-to-End RAG (`n=15` train / `n=15` held-out test):** On `qa_train`, `Contextual Precision` = `0.935`, `Contextual Recall` = `1.000`, `Faithfulness` = `0.839`, `Answer Relevancy` improved `0.429` → `0.545`, `False Abstention` = `0.400`; on `qa_test`, `Contextual Precision = 0.911`, `Contextual Recall = 0.947`, `Answer Correctness = 0.440`, `Faithfulness = 0.876`.
@@ -198,6 +200,14 @@ python -m venv .venv
 pip install -r requirements.txt
 ollama pull llama3.2:3b
 ollama pull nomic-embed-text
+```
+
+*(Optional — only needed for LLM-judged DeepEval runs in `evaluation/`):*
+```powershell
+pip install deepeval
+ollama pull qwen2.5:7b
+# Dataset files are already in evaluation/datasets/ibm_watsonx_docsqa/; to re-download:
+python evaluation/scripts/download_benchmark.py
 ```
 
 *(Note: `cross-encoder/ms-marco-MiniLM-L6-v2` downloads from Hugging Face on first run.)*
