@@ -38,7 +38,13 @@ data/structured/*
 # Local vector/database files
 .chroma/
 chroma_db/
+evaluation/chroma_db_benchmark/
 *.db
+
+# Evaluation runtime caches & checkpoints (keep datasets & final reports)
+evaluation/reports/*_checkpoint.json
+evaluation/reports/*_outputs_*.json
+evaluation/reports/ibm_retriever_contexts_*.json
 
 # Logs
 *.log

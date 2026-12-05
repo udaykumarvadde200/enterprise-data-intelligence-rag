@@ -1,0 +1,3486 @@
+{
+  "generated_at_utc": "2026-12-04T16:18:12.482238+00:00",
+  "split": "test",
+  "sample_size": 30,
+  "hypothesis": "Increasing pre-rerank pool (dense_k=20, sparse_k=20, candidate_k=20) prevents RRF truncation of relevant docs before CrossEncoder reranking.",
+  "baseline": {
+    "sample_size": 30,
+    "metrics_at": {
+      "1": {
+        "precision": 0.8666666666666667,
+        "returned_precision": 0.8666666666666667,
+        "recall": 0.8666666666666667,
+        "hit_rate": 0.8666666666666667,
+        "mrr": 0.8666666666666667,
+        "ndcg": 0.8666666666666667
+      },
+      "3": {
+        "precision": 0.31111111111111106,
+        "returned_precision": 0.36666666666666675,
+        "recall": 0.9333333333333333,
+        "hit_rate": 0.9333333333333333,
+        "mrr": 0.9,
+        "ndcg": 0.9087286502380972
+      },
+      "5": {
+        "precision": 0.18666666666666673,
+        "returned_precision": 0.3066666666666667,
+        "recall": 0.9333333333333333,
+        "hit_rate": 0.9333333333333333,
+        "mrr": 0.9,
+        "ndcg": 0.9087286502380972
+      },
+      "10": {
+        "precision": 0.09333333333333337,
+        "returned_precision": 0.3066666666666667,
+        "recall": 0.9333333333333333,
+        "hit_rate": 0.9333333333333333,
+        "mrr": 0.9,
+        "ndcg": 0.9087286502380972
+      }
+    },
+    "zero_result_count": 0,
+    "zero_result_rate": 0.0,
+    "mean_returned_chunks": 4.8,
+    "latency_ms": {
+      "mean": 337.3265166805747,
+      "p95": 380.96870004665107,
+      "total": 10119.79550041724
+    },
+    "per_query": [
+      {
+        "question_id": "test_1",
+        "question": "What foundation models are available in watsonx.ai ?",
+        "relevant_doc_ids": [
+          "5B37710FE7BBD6EFB842FEB7B49B036302E18F81"
+        ],
+        "retrieved_doc_ids": [
+          "5B37710FE7BBD6EFB842FEB7B49B036302E18F81",
+          "5BC1631D896899D03E7D8DD2296C21656DD169FF",
+          "58C6D0A1C6DAD01E3F0F1748DC472C3DDCC07E43",
+          "52507FE59C92EF1667E463B2C5D709C139673F4D"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.898305892944336,
+          8.441553115844727,
+          8.24710464477539,
+          8.19969367980957,
+          6.9829511642456055
+        ],
+        "latency_ms": 348.8633999368176,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_2",
+        "question": "What is greedy decoding?",
+        "relevant_doc_ids": [
+          "42AE491240EF740E6A8C5CF32B817E606F554E49"
+        ],
+        "retrieved_doc_ids": [
+          "42AE491240EF740E6A8C5CF32B817E606F554E49",
+          "43785386700CF73E37A8F76ADC4EF9FB01EE0AEB",
+          "E5D702E67E93752155510B56A3B2F464E190EBA2"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          7.604977607727051,
+          6.3404459953308105,
+          5.877976894378662,
+          5.768294334411621,
+          5.5448784828186035
+        ],
+        "latency_ms": 298.33889997098595,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_3",
+        "question": "What tuning parameters are available for IBM foundation models?",
+        "relevant_doc_ids": [
+          "51747F17F413F1F34CFD73D170DE392D874D03DD"
+        ],
+        "retrieved_doc_ids": [
+          "51747F17F413F1F34CFD73D170DE392D874D03DD",
+          "8109B6380043CE464115025DD32A7A821FD56DB7",
+          "15A014C514B00FF78C689585F393E21BAE922DB2",
+          "E88EDBB9A31F8B7C70FB3BA48136D9C3CD6767AC"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          6.323375225067139,
+          6.056931018829346,
+          6.022337913513184,
+          4.963202476501465,
+          4.598654270172119
+        ],
+        "latency_ms": 333.08660006150603,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_4",
+        "question": "What are tokens and tokenization?",
+        "relevant_doc_ids": [
+          "B193A2795BDEF17A5D204CDD18188A767E2FE7B7"
+        ],
+        "retrieved_doc_ids": [
+          "B193A2795BDEF17A5D204CDD18188A767E2FE7B7",
+          "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E",
+          "9C03418999E6B01345837D9DD0F8E0410ED5CB7D",
+          "96597F608C26E68BFC4BDCA45061400D63793523"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          10.407466888427734,
+          5.211828231811523,
+          4.770808219909668,
+          3.41485595703125,
+          3.0971567630767822
+        ],
+        "latency_ms": 318.31580004654825,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_5",
+        "question": "What is the \"random seed\" parameter in prompt tuning experiments?",
+        "relevant_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "retrieved_doc_ids": [
+          "42AE491240EF740E6A8C5CF32B817E606F554E49",
+          "51747F17F413F1F34CFD73D170DE392D874D03DD",
+          "B6DC15D9F3F199C8BAB5F85EDA67D50627BB3E08",
+          "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E",
+          "E5D702E67E93752155510B56A3B2F464E190EBA2"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          3.3033151626586914,
+          3.136789083480835,
+          1.9423906803131104,
+          1.3742998838424683,
+          -0.7591344118118286
+        ],
+        "latency_ms": 321.89469994045794,
+        "metrics": {
+          "1": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "10": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          }
+        }
+      },
+      {
+        "question_id": "test_6",
+        "question": "How to build reusable prompts?",
+        "relevant_doc_ids": [
+          "6049D5AA5DE41309E6281534A464ABD6898A758C"
+        ],
+        "retrieved_doc_ids": [
+          "5BC1631D896899D03E7D8DD2296C21656DD169FF",
+          "6049D5AA5DE41309E6281534A464ABD6898A758C",
+          "B2117B2CD0FEA469149B23FACB6A9F7F32905AFD",
+          "38DBE0E16434502696281563802B76F3E38B25D2"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          8.742713928222656,
+          8.316896438598633,
+          7.121707916259766,
+          6.9822540283203125,
+          5.1100664138793945
+        ],
+        "latency_ms": 311.7365000071004,
+        "metrics": {
+          "1": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          }
+        }
+      },
+      {
+        "question_id": "test_7",
+        "question": "What are the functionalities of the Prompt Lab in IBM watsonx.ai, and how does it facilitate the process of crafting and optimizing prompts for deployed foundation models?",
+        "relevant_doc_ids": [
+          "78A8C07B83DF1B01276353D098E84F12304636E2"
+        ],
+        "retrieved_doc_ids": [
+          "78A8C07B83DF1B01276353D098E84F12304636E2",
+          "C038BA342A00562BCB7A569E4E2ACB7349C9CEF9",
+          "E5D702E67E93752155510B56A3B2F464E190EBA2"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          4.121137619018555,
+          3.1309194564819336,
+          2.421069622039795,
+          2.272873878479004,
+          2.131631851196289
+        ],
+        "latency_ms": 380.96870004665107,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_8",
+        "question": "How do I avoid repetitive text in prompt tuning experiments?",
+        "relevant_doc_ids": [
+          "42AE491240EF740E6A8C5CF32B817E606F554E49"
+        ],
+        "retrieved_doc_ids": [
+          "E59B59312D1EB3B2BA78D7E78993883BB3784C2B",
+          "15A014C514B00FF78C689585F393E21BAE922DB2",
+          "51747F17F413F1F34CFD73D170DE392D874D03DD",
+          "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          4.612701416015625,
+          3.4052319526672363,
+          3.0366382598876953,
+          3.015033721923828,
+          2.713071584701538
+        ],
+        "latency_ms": 451.04490010999143,
+        "metrics": {
+          "1": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "10": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          }
+        }
+      },
+      {
+        "question_id": "test_9",
+        "question": "What happens to unsaved prompt text within Prompt Lab, and how long does it persist on the webpage before being deleted?",
+        "relevant_doc_ids": [
+          "38FB0908B90954D96CEFF54BA975DE832286A0A7"
+        ],
+        "retrieved_doc_ids": [
+          "38FB0908B90954D96CEFF54BA975DE832286A0A7",
+          "38DBE0E16434502696281563802B76F3E38B25D2"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          3.66201114654541,
+          2.115954875946045,
+          0.8455324172973633,
+          -0.8721940517425537,
+          -1.9449849128723145
+        ],
+        "latency_ms": 345.92700004577637,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.5,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.5,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.5,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_10",
+        "question": "Why deploy a prompt template?",
+        "relevant_doc_ids": [
+          "B2117B2CD0FEA469149B23FACB6A9F7F32905AFD"
+        ],
+        "retrieved_doc_ids": [
+          "B2117B2CD0FEA469149B23FACB6A9F7F32905AFD",
+          "F8EBEE6125BEE635DD8AF7BF2F6340D58CE99958",
+          "09897DCF1128D66144D2B165564C228C16CD5EC5",
+          "7FEB0313C4AA5133F215A847F2ABAA025E83BB38",
+          "0E6365D1DD3EC522C4DA68B662F05A0120617593"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          8.559176445007324,
+          6.850348472595215,
+          6.135940074920654,
+          5.886887550354004,
+          5.868124485015869
+        ],
+        "latency_ms": 342.5725999986753,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_11",
+        "question": "What is trust calibration?",
+        "relevant_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "retrieved_doc_ids": [
+          "C9769E4047FAF3C5F55B2A7BD5FCCE3E321870E6",
+          "F003581774D3028EF53E61A002C20A6D36BA8E00",
+          "8B34DED3493E5181B1D19F6D14A9598CFEAA5997"
+        ],
+        "returned_chunk_count": 4,
+        "zero_result": false,
+        "rerank_scores": [
+          7.685729026794434,
+          6.634674549102783,
+          -0.5721367597579956,
+          -0.6715121269226074
+        ],
+        "latency_ms": 380.68549998570234,
+        "metrics": {
+          "1": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          }
+        }
+      },
+      {
+        "question_id": "test_12",
+        "question": "What are parameters in CLEM?",
+        "relevant_doc_ids": [
+          "717B697E0045B5D7DFF6ACC93AD5DEC98E27EBDC"
+        ],
+        "retrieved_doc_ids": [
+          "717B697E0045B5D7DFF6ACC93AD5DEC98E27EBDC",
+          "F975B9964D088181CF34A1341083BC82053812D8",
+          "D05F366AFC5726DC1A258EDC3689067381EFDECC",
+          "EEC0EB0502DEF7B7ADB112F8D7D4C38E1F6D9170",
+          "C2185A8C9156C6B38D76BD3FD29A833D96A5762B"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          6.496097564697266,
+          3.860565423965454,
+          3.0937159061431885,
+          0.36817947030067444,
+          0.10397481918334961
+        ],
+        "latency_ms": 316.4361999370158,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_13",
+        "question": "What is a data warehouse?",
+        "relevant_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "retrieved_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00",
+          "C61D407536D31A069AA857469A0EEBFEF1C0E1B8"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          7.268129348754883,
+          3.626718521118164,
+          3.4017515182495117,
+          -0.845329999923706,
+          -0.878214418888092
+        ],
+        "latency_ms": 333.83270003832877,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.5,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.5,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.5,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_14",
+        "question": "What is the retrieval-augmented generation pattern?",
+        "relevant_doc_ids": [
+          "43785386700CF73E37A8F76ADC4EF9FB01EE0AEB"
+        ],
+        "retrieved_doc_ids": [
+          "43785386700CF73E37A8F76ADC4EF9FB01EE0AEB",
+          "752D982C2F694FFEE2A312CEA6ADF22C2384D4B2",
+          "4E83416B551F557D5BDA600450E6CCB7742EB51D",
+          "C32FE380CF3083B6D85554063B5ACB153FC1C8BE"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.587604522705078,
+          8.518169403076172,
+          7.154825687408447,
+          6.851173400878906,
+          6.815495491027832
+        ],
+        "latency_ms": 329.16140009183437,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_15",
+        "question": "What is the workflow for a Federated Learning experiment?",
+        "relevant_doc_ids": [
+          "4B48EF3D089F3142B1ED604A32873217F89E052F"
+        ],
+        "retrieved_doc_ids": [
+          "4B48EF3D089F3142B1ED604A32873217F89E052F",
+          "D579ABA442C4652BAC088173107ECFEBBF4D8290",
+          "37DC9376A7FB6EB772D242B85909A023C43C2417",
+          "A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8",
+          "CEE9EF1F47611F6A9C00BB76C91B94B7DA2A62FF"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          6.0262556076049805,
+          4.855836868286133,
+          4.463623046875,
+          3.2919373512268066,
+          2.428097724914551
+        ],
+        "latency_ms": 346.6771000530571,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_16",
+        "question": "What are the benefits of using IBM Federated Learning?",
+        "relevant_doc_ids": [
+          "A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8"
+        ],
+        "retrieved_doc_ids": [
+          "A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8",
+          "E0D36A6F5028FC5ED005E87FAF9F65F976E62A37",
+          "4B48EF3D089F3142B1ED604A32873217F89E052F",
+          "D0142FFCD3063427101CCC165C5E5F2B0FA286DB"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          6.495499610900879,
+          5.809515953063965,
+          3.4548568725585938,
+          2.8803887367248535,
+          1.3259791135787964
+        ],
+        "latency_ms": 309.4504999462515,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_17",
+        "question": "How do I delete a deployment using the Python client?",
+        "relevant_doc_ids": [
+          "315971AE6C6A4EEDE13E9E1449B2A36F548B928F"
+        ],
+        "retrieved_doc_ids": [
+          "315971AE6C6A4EEDE13E9E1449B2A36F548B928F",
+          "CD27E36E95AE5324468C33CF3A112DC1611CA74C",
+          "C11E8DEEDBABE64F4789061D10E55AEA415FD51E",
+          "B92F42609B54B82BFE38A69B781052E876258C2C"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.78132438659668,
+          9.370851516723633,
+          6.949649333953857,
+          5.350091934204102,
+          2.968625068664551
+        ],
+        "latency_ms": 360.0608999840915,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_18",
+        "question": "What is an ontology?",
+        "relevant_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "retrieved_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "returned_chunk_count": 1,
+        "zero_result": false,
+        "rerank_scores": [
+          5.087057113647461
+        ],
+        "latency_ms": 356.10600002110004,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_19",
+        "question": "What are the key functions of the geospatial library?",
+        "relevant_doc_ids": [
+          "3508F0DDA4CCBDBB07BD583218F4E4260DC01C0D"
+        ],
+        "retrieved_doc_ids": [
+          "3508F0DDA4CCBDBB07BD583218F4E4260DC01C0D",
+          "2C0EBF0CCB497F41C14A5895EF97C01864BFC3D2",
+          "89F9E0463D14DED51B14392A4FD7A69BB53FA1BF"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          8.519745826721191,
+          7.472043991088867,
+          2.3679213523864746,
+          1.345126986503601,
+          0.7072730660438538
+        ],
+        "latency_ms": 363.6216999730095,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_20",
+        "question": "What is a map chart?",
+        "relevant_doc_ids": [
+          "F5AF4BCC2D0168D2698BEB2A858C24F81A476610"
+        ],
+        "retrieved_doc_ids": [
+          "F5AF4BCC2D0168D2698BEB2A858C24F81A476610",
+          "B8AA7399868C0AE8DD698C9048EBD50C3F17EF12",
+          "9DF72C2325CE5BACA0CC7D2A884695D115557C40",
+          "9B6386C6C291665ACA0892481681A94A70185E9D",
+          "5D043091B2F2398611A819743FC83688D7658B22"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          8.399555206298828,
+          2.639737606048584,
+          1.4434163570404053,
+          1.3403041362762451,
+          -1.5423511266708374
+        ],
+        "latency_ms": 312.47100001201034,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_21",
+        "question": "What versions of IBM Db2 for z/OS are supported?",
+        "relevant_doc_ids": [
+          "BE7F45C3E17998A50B8414D623007ED668B37C04"
+        ],
+        "retrieved_doc_ids": [
+          "BE7F45C3E17998A50B8414D623007ED668B37C04",
+          "5A6081124D93ACD0A12843F64984257A02BB3871",
+          "323360F59C9E5C3D6BE4B7CD36927C23C0DFA268"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          8.85410213470459,
+          8.369362831115723,
+          5.27263879776001,
+          5.227229118347168,
+          4.064089298248291
+        ],
+        "latency_ms": 349.89240008872,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_22",
+        "question": "What is the purpose of the Sim Eval node in IBM SPSS Modeler?",
+        "relevant_doc_ids": [
+          "82546B72EDBFB76F571CFD06A7009E01615FA054"
+        ],
+        "retrieved_doc_ids": [
+          "82546B72EDBFB76F571CFD06A7009E01615FA054",
+          "C24646ED4724E2A2D856392DDA9C1B9B05145E11",
+          "723FD865C01F3AC097E03B74F7D81D574A1A13D4",
+          "E88EDBB9A31F8B7C70FB3BA48136D9C3CD6767AC"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          6.457965850830078,
+          5.668828964233398,
+          2.313894271850586,
+          0.6531636714935303,
+          -0.24036630988121033
+        ],
+        "latency_ms": 321.3520999997854,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_23",
+        "question": "What is a deterministic computing system?",
+        "relevant_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "retrieved_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "returned_chunk_count": 4,
+        "zero_result": false,
+        "rerank_scores": [
+          5.231508255004883,
+          -3.0237011909484863,
+          -5.217776298522949,
+          -5.762825012207031
+        ],
+        "latency_ms": 310.81840000115335,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_24",
+        "question": "How can I search for assets across the platform?",
+        "relevant_doc_ids": [
+          "977C81385F7825613F1EDBD3C0DBF44C259BA8D7"
+        ],
+        "retrieved_doc_ids": [
+          "977C81385F7825613F1EDBD3C0DBF44C259BA8D7",
+          "E88EDBB9A31F8B7C70FB3BA48136D9C3CD6767AC",
+          "A5C7CF086B303923D48F8AD63CF85A6BCCBBE3F5",
+          "41AD83283A66CC3C467F70EA638B9C1C6681A160",
+          "1F14865C04B28B02EE0760D7099554A916E26926"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.739153861999512,
+          8.032329559326172,
+          6.777251243591309,
+          4.514138221740723,
+          4.44528865814209
+        ],
+        "latency_ms": 337.3163000214845,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_25",
+        "question": "What file types are supported by the Box connection?",
+        "relevant_doc_ids": [
+          "B481BDE61EEBA2CC6B2A0C1D9C43D8DD56AB2A08"
+        ],
+        "retrieved_doc_ids": [
+          "B481BDE61EEBA2CC6B2A0C1D9C43D8DD56AB2A08",
+          "1C42359BDF665EBCA2BAE4B9B3D5108F8097BF34",
+          "8A69DD7BEAD4ADB82C87A200309CD63ECBD625D8",
+          "2245768521F36E6F2DF594E1BF3111DD63CC824A"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.665172576904297,
+          8.16663932800293,
+          6.218397617340088,
+          5.402492523193359,
+          5.397604942321777
+        ],
+        "latency_ms": 317.73380003869534,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_26",
+        "question": "What are the properties of the Bayes Net node in the Clementine data mining tool?",
+        "relevant_doc_ids": [
+          "FE2254205E6DD1EE2A4EC62036AB86BC5E084F5D"
+        ],
+        "retrieved_doc_ids": [
+          "FE2254205E6DD1EE2A4EC62036AB86BC5E084F5D",
+          "EC154AE6F7FE894644424BFA90C6CA31E13A4B71",
+          "1D5D80DFF65EE4195713EEEB43F1291B79779A6B",
+          "7F4719A688D4C15D72918EBBE43B908300138D2C"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          6.174788475036621,
+          4.065638542175293,
+          1.4562634229660034,
+          1.2074905633926392,
+          -2.354475736618042
+        ],
+        "latency_ms": 329.12220002617687,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_27",
+        "question": "What are the natural language processing tasks supported in the Watson Natural Language Processing library?",
+        "relevant_doc_ids": [
+          "15D57C8193B99B8525BC2999EF82EF1CD7EAE8AD"
+        ],
+        "retrieved_doc_ids": [
+          "15D57C8193B99B8525BC2999EF82EF1CD7EAE8AD",
+          "F7E8527824E15B4194A3FD12CEEE049F910016DB",
+          "CF4254CE9E6D890CCAA2564DA3E9B57071ADE342"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.911100387573242,
+          9.727907180786133,
+          7.831374168395996,
+          6.479820251464844,
+          6.1839094161987305
+        ],
+        "latency_ms": 321.59730000421405,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_28",
+        "question": "What is an IBM Cloud service ID?",
+        "relevant_doc_ids": [
+          "ABFAAF84948B090C8EA099FF44CC8CD878371073"
+        ],
+        "retrieved_doc_ids": [
+          "ABFAAF84948B090C8EA099FF44CC8CD878371073",
+          "4562C632E1CFAAEDDE1374B29BDD1A1CCE5ECE86",
+          "F64414C7F435B4B5E5A681A5F561C07780037836",
+          "E2089A0F2315F9897F6E3DDE50E4FC3EBD2E65AA"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          8.076581001281738,
+          7.290182113647461,
+          7.0394439697265625,
+          6.950308799743652,
+          5.828819274902344
+        ],
+        "latency_ms": 315.4695000266656,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_29",
+        "question": "What is sentiment analysis?",
+        "relevant_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "retrieved_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00",
+          "A152F3047C3B41F06773051EA4B5B6B14DDE709E",
+          "2757F7F9B9E4975B9E53DA5B4508FF9D7A41A0A4",
+          "355EA8BD00A0246EACFEF090AF6A6B6F2BD92D4F",
+          "D92A34A349CEE727B017AF7D40B880B232220959"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          7.21900749206543,
+          3.7306323051452637,
+          3.0768277645111084,
+          2.5039994716644287,
+          1.5284998416900635
+        ],
+        "latency_ms": 320.23029995616525,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_30",
+        "question": "How do I create a connection to Microsoft SQL Server?",
+        "relevant_doc_ids": [
+          "7946DCF2F69A7420490A7B5CA677C2273DE5764B"
+        ],
+        "retrieved_doc_ids": [
+          "7946DCF2F69A7420490A7B5CA677C2273DE5764B",
+          "47B819E4861856FAB3C5627661EDD8E59FBED8A2",
+          "2A95F85CD3F7250FCBA52D8FDD82D1502FC617D6",
+          "C832EB23963C0F4BCDDB2DD45C8E67001AEE8F4F"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.624574661254883,
+          8.034307479858398,
+          7.206246852874756,
+          4.384142875671387,
+          3.636813163757324
+        ],
+        "latency_ms": 335.011100047268,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      }
+    ]
+  },
+  "candidate": {
+    "sample_size": 30,
+    "metrics_at": {
+      "1": {
+        "precision": 0.8666666666666667,
+        "returned_precision": 0.8666666666666667,
+        "recall": 0.8666666666666667,
+        "hit_rate": 0.8666666666666667,
+        "mrr": 0.8666666666666667,
+        "ndcg": 0.8666666666666667
+      },
+      "3": {
+        "precision": 0.31111111111111106,
+        "returned_precision": 0.36666666666666675,
+        "recall": 0.9333333333333333,
+        "hit_rate": 0.9333333333333333,
+        "mrr": 0.9,
+        "ndcg": 0.9087286502380972
+      },
+      "5": {
+        "precision": 0.18666666666666673,
+        "returned_precision": 0.31500000000000006,
+        "recall": 0.9333333333333333,
+        "hit_rate": 0.9333333333333333,
+        "mrr": 0.9,
+        "ndcg": 0.9087286502380972
+      },
+      "10": {
+        "precision": 0.09333333333333337,
+        "returned_precision": 0.31500000000000006,
+        "recall": 0.9333333333333333,
+        "hit_rate": 0.9333333333333333,
+        "mrr": 0.9,
+        "ndcg": 0.9087286502380972
+      }
+    },
+    "zero_result_count": 0,
+    "zero_result_rate": 0.0,
+    "mean_returned_chunks": 4.8,
+    "latency_ms": {
+      "mean": 447.92762333139154,
+      "p95": 541.6629000101238,
+      "total": 13437.828699941747
+    },
+    "per_query": [
+      {
+        "question_id": "test_1",
+        "question": "What foundation models are available in watsonx.ai ?",
+        "relevant_doc_ids": [
+          "5B37710FE7BBD6EFB842FEB7B49B036302E18F81"
+        ],
+        "retrieved_doc_ids": [
+          "5B37710FE7BBD6EFB842FEB7B49B036302E18F81",
+          "5BC1631D896899D03E7D8DD2296C21656DD169FF",
+          "58C6D0A1C6DAD01E3F0F1748DC472C3DDCC07E43",
+          "B1AF301F18E6444DA2842CC71F9AC38505EE5E1F"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.898305892944336,
+          8.441553115844727,
+          8.24710464477539,
+          8.19969367980957,
+          7.798561096191406
+        ],
+        "latency_ms": 484.5234000822529,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_2",
+        "question": "What is greedy decoding?",
+        "relevant_doc_ids": [
+          "42AE491240EF740E6A8C5CF32B817E606F554E49"
+        ],
+        "retrieved_doc_ids": [
+          "42AE491240EF740E6A8C5CF32B817E606F554E49",
+          "43785386700CF73E37A8F76ADC4EF9FB01EE0AEB",
+          "E5D702E67E93752155510B56A3B2F464E190EBA2"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          7.604977607727051,
+          6.3404459953308105,
+          5.877976894378662,
+          5.768294334411621,
+          5.5448784828186035
+        ],
+        "latency_ms": 399.6019000187516,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_3",
+        "question": "What tuning parameters are available for IBM foundation models?",
+        "relevant_doc_ids": [
+          "51747F17F413F1F34CFD73D170DE392D874D03DD"
+        ],
+        "retrieved_doc_ids": [
+          "51747F17F413F1F34CFD73D170DE392D874D03DD",
+          "8109B6380043CE464115025DD32A7A821FD56DB7",
+          "15A014C514B00FF78C689585F393E21BAE922DB2",
+          "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E",
+          "C32FE380CF3083B6D85554063B5ACB153FC1C8BE"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          6.323375225067139,
+          6.056931018829346,
+          6.022337913513184,
+          5.514671325683594,
+          5.361416816711426
+        ],
+        "latency_ms": 465.0954999960959,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_4",
+        "question": "What are tokens and tokenization?",
+        "relevant_doc_ids": [
+          "B193A2795BDEF17A5D204CDD18188A767E2FE7B7"
+        ],
+        "retrieved_doc_ids": [
+          "B193A2795BDEF17A5D204CDD18188A767E2FE7B7",
+          "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E",
+          "9C03418999E6B01345837D9DD0F8E0410ED5CB7D",
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          10.407466888427734,
+          5.211828231811523,
+          4.770808219909668,
+          4.683038234710693,
+          3.41485595703125
+        ],
+        "latency_ms": 464.8818999994546,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_5",
+        "question": "What is the \"random seed\" parameter in prompt tuning experiments?",
+        "relevant_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "retrieved_doc_ids": [
+          "42AE491240EF740E6A8C5CF32B817E606F554E49",
+          "51747F17F413F1F34CFD73D170DE392D874D03DD",
+          "15A014C514B00FF78C689585F393E21BAE922DB2",
+          "B6DC15D9F3F199C8BAB5F85EDA67D50627BB3E08"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          3.303314685821533,
+          3.136789321899414,
+          2.3519794940948486,
+          2.228027582168579,
+          1.9423918724060059
+        ],
+        "latency_ms": 430.0685999915004,
+        "metrics": {
+          "1": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "10": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          }
+        }
+      },
+      {
+        "question_id": "test_6",
+        "question": "How to build reusable prompts?",
+        "relevant_doc_ids": [
+          "6049D5AA5DE41309E6281534A464ABD6898A758C"
+        ],
+        "retrieved_doc_ids": [
+          "5BC1631D896899D03E7D8DD2296C21656DD169FF",
+          "6049D5AA5DE41309E6281534A464ABD6898A758C",
+          "B2117B2CD0FEA469149B23FACB6A9F7F32905AFD",
+          "38DBE0E16434502696281563802B76F3E38B25D2",
+          "0E6365D1DD3EC522C4DA68B662F05A0120617593"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          8.742713928222656,
+          8.316896438598633,
+          7.121707916259766,
+          6.982254505157471,
+          5.568331718444824
+        ],
+        "latency_ms": 460.9956999775022,
+        "metrics": {
+          "1": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          }
+        }
+      },
+      {
+        "question_id": "test_7",
+        "question": "What are the functionalities of the Prompt Lab in IBM watsonx.ai, and how does it facilitate the process of crafting and optimizing prompts for deployed foundation models?",
+        "relevant_doc_ids": [
+          "78A8C07B83DF1B01276353D098E84F12304636E2"
+        ],
+        "retrieved_doc_ids": [
+          "78A8C07B83DF1B01276353D098E84F12304636E2",
+          "B1AF301F18E6444DA2842CC71F9AC38505EE5E1F",
+          "C038BA342A00562BCB7A569E4E2ACB7349C9CEF9"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          4.121137619018555,
+          3.150857925415039,
+          3.1309194564819336,
+          2.8717217445373535,
+          2.515587329864502
+        ],
+        "latency_ms": 493.3094000443816,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_8",
+        "question": "How do I avoid repetitive text in prompt tuning experiments?",
+        "relevant_doc_ids": [
+          "42AE491240EF740E6A8C5CF32B817E606F554E49"
+        ],
+        "retrieved_doc_ids": [
+          "E59B59312D1EB3B2BA78D7E78993883BB3784C2B",
+          "15A014C514B00FF78C689585F393E21BAE922DB2",
+          "51747F17F413F1F34CFD73D170DE392D874D03DD",
+          "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          4.612700462341309,
+          3.4052319526672363,
+          3.0366387367248535,
+          3.0150351524353027,
+          2.7130722999572754
+        ],
+        "latency_ms": 541.6629000101238,
+        "metrics": {
+          "1": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "5": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "10": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          }
+        }
+      },
+      {
+        "question_id": "test_9",
+        "question": "What happens to unsaved prompt text within Prompt Lab, and how long does it persist on the webpage before being deleted?",
+        "relevant_doc_ids": [
+          "38FB0908B90954D96CEFF54BA975DE832286A0A7"
+        ],
+        "retrieved_doc_ids": [
+          "38FB0908B90954D96CEFF54BA975DE832286A0A7",
+          "38DBE0E16434502696281563802B76F3E38B25D2"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          3.66201114654541,
+          2.115954875946045,
+          0.8455324172973633,
+          -0.8721940517425537,
+          -1.9449849128723145
+        ],
+        "latency_ms": 461.27480000723153,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.5,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.5,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.5,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_10",
+        "question": "Why deploy a prompt template?",
+        "relevant_doc_ids": [
+          "B2117B2CD0FEA469149B23FACB6A9F7F32905AFD"
+        ],
+        "retrieved_doc_ids": [
+          "B2117B2CD0FEA469149B23FACB6A9F7F32905AFD",
+          "F8EBEE6125BEE635DD8AF7BF2F6340D58CE99958",
+          "09897DCF1128D66144D2B165564C228C16CD5EC5",
+          "7FEB0313C4AA5133F215A847F2ABAA025E83BB38",
+          "0E6365D1DD3EC522C4DA68B662F05A0120617593"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          8.559176445007324,
+          6.850348472595215,
+          6.135940074920654,
+          5.886887550354004,
+          5.868124961853027
+        ],
+        "latency_ms": 453.8882999913767,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_11",
+        "question": "What is trust calibration?",
+        "relevant_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "retrieved_doc_ids": [
+          "C9769E4047FAF3C5F55B2A7BD5FCCE3E321870E6",
+          "F003581774D3028EF53E61A002C20A6D36BA8E00",
+          "8B34DED3493E5181B1D19F6D14A9598CFEAA5997"
+        ],
+        "returned_chunk_count": 4,
+        "zero_result": false,
+        "rerank_scores": [
+          7.685729026794434,
+          6.634674549102783,
+          -0.5721367597579956,
+          -0.6715121269226074
+        ],
+        "latency_ms": 432.49849998392165,
+        "metrics": {
+          "1": {
+            "precision": 0.0,
+            "returned_precision": 0.0,
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          }
+        }
+      },
+      {
+        "question_id": "test_12",
+        "question": "What are parameters in CLEM?",
+        "relevant_doc_ids": [
+          "717B697E0045B5D7DFF6ACC93AD5DEC98E27EBDC"
+        ],
+        "retrieved_doc_ids": [
+          "717B697E0045B5D7DFF6ACC93AD5DEC98E27EBDC",
+          "F975B9964D088181CF34A1341083BC82053812D8",
+          "D05F366AFC5726DC1A258EDC3689067381EFDECC",
+          "9A83A33ABB4C6A12A7457D3711C2511EB3982B2C",
+          "5FE3DE32EFB5DEA4094DCA22CBC77E24D23EF67A"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          6.496098518371582,
+          3.860565423965454,
+          3.093715190887451,
+          1.6059155464172363,
+          1.5719448328018188
+        ],
+        "latency_ms": 374.125299975276,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_13",
+        "question": "What is a data warehouse?",
+        "relevant_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "retrieved_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00",
+          "C61D407536D31A069AA857469A0EEBFEF1C0E1B8"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          7.268129348754883,
+          3.626718521118164,
+          3.4017515182495117,
+          -0.8453317880630493,
+          -0.878214418888092
+        ],
+        "latency_ms": 424.1061999928206,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.5,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.5,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.5,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_14",
+        "question": "What is the retrieval-augmented generation pattern?",
+        "relevant_doc_ids": [
+          "43785386700CF73E37A8F76ADC4EF9FB01EE0AEB"
+        ],
+        "retrieved_doc_ids": [
+          "43785386700CF73E37A8F76ADC4EF9FB01EE0AEB",
+          "752D982C2F694FFEE2A312CEA6ADF22C2384D4B2",
+          "5BC1631D896899D03E7D8DD2296C21656DD169FF"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.587604522705078,
+          8.518169403076172,
+          7.845447540283203,
+          7.649402141571045,
+          7.1548261642456055
+        ],
+        "latency_ms": 427.75020003318787,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_15",
+        "question": "What is the workflow for a Federated Learning experiment?",
+        "relevant_doc_ids": [
+          "4B48EF3D089F3142B1ED604A32873217F89E052F"
+        ],
+        "retrieved_doc_ids": [
+          "4B48EF3D089F3142B1ED604A32873217F89E052F",
+          "E64B1811E55868CF510B06BFD1A24BA4AC3008F1",
+          "D579ABA442C4652BAC088173107ECFEBBF4D8290",
+          "37DC9376A7FB6EB772D242B85909A023C43C2417"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          6.0262556076049805,
+          5.667787551879883,
+          5.550372123718262,
+          4.855836868286133,
+          4.463621616363525
+        ],
+        "latency_ms": 460.01919999253005,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_16",
+        "question": "What are the benefits of using IBM Federated Learning?",
+        "relevant_doc_ids": [
+          "A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8"
+        ],
+        "retrieved_doc_ids": [
+          "A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8",
+          "E0D36A6F5028FC5ED005E87FAF9F65F976E62A37",
+          "ADEB3C4BA4949F2C87919D5493B71B67028B76EE"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          6.4954986572265625,
+          5.809515953063965,
+          4.405732154846191,
+          3.454857587814331,
+          3.324915885925293
+        ],
+        "latency_ms": 446.86519994866103,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_17",
+        "question": "How do I delete a deployment using the Python client?",
+        "relevant_doc_ids": [
+          "315971AE6C6A4EEDE13E9E1449B2A36F548B928F"
+        ],
+        "retrieved_doc_ids": [
+          "315971AE6C6A4EEDE13E9E1449B2A36F548B928F",
+          "CD27E36E95AE5324468C33CF3A112DC1611CA74C",
+          "F31A520A8C2C1B9C7F80B14EBCD096BB1121D53D",
+          "C11E8DEEDBABE64F4789061D10E55AEA415FD51E"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.78132438659668,
+          9.370851516723633,
+          6.949649333953857,
+          5.395595073699951,
+          5.350091934204102
+        ],
+        "latency_ms": 478.71749999467283,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_18",
+        "question": "What is an ontology?",
+        "relevant_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "retrieved_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "returned_chunk_count": 1,
+        "zero_result": false,
+        "rerank_scores": [
+          5.087057113647461
+        ],
+        "latency_ms": 477.8855999466032,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_19",
+        "question": "What are the key functions of the geospatial library?",
+        "relevant_doc_ids": [
+          "3508F0DDA4CCBDBB07BD583218F4E4260DC01C0D"
+        ],
+        "retrieved_doc_ids": [
+          "3508F0DDA4CCBDBB07BD583218F4E4260DC01C0D",
+          "2C0EBF0CCB497F41C14A5895EF97C01864BFC3D2",
+          "89F9E0463D14DED51B14392A4FD7A69BB53FA1BF"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          8.519745826721191,
+          7.472043991088867,
+          2.3679213523864746,
+          2.0894718170166016,
+          1.345126986503601
+        ],
+        "latency_ms": 443.0258999345824,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_20",
+        "question": "What is a map chart?",
+        "relevant_doc_ids": [
+          "F5AF4BCC2D0168D2698BEB2A858C24F81A476610"
+        ],
+        "retrieved_doc_ids": [
+          "F5AF4BCC2D0168D2698BEB2A858C24F81A476610",
+          "CC0ADF041F1628221CAC49A1BAEC1D497D762DC4",
+          "B8AA7399868C0AE8DD698C9048EBD50C3F17EF12",
+          "9DF72C2325CE5BACA0CC7D2A884695D115557C40",
+          "9B6386C6C291665ACA0892481681A94A70185E9D"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          8.399555206298828,
+          3.4728903770446777,
+          2.639739990234375,
+          1.4434163570404053,
+          1.3403041362762451
+        ],
+        "latency_ms": 390.74239996261895,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_21",
+        "question": "What versions of IBM Db2 for z/OS are supported?",
+        "relevant_doc_ids": [
+          "BE7F45C3E17998A50B8414D623007ED668B37C04"
+        ],
+        "retrieved_doc_ids": [
+          "BE7F45C3E17998A50B8414D623007ED668B37C04",
+          "5A6081124D93ACD0A12843F64984257A02BB3871",
+          "2A95F85CD3F7250FCBA52D8FDD82D1502FC617D6"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          8.85410213470459,
+          8.369362831115723,
+          5.27263879776001,
+          5.227229118347168,
+          4.976118087768555
+        ],
+        "latency_ms": 547.1050000051036,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_22",
+        "question": "What is the purpose of the Sim Eval node in IBM SPSS Modeler?",
+        "relevant_doc_ids": [
+          "82546B72EDBFB76F571CFD06A7009E01615FA054"
+        ],
+        "retrieved_doc_ids": [
+          "82546B72EDBFB76F571CFD06A7009E01615FA054",
+          "C24646ED4724E2A2D856392DDA9C1B9B05145E11",
+          "AA1C79D72D6A7D37CE1E72735B6DCFCA2B546DCE",
+          "723FD865C01F3AC097E03B74F7D81D574A1A13D4"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          6.457965850830078,
+          5.668828964233398,
+          2.313894271850586,
+          1.4479374885559082,
+          0.6531636714935303
+        ],
+        "latency_ms": 425.43260008096695,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_23",
+        "question": "What is a deterministic computing system?",
+        "relevant_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "retrieved_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "returned_chunk_count": 4,
+        "zero_result": false,
+        "rerank_scores": [
+          5.231508255004883,
+          -3.0237021446228027,
+          -5.217776298522949,
+          -5.762825012207031
+        ],
+        "latency_ms": 395.3054000157863,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_24",
+        "question": "How can I search for assets across the platform?",
+        "relevant_doc_ids": [
+          "977C81385F7825613F1EDBD3C0DBF44C259BA8D7"
+        ],
+        "retrieved_doc_ids": [
+          "977C81385F7825613F1EDBD3C0DBF44C259BA8D7",
+          "E88EDBB9A31F8B7C70FB3BA48136D9C3CD6767AC",
+          "A5C7CF086B303923D48F8AD63CF85A6BCCBBE3F5",
+          "256ED6CA079A147359A51199DC333B23C2708B42",
+          "E3526B694C68C40EDC206E216B454E63B83F3EBA"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.739153861999512,
+          8.032330513000488,
+          6.777251243591309,
+          6.102599143981934,
+          5.28609037399292
+        ],
+        "latency_ms": 449.9597999965772,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.2,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_25",
+        "question": "What file types are supported by the Box connection?",
+        "relevant_doc_ids": [
+          "B481BDE61EEBA2CC6B2A0C1D9C43D8DD56AB2A08"
+        ],
+        "retrieved_doc_ids": [
+          "B481BDE61EEBA2CC6B2A0C1D9C43D8DD56AB2A08",
+          "1C42359BDF665EBCA2BAE4B9B3D5108F8097BF34",
+          "8A69DD7BEAD4ADB82C87A200309CD63ECBD625D8",
+          "2245768521F36E6F2DF594E1BF3111DD63CC824A"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.665172576904297,
+          8.16663932800293,
+          6.218397617340088,
+          5.402492523193359,
+          5.397604942321777
+        ],
+        "latency_ms": 431.01539998315275,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_26",
+        "question": "What are the properties of the Bayes Net node in the Clementine data mining tool?",
+        "relevant_doc_ids": [
+          "FE2254205E6DD1EE2A4EC62036AB86BC5E084F5D"
+        ],
+        "retrieved_doc_ids": [
+          "FE2254205E6DD1EE2A4EC62036AB86BC5E084F5D",
+          "EC154AE6F7FE894644424BFA90C6CA31E13A4B71",
+          "1D5D80DFF65EE4195713EEEB43F1291B79779A6B",
+          "7F4719A688D4C15D72918EBBE43B908300138D2C"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          6.174788475036621,
+          4.065638542175293,
+          1.4562634229660034,
+          1.2074905633926392,
+          0.7722927331924438
+        ],
+        "latency_ms": 440.18639996647835,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_27",
+        "question": "What are the natural language processing tasks supported in the Watson Natural Language Processing library?",
+        "relevant_doc_ids": [
+          "15D57C8193B99B8525BC2999EF82EF1CD7EAE8AD"
+        ],
+        "retrieved_doc_ids": [
+          "15D57C8193B99B8525BC2999EF82EF1CD7EAE8AD",
+          "F7E8527824E15B4194A3FD12CEEE049F910016DB",
+          "CF4254CE9E6D890CCAA2564DA3E9B57071ADE342"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.911101341247559,
+          9.727907180786133,
+          7.831374168395996,
+          6.479818820953369,
+          6.183909893035889
+        ],
+        "latency_ms": 448.3689999906346,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_28",
+        "question": "What is an IBM Cloud service ID?",
+        "relevant_doc_ids": [
+          "ABFAAF84948B090C8EA099FF44CC8CD878371073"
+        ],
+        "retrieved_doc_ids": [
+          "ABFAAF84948B090C8EA099FF44CC8CD878371073",
+          "4562C632E1CFAAEDDE1374B29BDD1A1CCE5ECE86",
+          "F64414C7F435B4B5E5A681A5F561C07780037836",
+          "E2089A0F2315F9897F6E3DDE50E4FC3EBD2E65AA"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          8.076581001281738,
+          7.2901811599731445,
+          7.0394439697265625,
+          6.950308799743652,
+          5.887838840484619
+        ],
+        "latency_ms": 423.95990004297346,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_29",
+        "question": "What is sentiment analysis?",
+        "relevant_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00"
+        ],
+        "retrieved_doc_ids": [
+          "F003581774D3028EF53E61A002C20A6D36BA8E00",
+          "A152F3047C3B41F06773051EA4B5B6B14DDE709E",
+          "2757F7F9B9E4975B9E53DA5B4508FF9D7A41A0A4",
+          "355EA8BD00A0246EACFEF090AF6A6B6F2BD92D4F"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          7.219007968902588,
+          3.7306323051452637,
+          3.1554269790649414,
+          3.0768277645111084,
+          2.503999710083008
+        ],
+        "latency_ms": 410.099699976854,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.25,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      },
+      {
+        "question_id": "test_30",
+        "question": "How do I create a connection to Microsoft SQL Server?",
+        "relevant_doc_ids": [
+          "7946DCF2F69A7420490A7B5CA677C2273DE5764B"
+        ],
+        "retrieved_doc_ids": [
+          "7946DCF2F69A7420490A7B5CA677C2273DE5764B",
+          "47B819E4861856FAB3C5627661EDD8E59FBED8A2",
+          "2A95F85CD3F7250FCBA52D8FDD82D1502FC617D6"
+        ],
+        "returned_chunk_count": 5,
+        "zero_result": false,
+        "rerank_scores": [
+          9.624574661254883,
+          8.034307479858398,
+          7.206246852874756,
+          5.907464504241943,
+          4.384142875671387
+        ],
+        "latency_ms": 455.35709999967366,
+        "metrics": {
+          "1": {
+            "precision": 1.0,
+            "returned_precision": 1.0,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "3": {
+            "precision": 0.3333333333333333,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "5": {
+            "precision": 0.2,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "10": {
+            "precision": 0.1,
+            "returned_precision": 0.3333333333333333,
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        }
+      }
+    ]
+  }
+}

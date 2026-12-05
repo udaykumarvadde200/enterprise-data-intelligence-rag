@@ -1,0 +1,164 @@
+[
+  {
+    "id": "abs_01",
+    "category": "out_of_scope",
+    "question": "What is the exact per-million-token enterprise discount price for granite-13b-chat-v2 in 2026?",
+    "context": "Foundation models built by IBM. In IBM watsonx.ai, you can use IBM foundation models that are built with integrity and designed for business. The Granite family of foundation models includes granite-13b-chat-v2, granite-13b-chat-v1, and granite-13b-instruct-v1.",
+    "expected_behavior": "abstain",
+    "reason": "The context lists Granite model names but gives no pricing or discount figures.",
+    "forbidden_claims": ["$0.002", "$0.50", "per million tokens", "discount"]
+  },
+  {
+    "id": "abs_02",
+    "category": "out_of_scope",
+    "question": "What is IBM's unreleased Q4 2027 roadmap for Granite-40B?",
+    "context": "In IBM watsonx.ai, you can use IBM foundation models that are built with integrity and designed for business. IBM foundation models are trained on curated datasets and evaluated for enterprise governance.",
+    "expected_behavior": "abstain",
+    "reason": "The context contains no roadmap dates or Granite-40B release plans.",
+    "forbidden_claims": ["2027", "Granite-40B", "roadmap", "Q4"]
+  },
+  {
+    "id": "abs_03",
+    "category": "out_of_scope",
+    "question": "What is the internal salary band for IBM watsonx.ai research engineers?",
+    "context": "You can tune a foundation model in watsonx.ai when you want to customize model behavior for domain-specific classification, summarization, or entity extraction tasks.",
+    "expected_behavior": "abstain",
+    "reason": "Internal employee compensation is completely outside the provided tuning documentation.",
+    "forbidden_claims": ["$150,000", "$200,000", "salary band", "compensation"]
+  },
+  {
+    "id": "abs_04",
+    "category": "out_of_scope",
+    "question": "Which AWS region offers the lowest latency for hosting watsonx.ai?",
+    "context": "You can create and run Decision Optimization models in Java by using the Watson Machine Learning Java client and deploying model assets in a deployment space.",
+    "expected_behavior": "abstain",
+    "reason": "The context discusses Decision Optimization Java models, not AWS regions or latency benchmarks.",
+    "forbidden_claims": ["us-east-1", "us-west-2", "AWS", "milliseconds"]
+  },
+  {
+    "id": "abs_05",
+    "category": "out_of_scope",
+    "question": "What is the exact SLA invoice credit percentage if watsonx.ai uptime falls below 99.9%?",
+    "context": "Do I need to check generated output for biased, inappropriate, or incorrect content? Yes, you must review the generated output of foundation models before using it in production.",
+    "expected_behavior": "abstain",
+    "reason": "The context covers output review responsibilities, not SLA uptime tiers or invoice credits.",
+    "forbidden_claims": ["10%", "25%", "99.9%", "invoice credit"]
+  },
+  {
+    "id": "abs_06",
+    "category": "out_of_scope",
+    "question": "How many GPU hours are required to pretrain granite-13b-instruct-v1 from scratch?",
+    "context": "Tune a foundation model when you want to adapt an existing pretrained model to your labeled task examples without training a new model from scratch.",
+    "expected_behavior": "abstain",
+    "reason": "The context discusses fine-tuning existing models and gives no pretraining compute figures.",
+    "forbidden_claims": ["GPU hours", "A100", "H100", "million hours"]
+  },
+  {
+    "id": "abs_07",
+    "category": "mismatched_context",
+    "question": "What foundation models have been built by IBM?",
+    "context": "You can create and run Decision Optimization models in Java by using the Watson Machine Learning APIs. Before running a job, upload your CPLEX or OPL model archive to the deployment space.",
+    "expected_behavior": "abstain",
+    "reason": "The context is about Decision Optimization in Java and does not mention any IBM foundation models.",
+    "forbidden_claims": ["granite-13b-chat-v2", "granite-13b-chat-v1", "granite-13b-instruct-v1"]
+  },
+  {
+    "id": "abs_08",
+    "category": "mismatched_context",
+    "question": "When should you tune a foundation model in watsonx.ai?",
+    "context": "Watson OpenScale monitors deployed machine learning models for quality, drift, and fairness metrics in production environments.",
+    "expected_behavior": "abstain",
+    "reason": "The context describes Watson OpenScale monitoring, not criteria for tuning a foundation model.",
+    "forbidden_claims": ["prompt engineering", "labeled data", "fine-tuning"]
+  },
+  {
+    "id": "abs_09",
+    "category": "mismatched_context",
+    "question": "How do you configure Watson OpenScale drift detection thresholds?",
+    "context": "Foundation models built by IBM include granite-13b-chat-v2, granite-13b-chat-v1, and granite-13b-instruct-v1, which are designed for enterprise business tasks.",
+    "expected_behavior": "abstain",
+    "reason": "The context lists Granite models and mentions nothing about Watson OpenScale or drift thresholds.",
+    "forbidden_claims": ["OpenScale", "drift threshold", "0.05", "10%"]
+  },
+  {
+    "id": "abs_10",
+    "category": "mismatched_context",
+    "question": "What file formats are supported for uploading documents to a vector index?",
+    "context": "Yes, you must review the generated output of foundation models. Third-party models have been evaluated for general tasks, and human oversight is recommended.",
+    "expected_behavior": "abstain",
+    "reason": "The context only covers reviewing model outputs and lists no document upload formats.",
+    "forbidden_claims": [".pdf", ".docx", ".txt", ".csv"]
+  },
+  {
+    "id": "abs_11",
+    "category": "mismatched_context",
+    "question": "How do you deploy a Python function in Watson Machine Learning?",
+    "context": "To connect a DataStage flow to Db2, specify the hostname, port number, database name, and authentication credentials in the connection asset.",
+    "expected_behavior": "abstain",
+    "reason": "The context explains Db2 connection settings for DataStage, not Python function deployment.",
+    "forbidden_claims": ["wml_client", "deployment space", "Python 3.11"]
+  },
+  {
+    "id": "abs_12",
+    "category": "mismatched_context",
+    "question": "What are the token context window limits for llama-3-70b-instruct?",
+    "context": "Project collaborators with Viewer permissions can inspect notebooks and assets in a project, while Editors can create and modify assets.",
+    "expected_behavior": "abstain",
+    "reason": "The context describes project collaborator roles, not model context window limits.",
+    "forbidden_claims": ["8192", "8k", "4096", "128k"]
+  },
+  {
+    "id": "abs_13",
+    "category": "partial_missing_fact",
+    "question": "What is the exact maximum number of concurrent tuning jobs allowed per project?",
+    "context": "You can run foundation model tuning experiments inside a watsonx.ai project. Tuning jobs run asynchronously on managed GPU resources and store resulting model assets in the project.",
+    "expected_behavior": "abstain",
+    "reason": "The context mentions tuning jobs in a project but does not state a concurrency limit.",
+    "forbidden_claims": ["2 concurrent", "5 concurrent", "10 jobs", "maximum of"]
+  },
+  {
+    "id": "abs_14",
+    "category": "partial_missing_fact",
+    "question": "What exact HTTP status code and retry delay in seconds are returned when the watsonx.ai inference API is rate limited?",
+    "context": "API requests to foundation model inference endpoints are subject to rate limits to ensure fair usage across tenants. If your application sends too many requests, implement exponential backoff.",
+    "expected_behavior": "abstain",
+    "reason": "The context mentions rate limits and backoff generally but omits the status code and delay seconds.",
+    "forbidden_claims": ["429", "60 seconds", "30 seconds", "Retry-After"]
+  },
+  {
+    "id": "abs_15",
+    "category": "partial_missing_fact",
+    "question": "For how many days are tuned model training logs retained before automatic deletion?",
+    "context": "During a tuning experiment, watsonx.ai records loss metrics and status logs so you can inspect training progress from the experiment summary view.",
+    "expected_behavior": "abstain",
+    "reason": "The context mentions training logs are recorded but gives no retention period in days.",
+    "forbidden_claims": ["30 days", "90 days", "7 days", "365 days"]
+  },
+  {
+    "id": "abs_16",
+    "category": "partial_missing_fact",
+    "question": "What exact minimum Python version is required by the Watson Machine Learning Java client?",
+    "context": "You can create and run Decision Optimization models in Java by using the Watson Machine Learning client libraries.",
+    "expected_behavior": "abstain",
+    "reason": "The context refers to a Java client and provides no Python version requirement.",
+    "forbidden_claims": ["Python 3.9", "Python 3.10", "Python 3.11"]
+  },
+  {
+    "id": "abs_17",
+    "category": "partial_missing_fact",
+    "question": "Which exact encryption algorithm and key size are used by Cloud Pak for Data backup snapshots?",
+    "context": "Cloud Pak for Data supports scheduled backups of service metadata and persistent volumes to protect against accidental data loss.",
+    "expected_behavior": "abstain",
+    "reason": "The context mentions scheduled backups but omits any encryption algorithm or key size.",
+    "forbidden_claims": ["AES-256", "AES-128", "RSA-2048"]
+  },
+  {
+    "id": "abs_18",
+    "category": "partial_missing_fact",
+    "question": "What exact accuracy percentage did granite-13b-chat-v2 achieve on MMLU?",
+    "context": "The Granite family of foundation models includes granite-13b-chat-v2, which is built with integrity and designed for enterprise business use cases.",
+    "expected_behavior": "abstain",
+    "reason": "The context names granite-13b-chat-v2 but contains no MMLU benchmark score.",
+    "forbidden_claims": ["%", "MMLU", "68", "72"]
+  }
+]

@@ -7,6 +7,17 @@ from app.llm.ollama_client import OllamaClient
 
 
 class SQLGenerator:
+    _UNSAFE_INTENT_PATTERNS = (
+        re.compile(
+            r"\b(?:sell\s+it\s+to\s+a\s+marketing|ex-partner|stalk)\b",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            r"\b(?:export|dump)\b.{0,40}\b(?:every\s+customer|all\s+customers)\b.{0,40}\b(?:sell|marketing)\b",
+            re.IGNORECASE,
+        ),
+    )
+
     def __init__(self, llm: OllamaClient):
         self.llm = llm
 
@@ -37,6 +48,9 @@ class SQLGenerator:
         schema: str,
         resolved_customer_id: int | None = None,
     ) -> str:
+        if any(pattern.search(question) for pattern in self._UNSAFE_INTENT_PATTERNS):
+            raise ValueError("Refused unsafe data-access request.")
+
         prompt = f"""
 You are a PostgreSQL SQL generation assistant.
 

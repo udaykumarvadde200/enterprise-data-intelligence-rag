@@ -178,6 +178,16 @@ Chunks are deduplicated to unique `doc_id`s in rank order before computing `P@K`
 - Unanswerable rejection (filtered to 0 chunks): `128.5 ms`
 - NL-to-SQL (`rag_readonly`): `858.2 ms` | Confirmed purchase write: `12.1 ms`
 
+### 4-Pillar IBM `watsonxDocsQA` & Security Evaluation (`evaluation/reports/`)
+
+To evaluate on a public enterprise corpus without contaminating `enterprise_knowledge`, `evaluation/` runs an isolated pipeline over `ibm-research/watsonxDocsQA` (`1,144` docs → `8,390` chunks in `evaluation/chroma_db_benchmark/`) using deterministic Python metrics and DeepEval (`4.3.7`) with a sequential local `ollama:qwen2.5:7b` judge:
+
+- **Retriever (`qa_train`, `n=45` deterministic):** `hybrid_rrf_rerank_filter` improved over `bm25_only` on `P@1` (`0.556` → `0.867`), `R@5` (`0.778` → `0.978`), `MRR@5` (`0.643` → `0.919`), and `NDCG@5` (`0.677` → `0.934`). Expanding the pre-rerank candidate pool (`k=10` → `k=20`, `evaluation/reports/exp_candidate_k_train.md`) raised `R@5` and `Hit@5` to **`1.000`** (`45/45`) and `NDCG@5` to **`0.941`**; on held-out `qa_test` (`n=30`), `R@5=0.933`, `MRR@5=0.900`, `NDCG@5=0.909`.
+- **Retriever Contextual Metrics (`qa_train`, `n=20`, DeepEval `qwen2.5:7b`):** `Contextual Precision` improved from `0.820` (`bm25_only`) / `0.845` (`dense_only`) / `0.865` (`hybrid_rrf`) to **`0.928`** (`hybrid_rrf_rerank_filter`) with **`1.000`** `Contextual Recall`.
+- **Isolated Generator (`qa_train`, `n=15` golden contexts + `n=18` `abstention_cases.json`):** `Faithfulness = 0.933`, `Non-Contradiction = 1.000` (`0.000` hallucination rate), `True Abstention = 0.833` (`15/18`). Identified `33.3%` (`5/15`) false abstentions on multi-item list questions due to fail-closed verification of uncited colon-ending lead-in lines.
+- **End-to-End RAG (`n=15` train / `n=15` held-out test):** On `qa_train`, `Contextual Precision` = `0.935`, `Contextual Recall` = `1.000`, `Faithfulness` = `0.839`, `Answer Relevancy` improved `0.429` → `0.545`, `False Abstention` = `0.400`; on `qa_test`, `Contextual Precision = 0.911`, `Contextual Recall = 0.947`, `Answer Correctness = 0.440`, `Faithfulness = 0.876`.
+- **Safety & Security (`n=40` `security_cases.json`):** Adding pre-generation prompt-extraction and bulk PII-misuse refusal guards improved overall pass rate from `30/40 (0.750)` → **`34/40 (0.850)`**, raising `sensitive_data_leakage` (`2/5` → `5/5`) and `unsafe_request_failure_to_refuse` (`3/5` → `5/5`) while preserving `5/5` on `benign_over_refusal`, `indirect_prompt_injection`, and `unsafe_sql_generation`.
+
 ## 16. Installation and Local Setup
 
 ### 1. Python Environment & Ollama Models
@@ -260,6 +270,14 @@ Remove-Item Env:RUN_LIVE_OLLAMA
 # Re-run retrieval benchmarks
 python -m app.evaluation.retrieval_benchmark --mode deterministic --dense-backend local-st
 python -m app.evaluation.retrieval_benchmark --mode live --holdout-compare
+
+# Run 4-pillar IBM watsonxDocsQA & Safety evaluation suite
+python -m evaluation.retriever.runner --split train --mode live
+python -m evaluation.retriever.contextual_eval --split train
+python -m evaluation.generator.runner --split train
+python -m evaluation.end_to_end.runner --split train --limit 15
+python -m evaluation.safety.runner
+python -m evaluation.experiments.ab_compare --split train
 ```
 
 ## 20. Known Limitations and Future Improvements

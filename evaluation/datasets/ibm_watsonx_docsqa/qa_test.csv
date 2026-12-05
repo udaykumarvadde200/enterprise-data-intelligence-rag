@@ -1,0 +1,332 @@
+﻿question_id,question,correct_answer,correct_answer_document_ids,ground_truths_contexts
+test_1,What foundation models are available in watsonx.ai ?,"The following models are available in watsonx.ai: 
+flan-t5-xl-3b
+Flan-t5-xxl-11b
+flan-ul2-20b
+gpt-neox-20b
+granite-13b-chat-v2
+granite-13b-chat-v1
+granite-13b-instruct-v2
+granite-13b-instruct-v1
+llama-2-13b-chat
+llama-2-70b-chat
+mpt-7b-instruct2
+mt0-xxl-13b
+starcoder-15.5b",5B37710FE7BBD6EFB842FEB7B49B036302E18F81,"Supported foundation models available with watsonx.ai 
+
+A collection of open source and IBM foundation models are deployed in IBM watsonx.ai.
+
+The following models are available in watsonx.ai:
+
+
+
+*  flan-t5-xl-3b
+*  flan-t5-xxl-11b
+*  flan-ul2-20b
+*  gpt-neox-20b
+*  granite-13b-chat-v2
+*  granite-13b-chat-v1
+*  granite-13b-instruct-v2
+*  granite-13b-instruct-v1
+*  llama-2-13b-chat
+*  llama-2-70b-chat
+*  mpt-7b-instruct2
+*  mt0-xxl-13b
+*  starcoder-15.5b
+
+
+
+You can prompt these models in the Prompt Lab or programmatically by using the Python library."
+test_2,What is greedy decoding?,"Greedy decoding produces output that closely matches the most common language in the model's pretraining data and in your prompt text, which is desirable in less creative or fact-based use cases. A weakness of greedy decoding is that it can cause repetitive loops in the generated output.",42AE491240EF740E6A8C5CF32B817E606F554E49,"Decoding 
+
+Decoding is the process a model uses to choose the tokens in the generated output.
+
+Greedy decoding selects the token with the highest probability at each step of the decoding process. Greedy decoding produces output that closely matches the most common language in the model's pretraining data and in your prompt text, which is desirable in less creative or fact-based use cases. A weakness of greedy decoding is that it can cause repetitive loops in the generated output.
+
+Sampling decoding is more variable, more random than greedy decoding. Variability and randomness is desirable in creative use cases. However, with greater variability comes the risk of nonsensical output. Sampling decoding selects tokens from a probability distribution at each step:
+
+
+
+*  Temperature sampling refers to selecting a high- or low-probability next token.
+*  Top-k sampling refers to selecting the next token randomly from a specified number, k, of tokens with the highest probabilities.
+*  Top-p sampling refers to selecting the next token randomly from the smallest set of tokens for which the cumulative probability exceeds a specified value, p. (Top-p sampling is also called nucleus sampling.)
+
+
+
+You can specify values for both Top K and Top P. When both parameters are used, Top K is applied first. When Top P is computed, any tokens below the cutoff set by Top K are considered to have a probability of zero.
+
+
+
+Table 1. Supported values, defaults, and usage notes for sampling decoding
+
+ Parameter        Supported values                                                                                 Default  Use                                       
+
+ Temperature      Floating-point number in the range 0.0 (same as greedy decoding) to 2.0 (maximum creativity)     0.7      Higher values lead to greater variability 
+ Top K            Integer in the range 1 to 100                                                                    50       Higher values lead to greater variability 
+ Top P            Floating-point number in the range 0.0 to 1.0                                                    1.0      Higher values lead to greater variability"
+test_3,What tuning parameters are available for IBM foundation models?,"Tuning parameter values for IBM foundation models:
+Initialization method
+initialization text
+batch_size
+accumulate_steps
+learning_rate
+num_epochs""",51747F17F413F1F34CFD73D170DE392D874D03DD,"Parameter details 
+
+The parameters that you change when you tune a model are related to the tuning experiment, not to the underlying foundation model.
+
+
+
+Table 1: Tuning parameters
+
+ Parameter name                      Value options  Default value  Learn more                                           
+
+ Initialization method               Random, Text   Random         [Initializing prompt tuning](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-parameters.html?context=cdpaas&locale=eninitialize)                        
+ Initialization text                 None           None           [Initializing prompt tuning](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-parameters.html?context=cdpaas&locale=eninitialize)                        
+ Batch size                          1 - 16         16             [Segmenting the training data](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-parameters.html?context=cdpaas&locale=ensegment)                      
+ Accumulation steps                  1 - 128        16             [Segmenting the training data](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-parameters.html?context=cdpaas&locale=ensegment)                      
+ Learning rate                       0.01 - 0.5     0.3            [Managing the learning rate](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-parameters.html?context=cdpaas&locale=enlearning-rate)                        
+ Number of epochs (training cycles)  1 - 50         20             [Choosing the number of training runs to complete](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-parameters.html?context=cdpaas&locale=enruns)"
+test_4,What are tokens and tokenization?,A token is a collection of characters that has semantic meaning for a model. Tokenization is the process of converting the words in your prompt into tokens.,B193A2795BDEF17A5D204CDD18188A767E2FE7B7,"Tokens and tokenization 
+
+A token is a collection of characters that has semantic meaning for a model. Tokenization is the process of converting the words in your prompt into tokens.
+
+You can monitor foundation model token usage in a project on the Environments page on the Resource usage tab."
+test_5,"What is the ""random seed"" parameter in prompt tuning experiments?","Random seed refers to the number that is used to start the random number generator that the model uses to randomize its token choices. If you want to remove this intentional randomness as a variable from your experiments, you can pick a number and specify that same number each time you run the experiment.",F003581774D3028EF53E61A002C20A6D36BA8E00,"random seed 
+
+A number used to initialize a pseudorandom number generator. Random seeds enable reproducibility for processes that rely on random number generation."
+test_6,How to build reusable prompts?,A great way to add flexibility to a prompt is to add prompt variables. A prompt variable is a placeholder keyword that you include in the static text of your prompt at creation time and replace with text dynamically at run time.,6049D5AA5DE41309E6281534A464ABD6898A758C,"Building reusable prompts 
+
+Prompt engineering to find effective prompts for a model takes time and effort. Stretch the benefits of your work by building prompts that you can reuse and share with others.
+
+A great way to add flexibility to a prompt is to add prompt variables. A prompt variable is a placeholder keyword that you include in the static text of your prompt at creation time and replace with text dynamically at run time."
+test_7,"What are the functionalities of the Prompt Lab in IBM watsonx.ai, and how does it facilitate the process of crafting and optimizing prompts for deployed foundation models?","In the Prompt Lab in IBM watsonx.ai, you can experiment with prompting different foundation models, explore sample prompts, and save and share your best prompts.
+
+You use the Prompt Lab to engineer effective prompts that you submit to deployed foundation models for inferencing. You do not use the Prompt Lab to create new foundation models.",78A8C07B83DF1B01276353D098E84F12304636E2,"Prompt Lab 
+
+In the Prompt Lab in IBM watsonx.ai, you can experiment with prompting different foundation models, explore sample prompts, and save and share your best prompts.
+
+You use the Prompt Lab to engineer effective prompts that you submit to deployed foundation models for inferencing. You do not use the Prompt Lab to create new foundation models.
+
+This video provides a visual method to learn the concepts and tasks in this documentation."
+test_8,How do I avoid repetitive text in prompt tuning experiments?,"If you notice repetitive text in the generated output from your selected prompt, model, and parameters, you can address this by implementing a repetition penalty. This penalty reduces the likelihood of the model repeating tokens that were recently used, resulting in more diverse output. Adjusting the penalty to a higher value enhances the diversity and variability of the generated text.",42AE491240EF740E6A8C5CF32B817E606F554E49,"Repetition penalty 
+
+If you notice the result generated for your chosen prompt, model, and parameters consistently contains repetitive text, you can try adding a repetition penalty.
+
+
+
+*  Supported values: Floating-point number in the range 1.0 (no penalty) to 2.0 (maximum penalty)
+*  Default: 1.0
+*  Use: The higher the penalty, the less likely it is that the result will include repeated text."
+test_9,"What happens to unsaved prompt text within Prompt Lab, and how long does it persist on the webpage before being deleted?","The prompt text remains unsaved unless the user decides to save their progress. While unsaved, the prompt text persists on the webpage until a page refresh occurs, upon which the text is automatically deleted.",38FB0908B90954D96CEFF54BA975DE832286A0A7,"Privacy of text in Prompt Lab during a session 
+
+Text that you submit by clicking Generate from the prompt editor in Prompt Lab is reformatted as tokens, and then submitted to the foundation model you choose. The submitted message is encrypted in transit.
+
+Your prompt text is not saved unless you choose to save your work.
+
+Unsaved prompt text is kept in the web page until the page is refreshed, at which time the prompt text is deleted."
+test_10,Why deploy a prompt template?,Deploy a prompt template so you can add it to a business workflow or so you can evaluate the prompt template to measure performance.,B2117B2CD0FEA469149B23FACB6A9F7F32905AFD,"Deploying a prompt template 
+
+Deploy a prompt template so you can add it to a business workflow or so you can evaluate the prompt template to measure performance."
+test_11,What is trust calibration?,"Trust calibration is the process of evaluating and adjusting one's trust in an AI system based on factors such as its accuracy, reliability, and credibility.",F003581774D3028EF53E61A002C20A6D36BA8E00,"trust calibration 
+
+The process of evaluating and adjusting one’s trust in an AI system based on factors such as its accuracy, reliability, and credibility."
+test_12,What are parameters in CLEM?,"Parameters are user-defined variables that are saved and persisted with the current flow or SuperNode and can be accessed from the user interface as well as through scripting. They are often used in scripting to control the behavior of the script, by providing information about fields and values that don't need to be hard coded in the script.",717B697E0045B5D7DFF6ACC93AD5DEC98E27EBDC,"Flow and SuperNode parameters 
+
+You can define parameters for use in CLEM expressions and in scripting. They are, in effect, user-defined variables that are saved and persisted with the current flow or SuperNode and can be accessed from the user interface as well as through scripting.
+
+If you save a flow, for example, any parameters you set for that flow are also saved. (This distinguishes them from local script variables, which can be used only in the script in which they are declared.) Parameters are often used in scripting to control the behavior of the script, by providing information about fields and values that don't need to be hard coded in the script.
+
+You can set flow parameters in a flow script or in a flow's properties (right-click the canvas in your flow and select  Flow properties), and they're available to all nodes in the flow. They're displayed in the  Parameters list in the Expression Builder.
+
+You can also set parameters for SuperNodes, in which case they're visible only to nodes encapsulated within that SuperNode.
+
+Tip: For complete details about scripting, see the [Scripting and automation](https://dataplatform.cloud.ibm.com/docs/content/wsd/nodes/scripting_guide/clementine/scripting_overview.html) guide."
+test_13,What is a data warehouse?,"A data warehouse is a large, centralized repository of data collected from various sources that is used for reporting and data analysis. It primarily stores structured and semi-structured data, enabling businesses to make informed decisions.",F003581774D3028EF53E61A002C20A6D36BA8E00,"data warehouse 
+
+A large, centralized repository of data collected from various sources that is used for reporting and data analysis. It primarily stores structured and semi-structured data, enabling businesses to make informed decisions."
+test_14,What is the retrieval-augmented generation pattern?,"The retrieval-augmented generation pattern is a technique for generating factually accurate output based on information in a knowledge base. It involves three basic steps: searching for relevant content in the knowledge base, pulling the most relevant content into the prompt as context, and sending the combined prompt text to the model to generate output.",43785386700CF73E37A8F76ADC4EF9FB01EE0AEB,"Retrieval-augmented generation 
+
+The retrieval-augmented generation pattern scales out the technique of pulling context into prompts. If you have a knowledge base, such as process documentation in web pages, legal contracts in PDF files, a database of products for sale, a GitHub repository of C++ code files, or any other collection of information, you can use the retrieval-augmented generation pattern to generate factually accurate output based on the information in that knowledge base.
+
+Retrieval-augmented generation involves three basic steps:
+
+
+
+1.  Search for relevant content in your knowledge base
+2.  Pull the most relevant content into your prompt as context
+3.  Send the combined prompt text to the model to generate output
+
+
+
+For more information, see: [Retrieval-augmented generation](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-rag.html)
+
+Parent topic:[Prompt tips](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-tips.html)"
+test_15,What is the workflow for a Federated Learning experiment?,"The workflow for a Federated Learning experiment involves three main roles: the data scientist, the party, and the admin. The data scientist identifies the data sources, creates an initial ""untrained"" model, and creates a data handler file. The party connects to the aggregator on their system, which can be remote. The admin controls the Federated Learning experiment by configuring the experiment to accommodate remote parties and starting the aggregator.",4B48EF3D089F3142B1ED604A32873217F89E052F,"User workflow 
+
+
+
+1.  The data scientist:
+
+
+
+1.  Identifies the data sources.
+2.  Creates an initial ""untrained"" model.
+3.  Creates a data handler file.
+These tasks might overlap with a training party entity.
+
+
+
+2.  A party connects to the aggregator on their system, which can be remote.
+3.  An admin controls the Federated Learning experiment by:
+
+
+
+1.  Configuring the experiment to accommodate remote parties.
+2.  Starting the aggregator.
+
+
+
+
+
+This illustration shows the actions that are associated with each role in the Federated Learning process.
+
+![Illustration of the Federated Learning group workflow process](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/fl-workflow.svg)
+
+Parent topic:[Get started](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fl-get-started.html)"
+test_16,What are the benefits of using IBM Federated Learning?,"IBM Federated Learning enables sites with large volumes of data to be collected, cleaned, and trained on an enterprise scale without migration. It also accommodates for the differences in data format, quality, and constraints, and complies with data privacy and security while training models with different data sources.",A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8,"Why use IBM Federated Learning 
+
+IBM Federated Learning has a wide range of applications across many enterprise industries. Federated Learning:
+
+
+
+*  Enables sites with large volumes of data to be collected, cleaned, and trained on an enterprise scale without migration.
+*  Accommodates for the differences in data format, quality, and constraints.
+*  Complies with data privacy and security while training models with different data sources."
+test_17,How do I delete a deployment using the Python client?,"To delete a deployment using the Python client, use the `client.deployments.delete(deployment_uid)` method. This method will return a SUCCESS message if the deployment was successfully deleted. You can also use the `client.deployments.list()` method to check that the deployment was removed.",315971AE6C6A4EEDE13E9E1449B2A36F548B928F,"Deleting a deployment by using the Python client 
+
+Use the following method to delete the deployment.
+
+client.deployments.delete(deployment_uid)
+
+Returns a SUCCESS message. To check that the deployment was removed, you can list deployments and make sure that the deleted deployment is no longer listed.
+
+client.deployments.list()
+
+Returns:
+
+----  ----  -----  -------  -------------
+GUID  NAME  STATE  CREATED  ARTIFACT_TYPE
+----  ----  -----  -------  -------------"
+test_18,What is an ontology?,"An ontology is an explicit formal specification of the representation of the objects, concepts, and other entities that can exist in some area of interest and the relationships among them.",F003581774D3028EF53E61A002C20A6D36BA8E00,"ontology 
+
+An explicit formal specification of the representation of the objects, concepts, and other entities that can exist in some area of interest and the relationships among them."
+test_19,What are the key functions of the geospatial library?,"The geospatial library includes functions to read and write data, topological functions, geohashing, indexing, ellipsoidal and routing functions. All calculated geometries are accurate without the need for projections, and the geospatial functions take advantage of the distributed processing capabilities provided by Spark. The library also includes native geohashing support for geometries used in simple aggregations and in indexing, thereby improving storage retrieval considerably. Additionally, the library supports extensions of Spark distributed joins and the SQL/MM extensions to Spark SQL.",3508F0DDA4CCBDBB07BD583218F4E4260DC01C0D,"Key functions 
+
+The geospatio-temporal library includes functions to read and write data, topological functions, geohashing, indexing, ellipsoidal and routing functions.
+
+Key aspects of the library include:
+
+
+
+*  All calculated geometries are accurate without the need for projections.
+*  The geospatial functions take advantage of the distributed processing capabilities provided by Spark.
+*  The library includes native geohashing support for geometries used in simple aggregations and in indexing, thereby improving storage retrieval considerably.
+*  The library supports extensions of Spark distributed joins.
+*  The library supports the SQL/MM extensions to Spark SQL."
+test_20,What is a map chart?,"A map chart is a type of chart that is commonly used to compare values and show categories across geographical regions. It is most beneficial when the data contains geographic information (countries, regions, states, counties, postal codes, and so on).",F5AF4BCC2D0168D2698BEB2A858C24F81A476610,"Map charts 
+
+Map charts are commonly used to compare values and show categories across geographical regions. Map charts are most beneficial when the data contains geographic information (countries, regions, states, counties, postal codes, and so on)."
+test_21,What versions of IBM Db2 for z/OS are supported?,IBM Db2 for z/OS version 11 and later are supported.,BE7F45C3E17998A50B8414D623007ED668B37C04,"Supported versions 
+
+IBM Db2 for z/OS version 11 and later"
+test_22,What is the purpose of the Sim Eval node in IBM SPSS Modeler?,"The Sim Eval node is a terminal node that evaluates a specified field, provides a distribution of the field, and produces charts of distributions and correlations. It is primarily used to evaluate continuous fields and is designed to be used with data that was obtained from the Sim Fit and Sim Gen nodes.",82546B72EDBFB76F571CFD06A7009E01615FA054,"Sim Eval node 
+
+The Simulation Evaluation (Sim Eval) node is a terminal node that evaluates a specified field, provides a distribution of the field, and produces charts of distributions and correlations.
+
+This node is primarily used to evaluate continuous fields. It therefore compliments the evaluation chart, which is generated by an Evaluation node and is useful for evaluating discrete fields. Another difference is that the Sim Eval node evaluates a single prediction across several iterations, whereas the Evaluation node evaluates multiple predictions each with a single iteration. Iterations are generated when more than one value is specified for a distribution parameter in the Sim Gen node.
+
+The Sim Eval node is designed to be used with data that was obtained from the Sim Fit and Sim Gen nodes. The node can, however, be used with any other node. Any number of processing steps can be placed between the Sim Gen node and the Sim Eval node.
+
+Important: The Sim Eval node requires a minimum of 1000 records with valid values for the target field."
+test_23,What is a deterministic computing system?,Deterministic describes a characteristic of computing systems when their outputs are completely determined by their inputs.,F003581774D3028EF53E61A002C20A6D36BA8E00,"deterministic 
+
+Describes a characteristic of computing systems when their outputs are completely determined by their inputs."
+test_24,How can I search for assets across the platform?,You can use the global search bar to search for assets across all the projects and deployment spaces to which you have access.,977C81385F7825613F1EDBD3C0DBF44C259BA8D7,"Searching for assets across the platform 
+
+You can use the global search bar to search for assets across all the projects and deployment spaces to which you have access.
+
+
+
+*  [Requirements and restrictions](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/search-assets.html?context=cdpaas&locale=enrestrictions)
+*  [Searching for assets](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/search-assets.html?context=cdpaas&locale=ensearch)
+*  [Selecting results](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/search-assets.html?context=cdpaas&locale=enresult)"
+test_25,What file types are supported by the Box connection?,"The Box connection supports Avro, CSV, Delimited text, Excel, JSON, ORC, Parquet, SAS, SAV, SHP, and XML file types.",B481BDE61EEBA2CC6B2A0C1D9C43D8DD56AB2A08,"Supported file types 
+
+The Box connection supports these file types: Avro, CSV, Delimited text, Excel, JSON, ORC, Parquet, SAS, SAV, SHP, and XML."
+test_26,What are the properties of the Bayes Net node in the Clementine data mining tool?,"The Bayes Net node in the Clementine data mining tool has several properties, including the ability to build a probability model by combining observed and recorded evidence with real-world knowledge, the ability to focus on Tree Augmented Naïve Bayes (TAN) and Markov Blanket networks, and the ability to use a single target field and one or more input fields. Additionally, the node can be used for classification and can be trained using existing models. The node also allows for feature selection and the use of different methods for estimating conditional probability tables and determining independence. The significance level and maximal conditioning set can also be specified. Finally, the node allows for the selection of specific fields from the dataset to be always used when building the Bayesian network.",FE2254205E6DD1EE2A4EC62036AB86BC5E084F5D,"bayesnetnode properties 
+
+![Bayes Net node icon](https://dataplatform.cloud.ibm.com/docs/content/wsd/nodes/scripting_guide/clementine/images/bayesian_network_icon.png)With the Bayesian Network (Bayes Net) node, you can build a probability model by combining observed and recorded evidence with real-world knowledge to establish the likelihood of occurrences. The node focuses on Tree Augmented Naïve Bayes (TAN) and Markov Blanket networks that are primarily used for classification.
+
+
+
+bayesnetnode properties
+
+Table 1. bayesnetnode properties
+
+ bayesnetnode Properties             Values                      Property description                                                                                                                                                                                    
+
+ inputs                              [field1 ... fieldN]         Bayesian network models use a single target field, and one or more input fields. Continuous fields are automatically binned. See the topic [Common modeling node properties](https://dataplatform.cloud.ibm.com/docs/content/wsd/nodes/scripting_guide/clementine/modelingnodeslots_common.htmlmodelingnodeslots_common) for more information.     
+ continue_training_existing_model    flag                       
+ structure_type                      TANMarkovBlanket            Select the structure to be used when building the Bayesian network.                                                                                                                                     
+ use_feature_selection               flag                       
+ parameter_learning_method           LikelihoodBayes             Specifies the method used to estimate the conditional probability tables between nodes where the values of the parents are known.                                                                       
+ mode                                ExpertSimple               
+ missing_values                      flag                       
+ all_probabilities                   flag                       
+ independence                        LikelihoodPearson           Specifies the method used to determine whether paired observations on two variables are independent of each other.                                                                                      
+ significance_level                  number                      Specifies the cutoff value for determining independence.                                                                                                                                                
+ maximal_conditioning_set            number                      Sets the maximal number of conditioning variables to be used for independence testing.                                                                                                                  
+ inputs_always_selected              [field1 ... fieldN]         Specifies which fields from the dataset are always to be used when building the Bayesian network.<br><br>Note: The target field is always selected."
+test_27,What are the natural language processing tasks supported in the Watson Natural Language Processing library?,"The Watson Natural Language Processing library supports the following natural language processing tasks: language detection, syntax analysis, noun phrase extraction, keyword extraction and ranking, entity extraction, sentiment classification, and tone classification.",15D57C8193B99B8525BC2999EF82EF1CD7EAE8AD,"Watson Natural Language Processing task catalog 
+
+Watson Natural Language Processing encapsulates natural language functionality in standardized components called blocks or workflows. Each block or workflow can be loaded and run in a notebook, some directly on input data, others in a given order.
+
+This topic contains descriptions of the natural language processing tasks supported in the Watson Natural Language Processing library. It lists the task names, the languages that are supported, dependencies to other blocks and includes sample code of how you use the natural language processing functionality in a Python notebook.
+
+The following natural language processing tasks are supported as blocks or workflows in the Watson Natural Language Processing library:
+
+
+
+*  [Language detection](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-language-detection.html)
+*  [Syntax analysis](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-syntax.html)
+*  [Noun phrase extraction](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-noun-phrase.html)
+*  [Keyword extraction and ranking](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-keyword.html)
+*  [Entity extraction](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-entity-enhanced.html)
+*  [Sentiment classification](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-sentiment.html)
+*  [Tone classification](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-block-tone.html)"
+test_28,What is an IBM Cloud service ID?,"A service ID is a unique identifier that is used to enable an application outside of IBM Cloud access to your IBM Cloud services. Service IDs are not tied to a specific user, and access policies can be assigned to each service ID to ensure that your application has the appropriate access for authenticating with your IBM Cloud services.",ABFAAF84948B090C8EA099FF44CC8CD878371073,"Service IDs 
+
+You can create service IDs in IBM Cloud to enable an application outside of IBM Cloud access to your IBM Cloud services. Service IDs are not tied to a specific user. If a user leaves an organization and is deleted from the account, the service ID remains intact to ensure that your service continues to work. Access policies that are assigned to each service ID ensure that your application has the appropriate access for authenticating with your IBM Cloud services. See [Project collaborators](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/collaborate.html).
+
+One way in which Service IDs and access policies can be used is to manage access to the Cloud Object Storage buckets. See [Controlling access to Cloud Object Storage buckets](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/cos_buckets.html).
+
+For more information, see [IBM Cloud docs: Creating and working with service IDs](https://cloud.ibm.com/docs/account?topic=account-serviceids)."
+test_29,What is sentiment analysis?,"Sentiment analysis is the examination of the sentiment or emotion expressed in text, such as determining if a movie review is positive or negative.",F003581774D3028EF53E61A002C20A6D36BA8E00,"sentiment analysis 
+
+Examination of the sentiment or emotion expressed in text, such as determining if a movie review is positive or negative."
+test_30,How do I create a connection to Microsoft SQL Server?,"To create a connection to Microsoft SQL Server, you will need the following connection details: the database name, hostname or IP address, either the port number or the instance name, username and password, and the SSL certificate (if required by the database server). Additionally, if the server is configured for dynamic ports, you should use the instance name. If the Microsoft SQL Server has been set up in a domain that uses NTLM (New Technology LAN Manager) authentication, you should select the ""Use Active Directory"" option and enter the name of the domain that is associated with the username and password. Finally, for private connectivity, you will need to set up a secure connection if the database is not externalized to the internet (for example, behind a firewall).",7946DCF2F69A7420490A7B5CA677C2273DE5764B,"Create a connection to Microsoft SQL Server 
+
+To create the connection asset, you need the following connection details:
+
+
+
+*  Database name
+*  Hostname or IP address
+*  Either the Port number or the Instance name. If the server is configured for dynamic ports, use the Instance name.
+*  Username and password
+*  Select Use Active Directory if the Microsoft SQL Server has been set up in a domain that uses NTLM (New Technology LAN Manager) authentication. Then enter the name of the domain that is associated with the username and password
+*  SSL certificate (if required by the database server)
+
+
+
+For Private connectivity, to connect to a database that is not externalized to the internet (for example, behind a firewall), you must set up a [secure connection](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/securingconn.html)."

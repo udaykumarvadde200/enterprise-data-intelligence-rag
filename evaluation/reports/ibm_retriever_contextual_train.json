@@ -1,0 +1,769 @@
+{
+  "generated_at_utc": "2026-12-04T15:07:07.056628+00:00",
+  "split": "train",
+  "sample_size": 20,
+  "judge_model": "ollama:qwen2.5:7b",
+  "threshold": 0.5,
+  "stages": {
+    "dense_only": {
+      "sample_size": 20,
+      "valid_precision_count": 20,
+      "valid_recall_count": 20,
+      "error_count": 0,
+      "mean_contextual_precision": 0.8452083333333332,
+      "mean_contextual_recall": 1.0,
+      "per_query": [
+        {
+          "question_id": "train_1",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), accurately reflecting the input's focus on IBM's foundation models.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output directly correspond to the information provided in the first node of the retrieval context, accurately describing the foundation models built by IBM.",
+          "error": null,
+          "judge_ms": 25577.13730004616
+        },
+        {
+          "question_id": "train_2",
+          "contextual_precision": 0.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.00 because all nodes are ranked 'no', even though the fifth node discusses relevant techniques, which should be ranked higher than the others that do not mention harmful content or guardrails directly.",
+          "recall_reason": "The score is 1.00 because the expected output clearly aligns with the node in the retrieval context, providing a direct instruction on how to handle harmful content using AI guardrails, which is consistent and unambiguous.",
+          "error": null,
+          "judge_ms": 18549.771099933423
+        },
+        {
+          "question_id": "train_3",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node is ranked correctly as 'yes' and directly addresses when to tune a foundation model, while the subsequent nodes ranked as 'no' do not provide the specific information requested.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are directly relevant and supportive of the node in the retrieval context, clearly outlining various reasons for tuning a foundation model.",
+          "error": null,
+          "judge_ms": 20797.51349997241
+        },
+        {
+          "question_id": "train_4",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant ones, with the first two nodes providing direct and explicit techniques for excluding personal information, while the subsequent nodes discuss related topics but do not address the specific techniques requested.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the node in retrieval context, providing clear instructions on how to exclude personal information, and there are no unsupportive reasons.",
+          "error": null,
+          "judge_ms": 15941.750099998899
+        },
+        {
+          "question_id": "train_5",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing the necessary information about the Python libraries for interacting with IBM Watson Machine Learning AutoAI experiments.",
+          "recall_reason": "The score is 1.00 because the expected output accurately and comprehensively covers the functionalities of both `autoai-lib` and `autoai-ts-libs` libraries as related to IBM Watson Machine Learning AutoAI and time series experiments, respectively, without any contradictions or omissions.",
+          "error": null,
+          "judge_ms": 21718.934800010175
+        },
+        {
+          "question_id": "train_6",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher and provide direct information about setting up the watsonx platform, which aligns with the input. Nodes 4 and 5, which are not relevant, are ranked lower, maintaining the high precision.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are directly supported by the node in the retrieval context, providing a comprehensive guide for setting up the watsonx platform on IBM watsonx.ai, including necessary steps and benefits.",
+          "error": null,
+          "judge_ms": 29278.603599988855
+        },
+        {
+          "question_id": "train_7",
+          "contextual_precision": 0.95,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.95 because the first three nodes are ranked correctly as 'yes' and provide the definitions of fine-tuning and prompt-tuning, which are essential to the input. The fourth node, ranked as 'no', discusses model tuning timing but does not directly address the definitions, making it less relevant. The fifth node, also ranked 'yes', adds value by discussing prompt-tuning benefits, further justifying the high score.",
+          "recall_reason": "The score is 1.00 because the expected output clearly distinguishes between fine-tuning and prompt-tuning, and accurately states that only the prompt input is altered without editing the underlying foundation model, which aligns perfectly with the node in the retrieval context.",
+          "error": null,
+          "judge_ms": 23059.920700034127
+        },
+        {
+          "question_id": "train_8",
+          "contextual_precision": 0.6791666666666667,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.68 because the first node, ranked 1, is relevant but not directly addressing the mapping complexity, while nodes ranked 2 to 5 provide more direct support. The first node should be ranked lower than the other 'yes' nodes, which collectively rank higher, thus reducing the precision score.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the node in the retrieval context, clearly explaining the context-dependent nature of the mapping from words to tokens.",
+          "error": null,
+          "judge_ms": 17959.52480006963
+        },
+        {
+          "question_id": "train_9",
+          "contextual_precision": 0.325,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.33 because the first three nodes are ranked higher despite being irrelevant, as they do not directly list the types of joins. The fourth and fifth nodes, which are relevant, are ranked lower, making the precision lower than ideal.",
+          "recall_reason": "The score is 1.00 because the expected output accurately describes the various types of joins and their purposes, which aligns perfectly with the 2nd node in the retrieval context.",
+          "error": null,
+          "judge_ms": 19974.78879999835
+        },
+        {
+          "question_id": "train_10",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3-5), providing direct and specific instructions on editing the sample size.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are accurately and completely covered by the nodes in retrieval context, with the 2nd node addressing 'Edit the sample size' and the 5th node providing the detailed steps.",
+          "error": null,
+          "judge_ms": 18653.90309994109
+        },
+        {
+          "question_id": "train_11",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node correctly identifies the need for connection details, while the subsequent nodes, ranked lower, do not provide specific information about the required details for a Watson Query connection.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the information required to create a Watson Query connection as specified in the node in retrieval context.",
+          "error": null,
+          "judge_ms": 17167.472400004044
+        },
+        {
+          "question_id": "train_12",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant nodes, with the first two nodes providing direct and relevant information about marking a Jupyter notebook as trusted, while the subsequent nodes are irrelevant.",
+          "recall_reason": "The score is 1.00 because all steps in the expected output are directly aligned with the node(s) in retrieval context, providing a clear and complete instruction on how to trust a notebook in Jupyter.",
+          "error": null,
+          "judge_ms": 16735.952300019562
+        },
+        {
+          "question_id": "train_13",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node, ranked 1, correctly explains the purpose of the Data Audit node, while the subsequent nodes, ranked 2 to 5, are irrelevant and do not provide the requested information.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the description of the Data Audit node in the retrieval context, providing a clear and comprehensive overview of its functionality.",
+          "error": null,
+          "judge_ms": 16615.234500030056
+        },
+        {
+          "question_id": "train_14",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1) are ranked higher than the irrelevant nodes (nodes 2-5), correctly identifying the need for connection details like database name, hostname or IP address, port number, and SSL certificate.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the information required to create a connection to Db2 Warehouse, as specified in the node in the retrieval context.",
+          "error": null,
+          "judge_ms": 19747.66449991148
+        },
+        {
+          "question_id": "train_15",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant nodes, with the first two nodes correctly defining optimization, and the subsequent nodes providing related but less directly relevant information.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the description of the 2nd node in the retrieval context, providing a clear and concise definition of optimization.",
+          "error": null,
+          "judge_ms": 17999.748699949123
+        },
+        {
+          "question_id": "train_16",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant node. The first four nodes provide clear and consistent definitions of a Jupyter Notebook, while the fifth node, though related, does not directly address the specific information requested.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are clearly and fully supported by the node(s) in retrieval context, with no unsupportive reasons present.",
+          "error": null,
+          "judge_ms": 25511.53609994799
+        },
+        {
+          "question_id": "train_17",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node directly defines what an algorithm is, which matches the input. The subsequent nodes, ranked 2 to 5, are irrelevant as they do not provide a definition but rather additional information or properties about algorithms, hence they are ranked lower.",
+          "recall_reason": "The score is 1.00 because the expected output sentence directly aligns with the node in the retrieval context, providing a clear and concise definition of an algorithm.",
+          "error": null,
+          "judge_ms": 17192.154599935748
+        },
+        {
+          "question_id": "train_18",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant nodes, with the first three nodes providing direct and relevant information about resource groups in IAM, while the last two nodes, though related, do not directly address the definition or role of resource groups.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are directly supported by the node(s) in retrieval context, emphasizing the use of resource groups for organizing resources and the necessity of assigning service instances to resource groups.",
+          "error": null,
+          "judge_ms": 22578.08120001573
+        },
+        {
+          "question_id": "train_19",
+          "contextual_precision": 0.2,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.20 because the first four nodes are ranked higher than the last node, which should be the case since the last node explicitly mentions SVM, CNN, and transformer-based algorithms, while the others do not.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the 5th node in the retrieval context, which lists the three families of classification algorithms used for training a custom classification model: SVM, CNN, and transformer-based.",
+          "error": null,
+          "judge_ms": 17545.173099962994
+        },
+        {
+          "question_id": "train_20",
+          "contextual_precision": 0.75,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.75 because the first and fourth nodes, which are relevant, are ranked higher than the second, third, and fifth nodes, which are irrelevant. However, the third node, though not providing a definition, still discusses the confusion matrix, making it slightly more relevant than the fifth node.",
+          "recall_reason": "The score is 1.00 because the definition of a confusion matrix is accurately and directly stated in the 4th node of the retrieval context.",
+          "error": null,
+          "judge_ms": 16995.203299913555
+        }
+      ]
+    },
+    "bm25_only": {
+      "sample_size": 20,
+      "valid_precision_count": 20,
+      "valid_recall_count": 20,
+      "error_count": 0,
+      "mean_contextual_precision": 0.8197916666666668,
+      "mean_contextual_recall": 0.9,
+      "per_query": [
+        {
+          "question_id": "train_1",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing direct and specific information about the foundation models built by IBM.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are accurately and completely matched to the node in the retrieval context, with no unsupportive reasons present.",
+          "error": null,
+          "judge_ms": 20722.205800004303
+        },
+        {
+          "question_id": "train_2",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), which do not address the removal of harmful content in the context of the Prompt Lab.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the functionality described by the 2nd node in the retrieval context, emphasizing the importance of enabling AI guardrails to remove harmful content.",
+          "error": null,
+          "judge_ms": 17399.712599930353
+        },
+        {
+          "question_id": "train_3",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes are ranked correctly and provide comprehensive information on when and why to tune a foundation model, aligning perfectly with the input.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are directly relevant and supportive of the node in the retrieval context, clearly outlining the purposes of tuning a foundation model without any unsupportive reasons.",
+          "error": null,
+          "judge_ms": 22732.283200020902
+        },
+        {
+          "question_id": "train_4",
+          "contextual_precision": 0.95,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.95 because the first four nodes are ranked correctly as 'yes', addressing the techniques for avoiding personal information. The fifth node, ranked as 'no', discusses providing feedback, which is not directly relevant to the input, hence it should be ranked lower.",
+          "recall_reason": "The score is 1.00 because the expected output clearly and comprehensively addresses the techniques for excluding personal information, both through prompt instructions and post-processing, which aligns perfectly with the node(s) in retrieval context.",
+          "error": null,
+          "judge_ms": 20143.326099961996
+        },
+        {
+          "question_id": "train_5",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant node (node 3), accurately reflecting their relevance to the input.",
+          "recall_reason": "The score is 1.00 because the expected output accurately aligns with the information provided in the node(s) in retrieval context, covering both the `autoai-lib` and `autoai-ts-libs` libraries without any contradictions or omissions.",
+          "error": null,
+          "judge_ms": 17709.827100043185
+        },
+        {
+          "question_id": "train_6",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), with their respective reasons clearly indicating their relevance or lack thereof to the input query.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are clearly and directly related to the setup process and features of the IBM watsonx platform, which are accurately reflected in the node(s) in retrieval context.",
+          "error": null,
+          "judge_ms": 22366.0442000255
+        },
+        {
+          "question_id": "train_7",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1, 2, 3, and 5) are ranked higher than the irrelevant node (node 4), providing clear definitions and details about fine-tuning and prompt-tuning.",
+          "recall_reason": "The score is 1.00 because the expected output clearly distinguishes between fine-tuning and prompt-tuning, and accurately states that only the prompt input is altered without editing the underlying foundation model, aligning perfectly with the retrieval context.",
+          "error": null,
+          "judge_ms": 24245.451000053436
+        },
+        {
+          "question_id": "train_8",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 5) are ranked higher than the irrelevant nodes (nodes 3 and 4), correctly emphasizing the context-dependent nature of the mapping from words to tokens.",
+          "recall_reason": "The score is 1.00 because the explanation about context-dependent tokenization accurately reflects the information provided in the 2nd node of the retrieval context.",
+          "error": null,
+          "judge_ms": 18472.8692000499
+        },
+        {
+          "question_id": "train_9",
+          "contextual_precision": 0.2,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.20 because the first four nodes are ranked higher than the last one, which is relevant. This reverses the expected order, making the score low.",
+          "recall_reason": "The score is 1.00 because the sentence directly describes the join types and their purposes, which aligns perfectly with the 4th node in the retrieval context.",
+          "error": null,
+          "judge_ms": 15342.424199916422
+        },
+        {
+          "question_id": "train_10",
+          "contextual_precision": 0.8666666666666667,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.87 because the first, second, and fifth nodes are ranked higher as they directly relate to editing the sample size in Data Refinery. However, the third and fourth nodes, which are ranked lower, provide irrelevant information about editing the sample size and changing the source of a Data Refinery flow, respectively.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the instructions provided by the 2nd node in the retrieval context, offering a clear and concise guide on how to edit the sample size in Data Refinery.",
+          "error": null,
+          "judge_ms": 23640.599399921484
+        },
+        {
+          "question_id": "train_11",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node correctly identifies the need for connection details, which directly aligns with the input. The subsequent nodes are ranked lower as they are irrelevant, such as those related to IBM Cloud Data Engine, IBM Cognos Analytics, and Salesforce.com, which do not provide relevant information for creating a Watson Query connection.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the information required to create a Watson Query connection as specified in the node in retrieval context.",
+          "error": null,
+          "judge_ms": 34485.242899972945
+        },
+        {
+          "question_id": "train_12",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), which do not address the process of marking a Jupyter notebook as trusted.",
+          "recall_reason": "The score is 1.00 because all steps in the expected output directly align with the instructions provided in the retrieval context, with no unsupportive reasons present.",
+          "error": null,
+          "judge_ms": 22157.053800066933
+        },
+        {
+          "question_id": "train_13",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node correctly explains the purpose of the Data Audit node, while the subsequent nodes are irrelevant and ranked lower, making the ranking of relevant nodes higher than irrelevant ones.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the description of the Data Audit node in the retrieval context, providing a clear and comprehensive overview of its functionality.",
+          "error": null,
+          "judge_ms": 17593.574300059117
+        },
+        {
+          "question_id": "train_14",
+          "contextual_precision": 0.7,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.70 because the first and fifth nodes are ranked higher as 'yes' verdicts, which are relevant to the input. However, the second, third, and fourth nodes, ranked as 'no' verdicts, should be ranked lower as they are less relevant. Specifically, the second node is ranked 2nd, the third node 3rd, and the fourth node 4th, and they do not provide the specific details required for Db2 Warehouse.",
+          "recall_reason": "The score is 1.00 because all the details required to create a connection to Db2 Warehouse are accurately and completely provided in the expected output, matching the node(s) in retrieval context perfectly.",
+          "error": null,
+          "judge_ms": 22524.750899989158
+        },
+        {
+          "question_id": "train_15",
+          "contextual_precision": 0.0,
+          "contextual_recall": 0.0,
+          "precision_reason": "The score is 0.00 because all nodes are ranked as 'no', with reasons such as discussing specific types of optimization or related processes, but not providing a general definition of optimization. There are no 'yes' nodes to rank higher, hence the score is 0.00.",
+          "recall_reason": "The score is 0.00 because the expected output is not directly related to any node in the retrieval context, as indicated by the unsupportive reasons.",
+          "error": null,
+          "judge_ms": 16421.587600023486
+        },
+        {
+          "question_id": "train_16",
+          "contextual_precision": 0.6791666666666667,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.68 because the first node, which is ranked 1st, provides information that is somewhat related but not directly answering the question, while the subsequent nodes from 2nd to 5th are directly relevant. This results in a lower score as the most relevant content is ranked lower.",
+          "recall_reason": "The score is 1.00 because all the information in the expected output directly aligns with the node in the retrieval context, providing a comprehensive description of a Jupyter Notebook's functionality.",
+          "error": null,
+          "judge_ms": 18149.05429992359
+        },
+        {
+          "question_id": "train_17",
+          "contextual_precision": 0.0,
+          "contextual_recall": 0.0,
+          "precision_reason": "The score is 0.00 because all nodes are ranked 'no', and none of them provide a definition or explanation of what an algorithm is. The first node discusses pipelines, the second node talks about specific algorithms, the third node lists support algorithms, the fourth node defines a clustering parameter, and the fifth node defines a tree algorithm parameter, all of which are irrelevant to the query.",
+          "recall_reason": "The score is 0.00 because the expected output sentence does not align with any information in the node(s) in retrieval context.",
+          "error": null,
+          "judge_ms": 16868.299000081606
+        },
+        {
+          "question_id": "train_18",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the relevant nodes (1 and 2) are ranked higher than the irrelevant nodes (3, 4, and 5), which focus on access roles and groups rather than resource groups in IAM.",
+          "recall_reason": "The score is 1.00 because the expected output clearly explains the purpose and usage of resource groups, which aligns perfectly with the node in the retrieval context.",
+          "error": null,
+          "judge_ms": 20101.336600026116
+        },
+        {
+          "question_id": "train_19",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), which correctly provide the specific classification algorithms requested in the input.",
+          "recall_reason": "The score is 1.00 because the expected output clearly and concisely lists three distinct families of classification algorithms, which directly matches the information provided in the node in the retrieval context.",
+          "error": null,
+          "judge_ms": 20516.631899983622
+        },
+        {
+          "question_id": "train_20",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node, which directly defines a confusion matrix, is ranked first. The subsequent nodes, though related to the topic, do not provide a direct definition and are ranked lower, which aligns with the high precision score.",
+          "recall_reason": "The score is 1.00 because the sentence directly defines what a confusion matrix is, which perfectly aligns with the node in retrieval context.",
+          "error": null,
+          "judge_ms": 13431.599400006235
+        }
+      ]
+    },
+    "hybrid_rrf": {
+      "sample_size": 20,
+      "valid_precision_count": 20,
+      "valid_recall_count": 20,
+      "error_count": 0,
+      "mean_contextual_precision": 0.8654166666666667,
+      "mean_contextual_recall": 0.95,
+      "per_query": [
+        {
+          "question_id": "train_1",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant nodes, with the first two nodes providing directly related information about the foundation models built by IBM, while the subsequent nodes are not relevant.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the information provided in the supportive reason, clearly stating the foundation models built by IBM without any contradictions or additional information that would affect the score.",
+          "error": null,
+          "judge_ms": 17583.36839999538
+        },
+        {
+          "question_id": "train_2",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), directly addressing the input's concern about AI guardrails and their function.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the 2nd node in the retrieval context, which mentions 'AI guardrails' and 'On'.",
+          "error": null,
+          "judge_ms": 18808.398199966177
+        },
+        {
+          "question_id": "train_3",
+          "contextual_precision": 0.8333333333333333,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.83 because the first and third nodes, which are relevant (rank 1 and 3), are ranked higher than the irrelevant nodes (rank 2, 4, and 5). The second, fourth, and fifth nodes provide related information but do not directly answer the question, hence they are ranked lower.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are directly relevant and supportive of the node in the retrieval context, clearly outlining the purposes of tuning a foundation model without any unsupportive reasons.",
+          "error": null,
+          "judge_ms": 22747.0363000175
+        },
+        {
+          "question_id": "train_4",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes are ranked correctly and there are no irrelevant nodes ranked higher, as all nodes provide valuable information directly related to avoiding the generation of personal information with foundation models.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the techniques discussed in the 1st node of the retrieval context, effectively addressing the exclusion of personal information.",
+          "error": null,
+          "judge_ms": 15275.457500014454
+        },
+        {
+          "question_id": "train_5",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher than the irrelevant nodes (nodes 4 and 5), with the relevant nodes providing direct information about the Python libraries for interacting with IBM Watson Machine Learning AutoAI experiments and their functionalities.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are accurately and completely supported by the node(s) in retrieval context, with no unsupportive reasons present.",
+          "error": null,
+          "judge_ms": 24343.271799967624
+        },
+        {
+          "question_id": "train_6",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher than the irrelevant nodes (nodes 4 and 5), with the correct information about setting up the IBM watsonx platform provided in the top-ranked nodes.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are directly supported by the information in the node(s) in retrieval context, with no unsupportive reasons present.",
+          "error": null,
+          "judge_ms": 26482.033499982208
+        },
+        {
+          "question_id": "train_7",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), accurately capturing the definitions of fine-tuning and prompt-tuning as expected.",
+          "recall_reason": "The score is 1.00 because the expected output clearly differentiates between fine-tuning and prompt-tuning, and accurately states that the underlying foundation model and its parameters are not edited, only the prompt input is altered, which aligns perfectly with the retrieval context.",
+          "error": null,
+          "judge_ms": 23630.353800021112
+        },
+        {
+          "question_id": "train_8",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), clearly explaining the context-dependency of word-to-token mapping.",
+          "recall_reason": "The score is 1.00 because the expected output clearly explains the context-dependent nature of word-token mapping, which aligns perfectly with the node(s) in retrieval context.",
+          "error": null,
+          "judge_ms": 19191.9487999985
+        },
+        {
+          "question_id": "train_9",
+          "contextual_precision": 0.45,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.45 because the first and third nodes are ranked lower than the relevant nodes, despite being marked as 'no'. The second and fifth nodes, which are marked as 'yes', provide direct information about the types of joins in Data Refinery and are ranked higher, contributing to a higher precision score. However, the presence of two 'no' nodes ranked higher than relevant 'yes' nodes lowers the score.",
+          "recall_reason": "The score is 1.00 because the expected output accurately and comprehensively covers the various types of joins available in Data Refinery, which directly aligns with the node(s) in retrieval context.",
+          "error": null,
+          "judge_ms": 20494.824700057507
+        },
+        {
+          "question_id": "train_10",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing clear and direct answers to the question about editing the sample size in Data Refinery.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the 5th node in the retrieval context, providing a clear and accurate instruction on how to edit the sample size in Data Refinery.",
+          "error": null,
+          "judge_ms": 21408.582099946216
+        },
+        {
+          "question_id": "train_11",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (rank 1) are ranked higher than the irrelevant nodes (ranks 2-5), providing the necessary information about connection details.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the information provided in the node in the retrieval context, with no discrepancies or additional details that would affect the score.",
+          "error": null,
+          "judge_ms": 17187.89119995199
+        },
+        {
+          "question_id": "train_12",
+          "contextual_precision": 0.8666666666666667,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.87 because the first, second, and fifth nodes are ranked appropriately as 'yes' and are relevant to the input. However, the third and fourth nodes, which are 'no' and irrelevant, are ranked higher than the fifth node, which should be ranked higher as it also confirms the steps to trust a notebook.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the instructions provided in the node in the retrieval context, with no discrepancies or additional steps required.",
+          "error": null,
+          "judge_ms": 18524.954900029115
+        },
+        {
+          "question_id": "train_13",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node directly explains the purpose of the Data Audit node, while the subsequent nodes are irrelevant and ranked lower, matching the input query.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the description of the Data Audit node in the retrieval context, providing a clear and comprehensive explanation of its functionality.",
+          "error": null,
+          "judge_ms": 15165.952399955131
+        },
+        {
+          "question_id": "train_14",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), which are correctly identified as not containing the required information.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the information provided in the node in the retrieval context, covering all necessary connection details for Db2 Warehouse without any contradictions or omissions.",
+          "error": null,
+          "judge_ms": 19067.31860002037
+        },
+        {
+          "question_id": "train_15",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node, which directly matches the definition of optimization, is ranked first. The second node, which is irrelevant, is ranked second, making the ranking appropriate and achieving the highest precision score.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the definition of optimization provided in the 3rd node of the retrieval context, with no unsupportive reasons present.",
+          "error": null,
+          "judge_ms": 14187.276700045913
+        },
+        {
+          "question_id": "train_16",
+          "contextual_precision": 0.325,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.33 because the first three nodes, ranked 1 to 3, are irrelevant as they discuss Jupyter kernels, environments, and features, which are not directly related to defining a Jupyter Notebook. The fourth and fifth nodes, ranked 4 and 5, are relevant and correctly define a Jupyter Notebook, but their lower rankings result in a lower precision score.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output directly and accurately describe the functionality of a Jupyter Notebook, aligning perfectly with the nodes in the retrieval context.",
+          "error": null,
+          "judge_ms": 19266.093999962322
+        },
+        {
+          "question_id": "train_17",
+          "contextual_precision": 0.0,
+          "contextual_recall": 0.0,
+          "precision_reason": "The score is 0.00 because all nodes (1-5) are marked as 'no', and none of them provide a definition of an algorithm, which is directly relevant to the input. Each 'no' verdict is ranked higher than the expected relevant nodes, leading to a score of 0.00.",
+          "recall_reason": "The score is 0.00 because the sentence in the expected output about algorithms and data analysis is not found in any of the retrieval context nodes.",
+          "error": null,
+          "judge_ms": 17376.654000021517
+        },
+        {
+          "question_id": "train_18",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant nodes, with the first three nodes providing direct and consistent information about resource groups in IAM, while the last two nodes, though related, do not directly address the concept.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are directly supported by the node(s) in retrieval context, emphasizing the use of resource groups for organizing IAM-managed services and the necessity of assigning service instances to resource groups.",
+          "error": null,
+          "judge_ms": 21712.541299988516
+        },
+        {
+          "question_id": "train_19",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first two nodes are ranked correctly as 'yes', directly providing the specific algorithms (SVM, CNN, and transformer-based) that can be used to train a custom classification model. The subsequent nodes, ranked as 'no', do not contain this relevant information, hence they are appropriately ranked lower.",
+          "recall_reason": "The score is 1.00 because the expected output clearly and concisely lists three distinct families of classification algorithms, which directly matches the information provided in the node in the retrieval context.",
+          "error": null,
+          "judge_ms": 17585.79009992536
+        },
+        {
+          "question_id": "train_20",
+          "contextual_precision": 0.8333333333333333,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.83 because the first and third nodes, which are relevant (rank 1 and rank 3), are ranked higher than the irrelevant nodes (rank 2, 4, and 5). However, the fourth node, which is ranked 4th, is still relevant but ranked lower than an irrelevant node (rank 5), slightly lowering the score.",
+          "recall_reason": "The score is 1.00 because the expected output directly matches the definition provided by the 3rd node in the retrieval context without any discrepancies.",
+          "error": null,
+          "judge_ms": 18647.6118999999
+        }
+      ]
+    },
+    "hybrid_rrf_rerank_filter": {
+      "sample_size": 20,
+      "valid_precision_count": 20,
+      "valid_recall_count": 20,
+      "error_count": 0,
+      "mean_contextual_precision": 0.9279861111111112,
+      "mean_contextual_recall": 1.0,
+      "per_query": [
+        {
+          "question_id": "train_1",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant nodes, with the first two nodes correctly identified as 'yes' and providing specific information about IBM's foundation models, while the subsequent nodes are correctly marked as 'no' and do not provide the required information.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are accurately and completely matched to the node in the retrieval context, with no unsupportive reasons present.",
+          "error": null,
+          "judge_ms": 19742.438100045547
+        },
+        {
+          "question_id": "train_2",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (rank 1) are ranked higher than the irrelevant nodes (ranks 2-5), with the first node directly addressing the removal of harmful content through AI guardrails.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the functionality described in the 2nd node of the retrieval context, ensuring all harmful content is removed when AI guardrails are enabled.",
+          "error": null,
+          "judge_ms": 19161.87099996023
+        },
+        {
+          "question_id": "train_3",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant node, with the first five nodes providing direct and relevant information about when to tune a foundation model, which aligns perfectly with the input.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are directly and clearly attributed to the single node in retrieval context, providing a comprehensive list of reasons to tune a foundation model.",
+          "error": null,
+          "judge_ms": 23284.06149998773
+        },
+        {
+          "question_id": "train_4",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node is ranked correctly as 'yes', providing the exact techniques for excluding personal information. The subsequent nodes, ranked as 'no', discuss related but irrelevant concerns, which is why they are ranked lower.",
+          "recall_reason": "The score is 1.00 because the expected output is fully aligned with the 1st node in the retrieval context, providing clear instructions on how to exclude personal information.",
+          "error": null,
+          "judge_ms": 16321.187200024724
+        },
+        {
+          "question_id": "train_5",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 4) are ranked higher than the irrelevant nodes (nodes 3 and 5), with the first two documents directly addressing the functionalities of the autoai-lib and autoai-ts-libs libraries, and the third document reiterating this information. The irrelevant nodes do not provide specific information about the libraries' functionalities.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are accurately and completely supported by the node(s) in retrieval context, with no unsupportive reasons present.",
+          "error": null,
+          "judge_ms": 28836.468899971806
+        },
+        {
+          "question_id": "train_6",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing clear and direct information about the steps for setting up the IBM watsonx platform.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are accurately and completely supported by the information in the node(s) in retrieval context, with no unsupportive reasons present.",
+          "error": null,
+          "judge_ms": 25861.028900020756
+        },
+        {
+          "question_id": "train_7",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes are ranked correctly and there are no irrelevant nodes ranked higher. All nodes provide accurate and relevant information about fine-tuning and prompt-tuning, starting from the definitions and extending to their applications, which directly addresses the input.",
+          "recall_reason": "The score is 1.00 because the expected output clearly and accurately describes the differences between fine-tuning and prompt-tuning, aligning perfectly with the provided supportive reasons and accurately reflecting the context in the retrieval node.",
+          "error": null,
+          "judge_ms": 24968.99520000443
+        },
+        {
+          "question_id": "train_8",
+          "contextual_precision": 0.8055555555555555,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.81 because the first, third, and fourth nodes are ranked higher as they directly address the context-dependency of word-to-token mapping, while the second and fifth nodes, ranked lower, provide information that is less relevant to the input.",
+          "recall_reason": "The score is 1.00 because the expected output clearly explains the context-dependent nature of word-token mapping, which aligns perfectly with the node in the retrieval context.",
+          "error": null,
+          "judge_ms": 18378.492500050925
+        },
+        {
+          "question_id": "train_9",
+          "contextual_precision": 0.7000000000000001,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.70 because the first and last nodes are ranked higher as they directly address the types of joins, while the second and third nodes, ranked 2nd and 3rd, discuss related but not directly relevant topics, such as 'Merge by Order' and schema compatibility, which are ranked higher than they should be.",
+          "recall_reason": "The score is 1.00 because the expected output accurately describes the various join types available in Data Refinery and their purposes, which aligns perfectly with the information provided by the node(s) in retrieval context.",
+          "error": null,
+          "judge_ms": 18782.266999944113
+        },
+        {
+          "question_id": "train_10",
+          "contextual_precision": 0.75,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.75 because the first and fourth nodes, which are marked as 'yes', are ranked higher than the irrelevant nodes. The second, third, and fifth nodes, despite providing information about sample size, do not directly answer how to edit it, hence they are ranked lower.",
+          "recall_reason": "The score is 1.00 because the retrieval context accurately provides the exact steps to edit the sample size in Data Refinery, matching the instructions in sentence 1 of the expected output.",
+          "error": null,
+          "judge_ms": 25405.385199934244
+        },
+        {
+          "question_id": "train_11",
+          "contextual_precision": 0.5,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.50 because the first and third nodes are ranked higher than the fourth node, which should be lower. The second node, ranked third, is relevant but ranked lower than irrelevant nodes.",
+          "recall_reason": "The score is 1.00 because the expected output and the supportive reason perfectly align with the information required to create a Watson Query connection, with no unsupportive reasons present.",
+          "error": null,
+          "judge_ms": 16305.882800021209
+        },
+        {
+          "question_id": "train_12",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node directly provides the steps to mark a Jupyter notebook as trusted, while the subsequent nodes, ranked 2 to 5, are irrelevant and do not address the specific query. The contextual precision is high as relevant nodes are ranked higher than irrelevant ones.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the instructions provided in the node in the retrieval context, with no discrepancies or additional steps required.",
+          "error": null,
+          "judge_ms": 19303.316099918447
+        },
+        {
+          "question_id": "train_13",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node correctly explains the purpose of the Data Audit node, while the subsequent nodes are irrelevant and ranked lower, which aligns with the high precision score.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the description of the Data Audit node in the retrieval context, providing a clear and comprehensive overview of its functionality.",
+          "error": null,
+          "judge_ms": 20473.422100069
+        },
+        {
+          "question_id": "train_14",
+          "contextual_precision": 0.8875,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.89 because the first, second, and fourth nodes are ranked higher as they provide specific and relevant connection details, while the third node, ranked third, is deemed irrelevant as it does not offer any additional useful information. The fifth node, ranked fifth, is also relevant but slightly less detailed than the first and second nodes.",
+          "recall_reason": "The score is 1.00 because all the information provided in sentence 1 of the expected output is directly relevant and accurately describes the required details for connecting to Db2 Warehouse, aligning perfectly with the node in the retrieval context.",
+          "error": null,
+          "judge_ms": 23256.887400057167
+        },
+        {
+          "question_id": "train_15",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), accurately defining and explaining the concept of optimization as requested.",
+          "recall_reason": "The score is 1.00 because the expected output directly aligns with the definition of optimization provided in the 2nd node of the retrieval context, with no unsupportive reasons present.",
+          "error": null,
+          "judge_ms": 19468.181199976243
+        },
+        {
+          "question_id": "train_16",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 to 4) are ranked higher than the irrelevant node (node 5), which focuses on usage rather than defining a Jupyter Notebook. This ensures that the most relevant information is prioritized.",
+          "recall_reason": "The score is 1.00 because all the information in the expected output directly aligns with the node in the retrieval context, providing a comprehensive description of a Jupyter Notebook's functionality.",
+          "error": null,
+          "judge_ms": 23547.07920004148
+        },
+        {
+          "question_id": "train_17",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because the first node, ranked 1, correctly defines an algorithm, which is directly relevant to the input. The second node, ranked 2, is not relevant and should be ranked lower, but since it is the only 'no' verdict and there are no other nodes to compare, the score remains at 1.00.",
+          "recall_reason": "The score is 1.00 because the expected output sentence directly aligns with the node in the retrieval context, providing a clear and concise definition of an algorithm.",
+          "error": null,
+          "judge_ms": 11554.624899988994
+        },
+        {
+          "question_id": "train_18",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), with the first node providing a direct definition of resource groups, making it the most relevant.",
+          "recall_reason": "The score is 1.00 because all sentences in the expected output are clearly and directly related to the node in the retrieval context, providing comprehensive information about resource groups and their usage.",
+          "error": null,
+          "judge_ms": 23469.597300048918
+        },
+        {
+          "question_id": "train_19",
+          "contextual_precision": 1.0,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), accurately reflecting their relevance to the input.",
+          "recall_reason": "The score is 1.00 because the expected output clearly and concisely lists the three families of classification algorithms that are directly aligned with the node in the retrieval context.",
+          "error": null,
+          "judge_ms": 19296.674499986693
+        },
+        {
+          "question_id": "train_20",
+          "contextual_precision": 0.9166666666666666,
+          "contextual_recall": 1.0,
+          "precision_reason": "The score is 0.92 because the first, second, and fourth nodes are ranked higher and correctly identified as relevant, while the third and fifth nodes, which are irrelevant, are ranked lower. The score is not higher because the third and fifth nodes, though not providing a definition, still offer some context related to the confusion matrix, which slightly reduces the precision.",
+          "recall_reason": "The score is 1.00 because the sentence in the expected output is accurately reflected in the 2nd node of the retrieval context, providing a precise definition of a confusion matrix.",
+          "error": null,
+          "judge_ms": 19062.45760002639
+        }
+      ]
+    }
+  }
+}

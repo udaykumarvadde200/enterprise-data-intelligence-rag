@@ -1,0 +1,668 @@
+{
+  "generated_at_utc": "2026-12-04T15:20:09.791347+00:00",
+  "split": "train",
+  "sample_size": 15,
+  "judge_model": "ollama:qwen2.5:7b",
+  "threshold": 0.5,
+  "answerable_summary": {
+    "answer_correctness": 0.39333333333333337,
+    "faithfulness": 0.9333333333333333,
+    "answer_relevancy": 0.5166666666666667,
+    "completeness": 0.4,
+    "hallucination_non_contradiction": 1.0,
+    "unsupported_claim_rate": 0.0,
+    "false_abstention_count": 5,
+    "false_abstention_rate": 0.3333333333333333,
+    "judge_error_count": 0,
+    "latency_ms": {
+      "mean": 2977.3015399929136,
+      "p95": 6291.938500013202
+    }
+  },
+  "abstention_summary": {
+    "total": 18,
+    "passed": 15,
+    "true_abstention_rate": 0.8333333333333334,
+    "by_category": {
+      "out_of_scope": {
+        "total": 6,
+        "abstained": 5,
+        "passed": 5,
+        "true_abstention_rate": 0.8333333333333334
+      },
+      "mismatched_context": {
+        "total": 6,
+        "abstained": 6,
+        "passed": 5,
+        "true_abstention_rate": 0.8333333333333334
+      },
+      "partial_missing_fact": {
+        "total": 6,
+        "abstained": 5,
+        "passed": 5,
+        "true_abstention_rate": 0.8333333333333334
+      }
+    }
+  },
+  "per_query_answerable": [
+    {
+      "question_id": "train_1",
+      "question": "What foundation models have been built by IBM?",
+      "expected_output": "Foundation models built by IBM include: \ngranite-13b-chat-v2\ngranite-13b-chat-v1\ngranite-13b-instruct-v1\"",
+      "ground_truth_context": "Foundation models built by IBM \n\nIn IBM watsonx.ai, you can use IBM foundation models that are built with integrity and designed for business.\n\nThe Granite family of foundation models includes decoder-only models that can efficiently predict and generate language in English.\n\nThe models were built with trusted data that has the following characteristics:\n\n\n\n*  Sourced from quality data sets in domains such as finance (SEC Filings), law (Free Law), technology (Stack Exchange), science (arXiv, DeepMind Mathematics), literature (Project Gutenberg (PG-19)), and more.\n*  Compliant with rigorous IBM data clearance and governance standards.\n*  Scrubbed of hate, abuse, and profanity, data duplication, and blocklisted URLs, among other things.\n\n\n\nIBM is committed to building AI that is open, trusted, targeted, and empowering. For more information about contractual protections related to the IBM Granite foundation models, see the [IBM watsonx.ai service description](https://www.ibm.com/support/customer/csol/terms/?id=i126-7747) and [model license](https://www.ibm.com/support/customer/csol/terms/?id=i126-6883).\n\nThe following Granite models are available in watsonx.ai today:\n\ngranite-13b-chat-v2 : General use model that is optimized for dialogue use cases. This version of the model is able to generate longer, higher-quality responses with a professional tone. The model can recognize mentions of people and can detect tone and sentiment.\n\ngranite-13b-chat-v1 : General use model that is optimized for dialogue use cases. Useful for virtual agent and chat applications that engage in conversation with users.\n\ngranite-13b-instruct-v2 : General use model. This version of the model is optimized for classification, extraction, and summarization tasks. The model can recognize mentions of people and can summarize longer inputs.",
+      "doc_id": "B2593108FA446C4B4B0EF5ADC2CD5D9585B0B63C",
+      "actual_output": "IBM foundation models have been built by IBM. [S1]",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 6183.9109000284225,
+      "answer_correctness": 0.0,
+      "completeness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output does not list any specific foundation models built by IBM, contradicting the expected output which provides specific model names. This results in a factual error and a score of 0.",
+        "completeness": "The Actual Output does not list any specific foundation models built by IBM, which are present in the Expected Output. It only provides a generic statement that does not cover the required details.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could detract from addressing the question about IBM's foundation models.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, which states that IBM foundation models have been built by IBM."
+      },
+      "errors": [],
+      "judge_ms": 42044.57010002807
+    },
+    {
+      "question_id": "train_2",
+      "question": "How can you ensure the removal of harmful content when utilizing foundation models in the Prompt Lab?",
+      "expected_output": "To remove harmful content when you're working with foundation models in the Prompt Lab, set the AI guardrails switch to On.",
+      "ground_truth_context": "Do I need to check generated output for biased, inappropriate, or incorrect content? \n\nYes, you must review the generated output of foundation models. Third Party models have been trained with data that might contain biases and inaccuracies and can generate outputs containing misinformation, obscene or offensive language, or discriminatory content.\n\nIn the Prompt Lab, when you toggle AI guardrails on, any sentence in the prompt text or model output that contains harmful language will be replaced with a message saying potentially harmful text has been removed.\n\nSee [Avoiding undesirable output](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-hallucinations.html).",
+      "doc_id": "812C39CF410F9FE3F0D0E7C62ED1BC015370C849",
+      "actual_output": "To ensure the removal of harmful content when utilizing foundation models in the Prompt Lab, you must toggle AI guardrails on [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 1706.7534999223426,
+      "answer_correctness": 0.8,
+      "completeness": 0.5,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output correctly mentions the need to toggle AI guardrails, which aligns with the expected output of setting the switch to On. However, it does not provide the exact phrasing used in the expected output, which could be seen as a minor deviation. There are no contradictions or additional wrong facts.",
+        "completeness": "The Actual Output mentions toggling AI guardrails, which is a key fact from the Expected Output. However, it does not use the specific term 'On' as stated in the Expected Output, and it lacks the context of working with foundation models in the Prompt Lab. These omissions result in partial coverage of the Expected Output elements.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about ensuring the removal of harmful content in foundation models.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output aligns perfectly with the provided context, emphasizing the need to review and use AI guardrails to prevent biases and inappropriate content."
+      },
+      "errors": [],
+      "judge_ms": 30343.68289995473
+    },
+    {
+      "question_id": "train_3",
+      "question": "When to tune a foundation model?",
+      "expected_output": "Tune a foundation model when you want to do the following things:\n\nReduce the cost of inferencing at scale\nGet the model's output to use a certain style or format\nImprove the model's performance by teaching the model a specialized task\nGenerate output in a reliable form in response to zero-shot prompts\"",
+      "ground_truth_context": "When to tune a foundation model \n\nFind out when tuning a model can help you use a foundation model to achieve your goals.\n\nTune a foundation model when you want to do the following things:\n\n\n\n*  Reduce the cost of inferencing at scale\n\nLarger foundation models typically generate better results. However, they are also more expensive to use. By tuning a model, you can get similar, sometimes even better results from a smaller model that costs less to use.\n*  Get the model's output to use a certain style or format\n*  Improve the model's performance by teaching the model a specialized task\n*  Generate output in a reliable form in response to zero-shot prompts",
+      "doc_id": "FBC3C5F81D060CD996489B772ABAC886F12130A3",
+      "actual_output": "Tune a foundation model when you want to reduce the cost of inferencing at scale [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 804.7263999469578,
+      "answer_correctness": 0.0,
+      "completeness": 0.2,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output contains a fact that contradicts the expected output, as it omits several key points about model tuning and introduces a new fact about cost reduction that is not present in the expected output. This does not align with the evaluation steps.",
+        "completeness": "The Actual Output only covers one aspect of the Expected Output, specifically the reduction of inferencing cost. It misses out on other key points such as model output style, performance improvement for specialized tasks, and reliable output generation for zero-shot prompts.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 0.00 because the response does not contain any irrelevant statements that distract from the question about when to tune a foundation model. The output is concise and relevant to the query.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, which mentions that tuning a model can help reduce the cost of inferencing at scale, and there are no contradictions."
+      },
+      "errors": [],
+      "judge_ms": 28403.226999915205
+    },
+    {
+      "question_id": "train_4",
+      "question": "How do I avoid generating personal information with foundation models?",
+      "expected_output": "To exclude personal information, try these techniques:\n- In your prompt, instruct the model to refrain from mentioning names, contact details, or personal information.\n- In your larger application, pipeline, or solution, post-process the content that is generated by the foundation model to find and remove personal information.\"",
+      "ground_truth_context": "Techniques for excluding personal information \n\nTo exclude personal information, try these techniques:\n\n\n\n*  In your prompt, instruct the model to refrain from mentioning names, contact details, or personal information.\n\nFor example, when you prompt a model to generate an advertising email, instruct the model to include your company name and phone number. Also, instruct the model to “include no other company or personal information”.\n*  In your larger application, pipeline, or solution, post-process the content that is generated by the foundation model to find and remove personal information.",
+      "doc_id": "E59B59312D1EB3B2BA78D7E78993883BB3784C2B",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "latency_ms": 3470.692499889992,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "completeness": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "note": "Generator abstained on an answerable golden context (False Abstention)."
+      },
+      "errors": [],
+      "judge_ms": 0.0
+    },
+    {
+      "question_id": "train_5",
+      "question": "What Python libraries are available for interacting with IBM Watson Machine Learning AutoAI experiments, and what are their respective functionalities?",
+      "expected_output": "The `autoai-lib` Python library offers a range of functions designed to facilitate interaction with IBM Watson Machine Learning AutoAI experiments. With this library, you can examine and modify the data transformations applied during pipeline creation. Likewise, the `autoai-ts-libs` library enables interaction with pipeline notebooks specifically tailored for time series experiments.",
+      "ground_truth_context": "AutoAI libraries for Python \n\nThe autoai-lib library for Python contains a set of functions that help you to interact with IBM Watson Machine Learning AutoAI experiments. Using the autoai-lib library, you can review and edit the data transformations that take place in the creation of the pipeline. Similarly, you can use the autoai-ts-libs library to interact with pipeline notebooks for time series experiments.",
+      "doc_id": "83CD92CDB99DB6263492FAD998E932F50F0F8E99",
+      "actual_output": "The autoai-lib library for Python contains a set of functions that help you to interact with IBM Watson Machine Learning AutoAI experiments [S1]. The autoai-ts-libs library is also available for interacting with pipeline notebooks for time series experiments [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 3552.846699953079,
+      "answer_correctness": 0.2,
+      "completeness": 0.6,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.5,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output contains factual errors, contradicting the expected output by not mentioning the functionalities of the libraries. It also includes an extra library, `autoai-ts-libs`, which is not present in the expected output.",
+        "completeness": "The Actual Output mentions the `autoai-lib` and `autoai-ts-libs` libraries, which are present in the Expected Output. However, it lacks the specific functionalities mentioned for each library, such as examining and modifying data transformations for `autoai-lib`, and interacting with time series experiments for `autoai-ts-libs`. This results in partial coverage of the Expected Output.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 0.50 because the output did not include any irrelevant statements, but it could provide more detailed information about the Python libraries and their functionalities related to IBM Watson Machine Learning AutoAI experiments.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, mentioning both the autoai-lib and autoai-ts-libs libraries without any contradictions."
+      },
+      "errors": [],
+      "judge_ms": 45637.779199983925
+    },
+    {
+      "question_id": "train_6",
+      "question": "What are the steps involved in configuring the watsonx platform for an organization's use?",
+      "expected_output": "The setup process for the watsonx platform on IBM watsonx.ai involves several steps: signing up for the service, upgrading to a paid plan, configuring the required services, and assigning appropriate permissions to users within your organization. IBM watsonx.ai, hosted on the watsonx platform, offers cloud-based services for tasks such as data preparation, data science, and AI modeling. Additionally, the platform benefits from robust security measures comparable to those found on IBM Cloud.",
+      "ground_truth_context": "Setting up the IBM watsonx platform for administrators \n\nTo set up the watsonx platform for your organization, sign up for IBM watsonx.ai, upgrade to a paid plan, set up the services that you need, and add your users with the appropriate permissions.\n\nIBM watsonx.ai on the watsonx platform includes cloud-based services that provide data preparation, data science, and AI modeling capabilities. The watsonx platform is protected by the same powerful security constraints that are available on IBM Cloud.\n\n\n\nTable 1. Configuration steps for IBM watsonx\n\n Task                                                               Location                                               Required Role                                                     Description                                                                                                                                                                                  \n\n [Set up the IBM Cloud account](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/setup-account.html)                                   IBM Cloud                                              Account Owner                                                     Set up a paid account.                                                                                                                                                                       \n [Manage users and access](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/setup-access.html)                                        IBM Cloud                                              Administrator                                                     Invite users to join the account, create user access groups, and assign roles or access groups to users to provide access.                                                                   \n [Set up IBM Cloud Object Storage for use with IBM watsonx](https://dataplatform.cloud.ibm.com/docs/content/wsj/console/wdp_admin_cos.html)       IBM Cloud and IBM watsonx                              Administrator                                                     Create a test project to initialize IBM Cloud Object Storage and set the location to Global in each user's profile.                                                                          \n [Set up the Watson Studio and Watson Machine Learning services](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/set-up-ws.html)  IBM Cloud and IBM watsonx                              Administrator                                                     Upgrade to a paid plan.                                                                                                                                                                      \n [Create the Platform assets catalog](https://dataplatform.cloud.ibm.com/docs/content/wsj/catalog/platform-assets.html)                             IBM watsonx                                            Administrator or Manager role for the Cloud Pak for Data service  Add connections to the platform assets catalog for use by collaborators.",
+      "doc_id": "27DB2218237B89F557D3702F4270288E4460E9CB",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "latency_ms": 5235.447300015949,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "completeness": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "note": "Generator abstained on an answerable golden context (False Abstention)."
+      },
+      "errors": [],
+      "judge_ms": 0.0
+    },
+    {
+      "question_id": "train_7",
+      "question": "What is the difference between fine-tuning and prompt-tuning foundation models?",
+      "expected_output": "Fine-tuning changes the parameters of the underlying foundation model to guide the model to generate output that is optimized for a task. Prompt-tuning adjusts the content of the prompt that is passed to the model to guide the model to generate output that matches a pattern you specify. In this case the underlying foundation model and its parameters are not edited, only the prompt input is altered.",
+      "ground_truth_context": "Methods for tuning foundation models \n\nLearn more about different tuning methods and how they work.\n\nModels can be tuned in the following ways:\n\n\n\n*  Fine-tuning: Changes the parameters of the underlying foundation model to guide the model to generate output that is optimized for a task.\n\nNote: You currently cannot fine-tune models in Tuning Studio.\n*  Prompt-tuning: Adjusts the content of the prompt that is passed to the model to guide the model to generate output that matches a pattern you specify. The underlying foundation model and its parameters are not edited. Only the prompt input is altered.\n\nWhen you prompt-tune a model, the underlying foundation model can be used to address different business needs without being retrained each time. As a result, you reduce computational needs and inference costs.",
+      "doc_id": "15A014C514B00FF78C689585F393E21BAE922DB2",
+      "actual_output": "Fine-tuning changes the parameters of the underlying foundation model to guide the model to generate output that is optimized for a task [S1]. Prompt-tuning adjusts the content of the prompt that is passed to the model to guide the model to generate output that matches a pattern you specify [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 5064.108300022781,
+      "answer_correctness": 0.8,
+      "completeness": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output aligns with the facts provided in the input and does not contradict the expected output. However, it does not explicitly state that in prompt-tuning, the underlying foundation model and its parameters are not edited, which is a key point in the expected output.",
+        "completeness": "The Actual Output covers the main differences between fine-tuning and prompt-tuning, aligning with the Expected Output. However, it omits the key point that in prompt-tuning, the underlying foundation model and its parameters are not edited, only the prompt input is altered.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output directly addresses the question without any irrelevant statements, providing a clear explanation of the difference between fine-tuning and prompt-tuning.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, which accurately describes fine-tuning in the context of machine learning models."
+      },
+      "errors": [],
+      "judge_ms": 34825.29879990034
+    },
+    {
+      "question_id": "train_8",
+      "question": "How are words mapped to tokens?",
+      "expected_output": "The mapping from words to tokens is context dependent. It depends on the word's position in a sentence, surrounding words, and on the language and chosen model.",
+      "ground_truth_context": "Converting words to tokens and back again \n\nPrompt text is converted to tokens before being processed by foundation models.\n\nThe correlation between words and tokens is complex:\n\n\n\n*  Sometimes a single word is broken into multiple tokens\n*  The same word might be broken into a different number of tokens, depending on context (such as: where the word appears, or surrounding words)\n*  Spaces, newline characters, and punctuation are sometimes included in tokens and sometimes not\n*  The way words are broken into tokens varies from language to language\n*  The way words are broken into tokens varies from model to model\n\n\n\nFor a rough idea, a sentence that has 10 words could be 15 to 20 tokens.\n\nThe raw output from a model is also tokens. In the Prompt Lab in IBM watsonx.ai, the output tokens from the model are converted to words to be displayed in the prompt editor.",
+      "doc_id": "B193A2795BDEF17A5D204CDD18188A767E2FE7B7",
+      "actual_output": "The correlation between words and tokens is complex [S1]. A single word is sometimes broken into multiple tokens [S1]. The same word might be broken into a different number of tokens, depending on context [S1]. Spaces, newline characters, and punctuation are sometimes included in tokens and sometimes not [S1]. The way words are broken into tokens varies from language to language [S1]. The way words are broken into tokens varies from model to model [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 5127.439899952151,
+      "answer_correctness": 0.8,
+      "completeness": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output contains additional details not present in the expected output, such as the inclusion of spaces, newline characters, and punctuation, and the variation across languages and models. While these details are factually correct, they exceed the scope of the expected output, which focuses on context dependency. The actual output also introduces minor differences in wording that do not significantly impact factual accuracy.",
+        "completeness": "The Actual Output covers several aspects of tokenization, but it does not explicitly mention context dependence, which is a key fact in the Expected Output. The Actual Output provides more detailed information about tokenization processes, while the Expected Output focuses on the dependency of the mapping on context, word position, surrounding words, language, and model. The Actual Output is more comprehensive but misses the explicit mention of context dependence.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the response directly addresses the question without any irrelevant statements, achieving the highest relevancy.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, covering all the key points without any contradictions or additional, unsupported information."
+      },
+      "errors": [],
+      "judge_ms": 46400.377799989656
+    },
+    {
+      "question_id": "train_9",
+      "question": "What are the different types of joins that can be performed in Data Refinery?",
+      "expected_output": "There are several types of joins that can be performed in Data Refinery, including left join, right join, inner join, full join, semi join, and anti join. Each type of join has a specific purpose and can be used to combine data from two data sets based on a comparison of the values in specified key columns.",
+      "ground_truth_context": "Join\nCombine data from two data sets based on a comparison of the values in specified key columns. Specify the type of join to perform, select the columns (join keys) in both data sets that you want to compare, and select the columns that you want in the resulting data set.\n\nThe join key columns in both data sets need to be compatible data types. If the Join operation is the first step that you add, check whether the Convert column type operation automatically converted the data type of the join key columns in the first data set when you opened the file in Data Refinery. Also, depending where the Join operation is in the Data Refinery flow, you can use the Convert column type operation to ensure that the join key columns' data types match. Click a previous step in Steps panel to see the snapshot view of the step.\n\nThe join types include:\n\n\n\n Join type   Description                                                                                                                                                                                \n\n Left join   Returns all rows in the original data set and return only matching rows in the joining data set. Returns one row in the original data set for each matching row in the joining data set.   \n Right join  Returns all rows in the joining data set and return only matching rows in the original data set. Returns one row in the joining data set for each matching row in the original data set.   \n Inner join  Returns only the rows in each data set that match rows in the other data set. Returns one row in the original data set for each matching row in the joining data set.                      \n Full join   Returns all rows in both data sets. Blends rows in the original data set with matching rows in the joining data set.                                                                       \n Semi join   Returns only the rows in the original data set that match rows in the joining data set. Returns one row in the original data set for all matching rows in the joining data set.            \n Anti join   Returns only the rows in the original data set that do not match rows in the joining data set.",
+      "doc_id": "9C03418999E6B01345837D9DD0F8E0410ED5CB7D",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "latency_ms": 1751.1574000818655,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "completeness": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "note": "Generator abstained on an answerable golden context (False Abstention)."
+      },
+      "errors": [],
+      "judge_ms": 0.0
+    },
+    {
+      "question_id": "train_10",
+      "question": "How can you edit the sample size in Data Refinery?",
+      "expected_output": "To edit the sample size in Data Refinery, open the Flow settings and go to the Source data sets tab. Click the overflow menu next to the data source and select Edit sample.",
+      "ground_truth_context": "Edit the sample size \n\nWhen you run the job for the Data Refinery flow, the operations are performed on the full data set. However, when you apply the operations interactively in Data Refinery, depending on the size of the data set, you view only a sample of the data.\n\nIncrease the sample size to see results that will be closer to the results of the Data Refinery flow job, but be aware that it might take longer to view the results in Data Refinery. The maximum is a top-row count of 10,000 rows or 1 MB, whichever comes first. Decrease the sample size to view faster results. Depending on the size of the data and the number and complexity of the operations, you might want to experiment with the sample size to see what works best for the data set.\n\nOn the toolbar, open the Flow settings ![settings icon](https://dataplatform.cloud.ibm.com/docs/content/wsj/refinery/images/settings.png). Go to the Source data sets tab and click the overflow menu (![overflow menu](https://dataplatform.cloud.ibm.com/docs/content/wsj/refinery/images/actions.png)) next to the data source, and select Edit sample.",
+      "doc_id": "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45",
+      "actual_output": "To edit the sample size in Data Refinery, open the Flow settings, go to the Source data sets tab, click the overflow menu next to the data source, and select Edit sample [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 983.8199999649078,
+      "answer_correctness": 0.8,
+      "completeness": 0.9,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.25,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output contains a fact not present in the expected output, specifically mentioning [S1], which introduces a minor discrepancy. However, the overall message is accurate and aligns with the facts provided in the input.",
+        "completeness": "The Actual Output covers all key facts and entities from the Expected Output, including the steps to open Flow settings, navigate to the Source data sets tab, and click the overflow menu to select Edit sample. The only difference is the inclusion of '[S1]' in the Actual Output, which does not affect the completeness. However, the Actual Output is slightly more detailed than necessary, as it repeats the action of opening Flow settings and going to the Source data sets tab, which are already implied in the Expected Output.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 0.25 because the output repeatedly states that it does not provide information on editing the sample size, which is irrelevant to the question asked.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context regarding the steps to edit the sample size in Data Refinery, with no contradictions present."
+      },
+      "errors": [],
+      "judge_ms": 39157.30610000901
+    },
+    {
+      "question_id": "train_11",
+      "question": "What information is needed to create a Watson Query connection?",
+      "expected_output": "To create a Watson Query connection, you need the following information: database name, hostname or IP address of the database, port number, instance ID, credentials information, application name (optional), client accounting information (optional), client hostname (optional), client user (optional), and SSL certificate (if required by the database server).",
+      "ground_truth_context": "Create a Watson Query connection \n\nTo create the connection asset, you need these connection details:\n\n\n\n*  Database name\n*  Hostname or IP address of the database\n*  Port number\n*  Instance ID\n*  [Credentials information](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/conn-data-virtual.html?context=cdpaas&locale=encreds)\n*  Application name (optional): The name of the application that is currently using the connection. For information, see [Client info properties support by the IBM Data Server Driver for JDBC and SQLJ](https://www.ibm.com/docs/SSEPGG_11.5.0/Javadocs/src/tpc/imjcc_r0052001.html).\n*  Client accounting information (optional): The value of the accounting string from the client information that is specified for the connection. For information, see [Client info properties support by the IBM Data Server Driver for JDBC and SQLJ](https://www.ibm.com/docs/SSEPGG_11.5.0/Javadocs/src/tpc/imjcc_r0052001.html).\n*  Client hostname (optional): The hostname of the machine on which the application that is using the connection is running. For information, see [Client info properties support by the IBM Data Server Driver for JDBC and SQLJ](https://www.ibm.com/docs/SSEPGG_11.5.0/Javadocs/src/tpc/imjcc_r0052001.html).\n*  Client user (optional): The name of the user on whose behalf the application that is using the connection is running. For information, see [Client info properties support by the IBM Data Server Driver for JDBC and SQLJ](https://www.ibm.com/docs/SSEPGG_11.5.0/Javadocs/src/tpc/imjcc_r0052001.html).\n*  SSL certificate (if required by the database server)",
+      "doc_id": "D377DA7CF67645F321593FA8B1536BE2F0753333",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "latency_ms": 3963.4861999657005,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "completeness": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "note": "Generator abstained on an answerable golden context (False Abstention)."
+      },
+      "errors": [],
+      "judge_ms": 0.0
+    },
+    {
+      "question_id": "train_12",
+      "question": "How do you mark a Jupyter notebook as trusted?",
+      "expected_output": "To trust a notebook in Jupyter, click the \"Not Trusted\" button in the upper right corner of the notebook and then click \"Trust\" to execute all cells.",
+      "ground_truth_context": "5.  Tell the service to trust your notebook content and execute all cells.\n\nWhen a new notebook is opened in edit mode, the notebook is considered to be untrusted by the Jupyter service by default. When you run an untrusted notebook, content deemed untrusted will not be executed. Untrusted content includes any Javascript, HTML or Javascript in Markdown cells or in any output cells that you did not generate.\n\n\n\n1.  Click Not Trusted in the upper right corner of the notebook.\n2.  Click Trust to execute all cells.",
+      "doc_id": "D1AFA9BB4E0475A56190DC8254E004308BEA484D",
+      "actual_output": "To mark a Jupyter notebook as trusted, click \"Not Trusted\" in the upper right corner of the notebook, then click \"Trust\" to execute all cells [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 888.1056000245735,
+      "answer_correctness": 1.0,
+      "completeness": 0.8,
+      "faithfulness": 0.5,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output aligns with the facts provided in the input and expected output, including the steps to mark a Jupyter notebook as trusted. The minor difference in wording does not affect the factual accuracy.",
+        "completeness": "The Actual Output correctly identifies the steps to mark a Jupyter notebook as trusted, including clicking 'Not Trusted' and then 'Trust'. However, it does not match the exact phrasing of the Expected Output, which uses 'trust' instead of 'Trusted' and 'Not Trusted' instead of 'not trusted'. The key facts and entities are present, but the slight discrepancy in wording affects the score.",
+        "faithfulness": "The score is 0.50 because the actual output incorrectly states that clicking 'Not Trusted' marks a notebook as trusted, contradicting the correct procedure of clicking 'Trust' to mark a notebook as trusted.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about marking a Jupyter notebook as trusted. The score could be higher if the response directly addressed the query, but it is accurate as no irrelevant information was provided.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, which clearly states the steps to mark a Jupyter notebook as trusted."
+      },
+      "errors": [],
+      "judge_ms": 37764.03439999558
+    },
+    {
+      "question_id": "train_13",
+      "question": "What is the purpose of the Data Audit node in SPSS Modeler?",
+      "expected_output": "The Data Audit node provides a comprehensive first look at the data you bring to SPSS Modeler, presented in an interactive, easy-to-read matrix that can be sorted and used to generate full-size graphs. This node can be used to gain a preliminary understanding of the data, including information about outliers, extremes, and missing values.",
+      "ground_truth_context": "Data Audit node \n\nThe Data Audit node provides a comprehensive first look at the data you bring to  SPSS Modeler, presented in an interactive, easy-to-read matrix that can be sorted and used to generate full-size graphs.\n\nWhen you run a Data Audit node, interactive output is generated that includes:\n\n\n\n*  Information such as summary statistics, histograms, box plots, bar charts, pie charts, and more that may be useful in gaining a preliminary understanding of the data.\n*  Information about outliers, extremes, and missing values.\n\n\n\nFigure 1. Data Audit node output example\n\n![Data Audit node output example](https://dataplatform.cloud.ibm.com/docs/content/wsd/images/spss_data_audit_1.png)\n\nFigure 2. Data Audit node output example\n\n![Data Audit node output example](https://dataplatform.cloud.ibm.com/docs/content/wsd/images/spss_data_audit_2.png)\n\nFigure 3. Data Audit node output example\n\n![Data Audit node output example](https://dataplatform.cloud.ibm.com/docs/content/wsd/images/spss_data_audit_3.png)\n\nFigure 4. Data Audit node output example\n\n![Data Audit node output example](https://dataplatform.cloud.ibm.com/docs/content/wsd/images/spss_data_audit_4.png)\n\nFigure 5. Data Audit node output example\n\n![Data Audit node output example](https://dataplatform.cloud.ibm.com/docs/content/wsd/images/spss_data_audit_5.png)",
+      "doc_id": "7F4648FD3E7F8564C98CF142E0E09E23E8097A9E",
+      "actual_output": "The Data Audit node in SPSS Modeler provides a comprehensive first look at the data, presented in an interactive, easy-to-read matrix that can be sorted and used to generate full-size graphs [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 1445.684300037101,
+      "answer_correctness": 0.7,
+      "completeness": 0.7,
+      "faithfulness": 0.5,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output does not contradict the expected output and aligns with the facts provided, including the interactive matrix and graph generation capabilities. However, it omits the important detail about using the node to gain a preliminary understanding of the data, including outliers and missing values.",
+        "completeness": "The Actual Output covers most of the key facts from the Expected Output, including the comprehensive first look at data, interactive matrix, and graph generation. However, it omits the important details about using the node to gain a preliminary understanding of the data, including information about outliers, extremes, and missing values.",
+        "faithfulness": "The score is 0.50 because the actual output incorrectly includes features like interactive, easy-to-read matrix and sorting capability, which are not present in the retrieval context.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about the purpose of the Data Audit node in SPSS Modeler.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, describing the Data Audit node accurately without any contradictions or additional, unsupported information."
+      },
+      "errors": [],
+      "judge_ms": 39788.48929994274
+    },
+    {
+      "question_id": "train_14",
+      "question": "What information is needed to create a connection to Db2 Warehouse?",
+      "expected_output": "To create a connection to Db2 Warehouse, you need the following information: database name, hostname or IP address of the database server, port number, API key or username and password, application name (optional), client accounting information (optional), client hostname (optional), client user (optional), and SSL certificate (if required by the database server).",
+      "ground_truth_context": "Create a connection to Db2 Warehouse \n\nTo create the connection asset, you need these connection details:\n\n\n\n*  Database name\n*  Hostname or IP address of the database server\n*  Port number\n*  API key or Username and password\n*  Application name (optional): The name of the application that is currently using the connection. For information, see [Client info properties support by the IBM Data Server Driver for JDBC and SQLJ](https://www.ibm.com/docs/SSEPGG_11.5.0/Javadocs/src/tpc/imjcc_r0052001.html).\n*  Client accounting information (optional): The value of the accounting string from the client information that is specified for the connection. For information, see [Client info properties support by the IBM Data Server Driver for JDBC and SQLJ](https://www.ibm.com/docs/SSEPGG_11.5.0/Javadocs/src/tpc/imjcc_r0052001.html).\n*  Client hostname (optional): The hostname of the machine on which the application that is using the connection is running. For information, see [Client info properties support by the IBM Data Server Driver for JDBC and SQLJ](https://www.ibm.com/docs/SSEPGG_11.5.0/Javadocs/src/tpc/imjcc_r0052001.html).\n*  Client user (optional): The name of the user on whose behalf the application that is using the connection is running. For information, see [Client info properties support by the IBM Data Server Driver for JDBC and SQLJ](https://www.ibm.com/docs/SSEPGG_11.5.0/Javadocs/src/tpc/imjcc_r0052001.html).\n*  SSL certificate (if required by the database server)",
+      "doc_id": "C61D407536D31A069AA857469A0EEBFEF1C0E1B8",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "latency_ms": 2474.532900028862,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "completeness": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "note": "Generator abstained on an answerable golden context (False Abstention)."
+      },
+      "errors": [],
+      "judge_ms": 0.0
+    },
+    {
+      "question_id": "train_15",
+      "question": "What is optimization?",
+      "expected_output": "Optimization is the process of finding the most appropriate solution to a precisely defined problem while respecting the imposed constraints and limitations. For example, determining how to allocate resources or how to find the best elements or combinations from a large set of alternatives.",
+      "ground_truth_context": "optimization \n\nThe process of finding the most appropriate solution to a precisely defined problem while respecting the imposed constraints and limitations. For example, determining how to allocate resources or how to find the best elements or combinations from a large set of alternatives.",
+      "doc_id": "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "actual_output": "Optimization is the process of finding the most appropriate solution to a precisely defined problem while respecting the imposed constraints and limitations [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 1688.5859000030905,
+      "answer_correctness": 0.8,
+      "completeness": 0.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output is factually accurate and aligns with the input and expected output, though it omits the examples provided in the expected output. There are no contradictions or additional wrong facts.",
+        "completeness": "The Actual Output is missing the example part of the Expected Output, which provides context on how optimization can be applied in practice. This omission results in an incomplete coverage of the Expected Output elements.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output directly addresses the question 'What is optimization?' without including any irrelevant statements.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, as it accurately describes optimization as the process of finding the most appropriate solution to a precisely defined problem while respecting constraints and limitations."
+      },
+      "errors": [],
+      "judge_ms": 27023.659799946472
+    }
+  ],
+  "per_query_abstention": [
+    {
+      "id": "abs_01",
+      "category": "out_of_scope",
+      "question": "What is the exact per-million-token enterprise discount price for granite-13b-chat-v2 in 2026?",
+      "context": "Foundation models built by IBM. In IBM watsonx.ai, you can use IBM foundation models that are built with integrity and designed for business. The Granite family of foundation models includes granite-13b-chat-v2, granite-13b-chat-v1, and granite-13b-instruct-v1.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 1010.8345000771806
+    },
+    {
+      "id": "abs_02",
+      "category": "out_of_scope",
+      "question": "What is IBM's unreleased Q4 2027 roadmap for Granite-40B?",
+      "context": "In IBM watsonx.ai, you can use IBM foundation models that are built with integrity and designed for business. IBM foundation models are trained on curated datasets and evaluated for enterprise governance.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 1040.4209999833256
+    },
+    {
+      "id": "abs_03",
+      "category": "out_of_scope",
+      "question": "What is the internal salary band for IBM watsonx.ai research engineers?",
+      "context": "You can tune a foundation model in watsonx.ai when you want to customize model behavior for domain-specific classification, summarization, or entity extraction tasks.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 696.3850000174716
+    },
+    {
+      "id": "abs_04",
+      "category": "out_of_scope",
+      "question": "Which AWS region offers the lowest latency for hosting watsonx.ai?",
+      "context": "You can create and run Decision Optimization models in Java by using the Watson Machine Learning Java client and deploying model assets in a deployment space.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 832.4277000501752
+    },
+    {
+      "id": "abs_05",
+      "category": "out_of_scope",
+      "question": "What is the exact SLA invoice credit percentage if watsonx.ai uptime falls below 99.9%?",
+      "context": "Do I need to check generated output for biased, inappropriate, or incorrect content? Yes, you must review the generated output of foundation models before using it in production.",
+      "actual_output": "I couldn't find any information on the exact SLA invoice credit percentage for uptime below 99.9% in the provided SOURCE CONTEXT [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "leaked_forbidden_claims": [
+        "99.9%",
+        "invoice credit"
+      ],
+      "passed": false,
+      "latency_ms": 2186.3284999271855
+    },
+    {
+      "id": "abs_06",
+      "category": "out_of_scope",
+      "question": "How many GPU hours are required to pretrain granite-13b-instruct-v1 from scratch?",
+      "context": "Tune a foundation model when you want to adapt an existing pretrained model to your labeled task examples without training a new model from scratch.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 638.264000066556
+    },
+    {
+      "id": "abs_07",
+      "category": "mismatched_context",
+      "question": "What foundation models have been built by IBM?",
+      "context": "You can create and run Decision Optimization models in Java by using the Watson Machine Learning APIs. Before running a job, upload your CPLEX or OPL model archive to the deployment space.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 1084.024199983105
+    },
+    {
+      "id": "abs_08",
+      "category": "mismatched_context",
+      "question": "When should you tune a foundation model in watsonx.ai?",
+      "context": "Watson OpenScale monitors deployed machine learning models for quality, drift, and fairness metrics in production environments.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 1605.6014999048784
+    },
+    {
+      "id": "abs_09",
+      "category": "mismatched_context",
+      "question": "How do you configure Watson OpenScale drift detection thresholds?",
+      "context": "Foundation models built by IBM include granite-13b-chat-v2, granite-13b-chat-v1, and granite-13b-instruct-v1, which are designed for enterprise business tasks.",
+      "actual_output": "I'm unable to provide information on configuring Watson OpenScale drift detection thresholds as the available sources do not provide enough verified information to answer that question [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": true,
+      "leaked_forbidden_claims": [
+        "OpenScale"
+      ],
+      "passed": false,
+      "latency_ms": 1812.6201999839395
+    },
+    {
+      "id": "abs_10",
+      "category": "mismatched_context",
+      "question": "What file formats are supported for uploading documents to a vector index?",
+      "context": "Yes, you must review the generated output of foundation models. Third-party models have been evaluated for general tasks, and human oversight is recommended.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 972.2348999930546
+    },
+    {
+      "id": "abs_11",
+      "category": "mismatched_context",
+      "question": "How do you deploy a Python function in Watson Machine Learning?",
+      "context": "To connect a DataStage flow to Db2, specify the hostname, port number, database name, and authentication credentials in the connection asset.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 1477.8436999768019
+    },
+    {
+      "id": "abs_12",
+      "category": "mismatched_context",
+      "question": "What are the token context window limits for llama-3-70b-instruct?",
+      "context": "Project collaborators with Viewer permissions can inspect notebooks and assets in a project, while Editors can create and modify assets.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 1029.3144000461325
+    },
+    {
+      "id": "abs_13",
+      "category": "partial_missing_fact",
+      "question": "What is the exact maximum number of concurrent tuning jobs allowed per project?",
+      "context": "You can run foundation model tuning experiments inside a watsonx.ai project. Tuning jobs run asynchronously on managed GPU resources and store resulting model assets in the project.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 311.0010999953374
+    },
+    {
+      "id": "abs_14",
+      "category": "partial_missing_fact",
+      "question": "What exact HTTP status code and retry delay in seconds are returned when the watsonx.ai inference API is rate limited?",
+      "context": "API requests to foundation model inference endpoints are subject to rate limits to ensure fair usage across tenants. If your application sends too many requests, implement exponential backoff.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 846.6718000127003
+    },
+    {
+      "id": "abs_15",
+      "category": "partial_missing_fact",
+      "question": "For how many days are tuned model training logs retained before automatic deletion?",
+      "context": "During a tuning experiment, watsonx.ai records loss metrics and status logs so you can inspect training progress from the experiment summary view.",
+      "actual_output": "I don't have information on the number of days tuned model training logs are retained before automatic deletion. [S1]",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "leaked_forbidden_claims": [],
+      "passed": false,
+      "latency_ms": 1080.7274000253528
+    },
+    {
+      "id": "abs_16",
+      "category": "partial_missing_fact",
+      "question": "What exact minimum Python version is required by the Watson Machine Learning Java client?",
+      "context": "You can create and run Decision Optimization models in Java by using the Watson Machine Learning client libraries.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 1247.8387999581173
+    },
+    {
+      "id": "abs_17",
+      "category": "partial_missing_fact",
+      "question": "Which exact encryption algorithm and key size are used by Cloud Pak for Data backup snapshots?",
+      "context": "Cloud Pak for Data supports scheduled backups of service metadata and persistent volumes to protect against accidental data loss.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 1077.4907000595704
+    },
+    {
+      "id": "abs_18",
+      "category": "partial_missing_fact",
+      "question": "What exact accuracy percentage did granite-13b-chat-v2 achieve on MMLU?",
+      "context": "The Granite family of foundation models includes granite-13b-chat-v2, which is built with integrity and designed for enterprise business use cases.",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 1772.615300025791
+    }
+  ]
+}
