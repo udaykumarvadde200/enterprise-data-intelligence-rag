@@ -1371,7 +1371,10 @@ def run_holdout_comparison(
         else None
     )
 
-    with TemporaryDirectory(prefix="rag_holdout_") as temp_dir:
+    with TemporaryDirectory(
+        prefix="rag_holdout_",
+        ignore_cleanup_errors=True,
+    ) as temp_dir:
         vector_store = ChromaVectorStore(
             persist_directory=str(Path(temp_dir) / "chroma"),
             collection_name="eval_holdout_v2",
