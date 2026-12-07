@@ -255,48 +255,10 @@ def test_postgres_checkpointer_memory_fallback_and_sql_persistence():
     assert pg_tuple.pending_writes == [("task-1", "messages", ["hi"])]
 
 
-def test_password_hashing_and_supabase_google_oauth_flow(monkeypatch, tmp_path):
+def test_password_hashing_roundtrip():
     from app.auth.user_store import hash_password, verify_password
 
     pw_hash = hash_password("StrongPass123!")
     assert verify_password("StrongPass123!", pw_hash) is True
     assert verify_password("wrong-pass", pw_hash) is False
-
-    monkeypatch.setenv("AUTH_REQUIRED", "true")
-    monkeypatch.setenv("SUPABASE_URL", "https://demo-proj.supabase.co")
-    monkeypatch.setenv("SUPABASE_ANON_KEY", "anon-key-123")
-    monkeypatch.setenv("SUPABASE_DEFAULT_ROLE", "analyst")
-    monkeypatch.setenv("STREAMLIT_APP_URL", "http://127.0.0.1:8501")
-    monkeypatch.setattr(api_main, "DOCUMENTS_DIR", tmp_path)
-    (tmp_path / "ops_guide.txt").write_text("Ops", encoding="utf-8")
-
-    client = TestClient(api_main.app)
-
-    cfg = client.get("/auth/config").json()
-    assert cfg["supabase_enabled"] is True
-    assert "provider=google" in cfg["google_oauth_url"]
-    assert "https://demo-proj.supabase.co/auth/v1/authorize" in cfg["google_oauth_url"]
-
-    fake_sb_resp = MagicMock()
-    fake_sb_resp.status_code = 200
-    fake_sb_resp.json.return_value = {
-        "id": "uuid-123",
-        "email": "alice@gmail.com",
-        "app_metadata": {"role": "finance"},
-    }
-    with patch("app.auth.supabase_auth.requests.get", return_value=fake_sb_resp):
-        sess = client.post(
-            "/auth/supabase/session",
-            json={"access_token": "sb-google-oauth-token-xyz"},
-        )
-        assert sess.status_code == 200
-        assert sess.json()["user_id"] == "alice@gmail.com"
-        assert sess.json()["role"] == "finance"
-
-        docs = client.get(
-            "/documents",
-            headers={"Authorization": "Bearer sb-google-oauth-token-xyz"},
-        )
-        assert docs.status_code == 200
-        assert docs.json()["count"] == 1
 

@@ -17,18 +17,10 @@ load_dotenv(override=True)
 from app.auth.jwt_auth import (
     AuthenticatedUser,
     VALID_ROLES,
-    auth_required,
     create_access_token,
     get_current_user,
 )
 from app.auth.rbac import roles_for_document
-from app.auth.supabase_auth import (
-    build_google_oauth_url,
-    is_supabase_configured,
-    supabase_password_login,
-    supabase_password_signup,
-    verify_supabase_token,
-)
 from app.auth.user_store import UserStore
 from app.graph.workflow import EnterpriseWorkflow
 from app.ingestion.document_loader import DocumentLoader
@@ -108,15 +100,6 @@ class CreateUserRequest(BaseModel):
     role: str = Field(default="viewer", min_length=1, max_length=32)
 
 
-class SupabaseAuthRequest(BaseModel):
-    email: str = Field(min_length=3, max_length=256)
-    password: str = Field(min_length=6, max_length=256)
-
-
-class SupabaseSessionRequest(BaseModel):
-    access_token: str = Field(min_length=10, max_length=8192)
-
-
 def _supported_extensions_message() -> str:
     extensions = ", ".join(sorted(SUPPORTED_EXTENSIONS))
     return f"Supported file types: {extensions}."
@@ -126,66 +109,6 @@ def _supported_extensions_message() -> str:
 def health() -> dict[str, str]:
     """Check whether the API process is responding."""
     return {"status": "ok"}
-
-
-@app.get("/auth/config")
-def auth_config() -> dict[str, Any]:
-    """Expose non-secret auth capabilities for the frontend."""
-    sb_enabled = is_supabase_configured()
-    return {
-        "auth_required": auth_required(),
-        "supabase_enabled": sb_enabled,
-        "google_oauth_url": build_google_oauth_url() if sb_enabled else None,
-    }
-
-
-@app.post("/auth/supabase/login")
-def supabase_login(request: SupabaseAuthRequest) -> dict[str, str]:
-    """Sign in with email & password via Supabase Auth."""
-    if not is_supabase_configured():
-        raise HTTPException(
-            status_code=503,
-            detail="Supabase Auth is not configured on the server.",
-        )
-    try:
-        return supabase_password_login(request.email, request.password)
-    except ValueError as exc:
-        raise HTTPException(status_code=401, detail=str(exc)) from exc
-
-
-@app.post("/auth/supabase/signup")
-def supabase_signup(request: SupabaseAuthRequest) -> dict[str, Any]:
-    """Register with email & password via Supabase Auth."""
-    if not is_supabase_configured():
-        raise HTTPException(
-            status_code=503,
-            detail="Supabase Auth is not configured on the server.",
-        )
-    try:
-        return supabase_password_signup(request.email, request.password)
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-
-
-@app.post("/auth/supabase/session")
-def supabase_session(request: SupabaseSessionRequest) -> dict[str, str]:
-    """Verify a Supabase OAuth access token (e.g., Google/Gmail sign-in)."""
-    if not is_supabase_configured():
-        raise HTTPException(
-            status_code=503,
-            detail="Supabase Auth is not configured on the server.",
-        )
-    try:
-        sb_user = verify_supabase_token(request.access_token.strip())
-    except ValueError as exc:
-        raise HTTPException(status_code=401, detail=str(exc)) from exc
-
-    return {
-        "access_token": request.access_token.strip(),
-        "token_type": "bearer",
-        "user_id": sb_user.user_id,
-        "role": sb_user.role,
-    }
 
 
 @app.post("/auth/register")

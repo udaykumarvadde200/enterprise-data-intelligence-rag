@@ -161,22 +161,4 @@ def get_current_user(
     try:
         return verify_access_token(cleaned_token)
     except ValueError as exc:
-        from app.auth.supabase_auth import (
-            is_supabase_configured,
-            verify_supabase_token,
-        )
-
-        if is_supabase_configured():
-            try:
-                sb_user = verify_supabase_token(cleaned_token)
-                return AuthenticatedUser(
-                    user_id=sb_user.user_id,
-                    role=sb_user.role,
-                    authenticated=True,
-                )
-            except ValueError as sb_exc:
-                raise HTTPException(
-                    status_code=401,
-                    detail=str(sb_exc),
-                ) from sb_exc
         raise HTTPException(status_code=401, detail=str(exc)) from exc

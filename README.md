@@ -73,7 +73,7 @@ flowchart TD
 | Backend API | FastAPI (`0.143.0`), Uvicorn (`0.54.0`), Pydantic |
 | Frontend UI | Streamlit (`1.65.0`) |
 | Orchestration | LangGraph (`1.2.13`, `PostgresCheckpointSaver` + `MemorySaver` fallback), LangChain (`1.4.3`) |
-| Auth & Access Control | Stdlib HS256 JWT, `app_internal.users` (PBKDF2), Supabase Auth / Google OAuth, Document-level RBAC ACLs |
+| Auth & Access Control | Stdlib HS256 JWT, `app_internal.users` (PBKDF2), Document-level RBAC ACLs |
 | Local LLMs & Embeddings | Ollama (`llama3.2:3b` generation/verification/SQL, `nomic-embed-text` embeddings) |
 | Vector & Sparse Retrieval | ChromaDB (`1.5.9`), `rank-bm25` (`0.2.2`), `sentence-transformers` (`6.1.0`) |
 | Structured Database | PostgreSQL (tested on 18.4), `psycopg[binary]` (`3.3.6`), `psycopg-pool` (`3.3.3`) |
@@ -250,7 +250,6 @@ All required variables are documented in [.env.example](.env.example):
 | `ALLOW_WRITES` | Enable/disable chat purchase writes | `true` |
 | `API_BASE_URL` | FastAPI URL consumed by Streamlit | `http://127.0.0.1:8000` |
 | `AUTH_REQUIRED`, `JWT_SECRET` | Enforce Bearer JWT auth on `/ask` and `/documents*` | `false`, `<random-secret>` |
-| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Optional Supabase Auth + Google/Gmail OAuth | `https://<ref>.supabase.co` |
 | `AGENTIC_RAG_ENABLED`, `AGENTIC_RAG_MAX_RETRIES` | Bounded CRAG retrieve → grade → reformulate loop | `true`, `1` |
 
 ## 18. Running the Application
@@ -300,7 +299,7 @@ python -m evaluation.enterprise.agentic_ab
 
 ## 20. Known Limitations and Future Improvements
 
-- **Auth & RBAC configuration:** Authentication defaults to `AUTH_REQUIRED=false` for local demo ease; set `AUTH_REQUIRED=true` and `JWT_SECRET` (plus optional `SUPABASE_URL` / `SUPABASE_ANON_KEY` for Google OAuth) before exposing beyond `127.0.0.1`.
+- **Auth & RBAC configuration:** Authentication defaults to `AUTH_REQUIRED=false` for local demo ease; set `AUTH_REQUIRED=true` and `JWT_SECRET` before exposing beyond `127.0.0.1`.
 - **In-memory SQL write confirmation cache:** LangGraph graph state persists in PostgreSQL (`app_internal.langgraph_checkpoints`), while `pending_writes` and `SQLPipeline.conversation_state` remain in-process.
 - **Single-worker workflow lock:** `app/api/main.py` serializes `/ask` requests with `workflow_lock` to protect shared in-memory state.
 - **3B model & keyword-router bounds:** Small local 3B models (`llama3.2:3b`) can still occasionally fail both draft 1 and the guarded retry (failing closed to `ABSTENTION`), and `QueryRouter` remains rule-based.
