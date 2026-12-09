@@ -65,3 +65,5 @@ jsk
 project_completion_review.txt
 verifier_probe.py
 sql_safety_probe.py
+
+data/telemetry/
