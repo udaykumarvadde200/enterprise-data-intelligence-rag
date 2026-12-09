@@ -1,5 +1,6 @@
 import re
 
+from app.core.langsmith import traceable
 from app.db.connection import DatabaseConnection
 from app.db.schema import (
     DEFAULT_ALLOWED_SQL_SCHEMAS,
@@ -76,6 +77,7 @@ class SQLPipeline:
 
         return f"{original_question} (customer: {customer_name})"
 
+    @traceable(name="sql_pipeline.run", run_type="chain")
     def run(self, question: str):
 
         # Stores the exact customer ID when a clarification

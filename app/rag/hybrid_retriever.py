@@ -2,6 +2,7 @@ from typing import Protocol, runtime_checkable
 
 from langchain_core.documents import Document
 
+from app.core.langsmith import traceable
 from app.rag.bm25_retriever import BM25DocumentRetriever
 from app.rag.rrf import ReciprocalRankFusion
 
@@ -50,6 +51,7 @@ class HybridRetriever:
         self.dense_k = dense_k
         self.sparse_k = sparse_k
 
+    @traceable(name="hybrid_retriever.search", run_type="retriever")
     def search(self, query: str, top_k: int = 5) -> list[Document]:
         """Retrieve candidates from both systems and fuse their rankings."""
         if not query.strip():

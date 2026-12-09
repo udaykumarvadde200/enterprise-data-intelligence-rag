@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 
+from app.core.langsmith import DEFAULT_EVAL_PROJECT, configure_langsmith, traceable
 from app.rag.config import RetrievalConfig
 from evaluation.retriever.runner import (
     DEFAULT_IBM_REPORTS_DIR,
@@ -10,11 +11,13 @@ from evaluation.retriever.runner import (
 )
 
 
+@traceable(name="evaluation.experiments.candidate_k_ab", run_type="chain")
 def run_candidate_k_ab_experiment(
     split: str = "train",
     output_dir: str | Path = DEFAULT_IBM_REPORTS_DIR,
 ) -> dict:
     """Compare Baseline (k=10) vs Candidate (k=20) on IBM watsonxDocsQA."""
+    configure_langsmith(default_project=DEFAULT_EVAL_PROJECT, load_env=True)
     baseline_cfg = RetrievalConfig(
         persist_directory="evaluation/chroma_db_benchmark",
         collection_name="ibm_watsonx_docsqa_v1",

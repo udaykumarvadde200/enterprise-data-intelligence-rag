@@ -3,6 +3,7 @@ from typing import Protocol, runtime_checkable
 from langchain_core.documents import Document
 
 from app.auth.rbac import filter_authorized_documents
+from app.core.langsmith import traceable
 from app.rag.context_filter import ContextFilter
 from app.rag.hybrid_retriever import HybridRetriever
 from app.rag.multi_query_generator import MultiQueryGenerator
@@ -70,6 +71,7 @@ class RetrievalPipeline:
             unique.append(document)
         return unique
 
+    @traceable(name="retrieval_pipeline.search", run_type="retriever")
     def search(
         self,
         query: str,

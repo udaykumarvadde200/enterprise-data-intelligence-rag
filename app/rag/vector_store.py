@@ -7,6 +7,8 @@ from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_ollama import OllamaEmbeddings
 
+from app.core.langsmith import traceable
+
 
 class ChromaVectorStore:
     """Persistent vector storage for document chunks."""
@@ -373,6 +375,7 @@ class ChromaVectorStore:
             "deleted": len(deleted_sources),
         }
 
+    @traceable(name="chroma_vector_store.search", run_type="retriever")
     def search(
         self,
         query: str,

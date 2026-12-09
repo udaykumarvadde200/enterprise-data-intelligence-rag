@@ -6,6 +6,7 @@ from typing import Any
 
 from langchain_core.documents import Document
 
+from app.core.langsmith import traceable
 from app.llm.ollama_client import OllamaClient
 from app.rag.answer_generator import AnswerResult
 from app.rag.rag_service import RAGService
@@ -55,6 +56,7 @@ class RetrievalGrader:
     def __init__(self, llm: OllamaClient | None = None) -> None:
         self.llm = llm or OllamaClient(response_format="json")
 
+    @traceable(name="retrieval_grader.grade", run_type="chain")
     def grade(
         self,
         query: str,
@@ -96,6 +98,7 @@ class QueryReformulator:
     def __init__(self, llm: OllamaClient | None = None) -> None:
         self.llm = llm or OllamaClient()
 
+    @traceable(name="query_reformulator.reformulate", run_type="chain")
     def reformulate(
         self,
         original_query: str,
@@ -160,6 +163,7 @@ class AgenticRAGService:
             return pipeline.search(query)
         return pipeline.search(query, user_role=user_role)
 
+    @traceable(name="agentic_rag.ask", run_type="chain")
     def ask(
         self,
         query: str,

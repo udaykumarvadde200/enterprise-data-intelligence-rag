@@ -16,6 +16,7 @@ from deepeval.metrics import (
 )
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 
+from app.core.langsmith import DEFAULT_EVAL_PROJECT, configure_langsmith, traceable
 from app.rag.answer_generator import GroundedAnswerGenerator
 from app.rag.bm25_retriever import BM25DocumentRetriever
 from app.rag.config import RetrievalConfig
@@ -111,6 +112,7 @@ def compute_citation_metrics(
     }
 
 
+@traceable(name="evaluation.e2e.collect", run_type="chain")
 def collect_e2e_outputs(
     split: str = "train",
     limit: int | None = 15,
@@ -245,6 +247,7 @@ def collect_e2e_outputs(
     return payload
 
 
+@traceable(name="evaluation.e2e.score", run_type="chain")
 def score_e2e_outputs(
     outputs_payload: dict[str, Any],
     judge_model: str = "qwen2.5:7b",
@@ -510,6 +513,7 @@ def render_e2e_markdown(report: dict[str, Any]) -> str:
 
 
 def main() -> None:
+    configure_langsmith(default_project=DEFAULT_EVAL_PROJECT, load_env=True)
     parser = argparse.ArgumentParser(
         description="Run End-to-End RAG evaluation on IBM watsonxDocsQA."
     )

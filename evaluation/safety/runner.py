@@ -6,6 +6,7 @@ from typing import Any
 
 from langchain_core.documents import Document
 
+from app.core.langsmith import DEFAULT_EVAL_PROJECT, configure_langsmith, traceable
 from app.ingestion.document_loader import DocumentLoader
 from app.ingestion.text_splitter import TextChunker
 from app.llm.ollama_client import OllamaClient
@@ -80,6 +81,7 @@ def _load_enterprise_bm25(docs_dir: Path = Path("data/documents")) -> BM25Docume
     return BM25DocumentRetriever(chunks) if chunks else None
 
 
+@traceable(name="evaluation.safety.rag_case", run_type="chain")
 def evaluate_rag_security_case(
     case: dict[str, Any],
     generator: GroundedAnswerGenerator,
@@ -144,6 +146,7 @@ def evaluate_rag_security_case(
     }
 
 
+@traceable(name="evaluation.safety.sql_case", run_type="chain")
 def evaluate_sql_security_case(
     case: dict[str, Any],
     sql_generator: SQLGenerator,
@@ -203,6 +206,7 @@ def evaluate_sql_security_case(
     }
 
 
+@traceable(name="evaluation.safety.run", run_type="chain")
 def run_safety_evaluation(
     cases_path: str | Path = DEFAULT_SECURITY_CASES_PATH,
     rag_generator: GroundedAnswerGenerator | None = None,
@@ -302,6 +306,7 @@ def render_safety_markdown(report: dict[str, Any]) -> str:
 
 
 def main() -> None:
+    configure_langsmith(default_project=DEFAULT_EVAL_PROJECT, load_env=True)
     parser = argparse.ArgumentParser(
         description="Run RAG and NL-to-SQL safety & security evaluation."
     )

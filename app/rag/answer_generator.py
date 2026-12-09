@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 
 from langchain_core.documents import Document
 
+from app.core.langsmith import traceable
 from app.llm.ollama_client import OllamaClient
 
 
@@ -445,6 +446,7 @@ class GroundedAnswerGenerator:
             updated.append(line)
         return "\n".join(updated)
 
+    @traceable(name="answer_generator.generate", run_type="chain")
     def generate(
         self,
         query: str,

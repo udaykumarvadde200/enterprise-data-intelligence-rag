@@ -135,6 +135,10 @@ python -m app.evaluation.retrieval_benchmark --mode live --holdout-compare
 
 The full 4-pillar IBM watsonxDocsQA and safety evaluation commands are in [docs/evaluation.md](docs/evaluation.md).
 
+## Observability (optional)
+
+LangSmith tracing is **off by default** (`LANGSMITH_TRACING=false`), so no external calls are made during normal local or offline runs. To enable tracing, set `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, and `LANGSMITH_PROJECT` in `.env` (see `.env.example`). When enabled, prompts, retrieved text, and answers are sent to LangSmith's cloud. Local PII, latency, and safety metrics are also available at `GET /observability/metrics` and in the Streamlit **Observability Dashboard** view.
+
 ## Known limitations
 
 - **False abstentions (33% on held-out questions).** The fail-closed verifier, running on a 3B model, sometimes rejects correct answers. Fixing this and re-measuring is the top priority.

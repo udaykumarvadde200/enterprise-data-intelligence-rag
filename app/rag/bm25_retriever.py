@@ -3,6 +3,8 @@ import re
 from langchain_core.documents import Document
 from rank_bm25 import BM25Okapi
 
+from app.core.langsmith import traceable
+
 
 class BM25DocumentRetriever:
     """Keyword-based retrieval over document chunks using BM25."""
@@ -30,6 +32,7 @@ class BM25DocumentRetriever:
         """Normalize text into lowercase word tokens."""
         return re.findall(r"\w+", text.casefold())
 
+    @traceable(name="bm25_retriever.search", run_type="retriever")
     def search(self, query: str, k: int = 4) -> list[Document]:
         """Return the top-k documents matching the query keywords."""
         if not query.strip():

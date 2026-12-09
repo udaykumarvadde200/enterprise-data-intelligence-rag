@@ -5,6 +5,7 @@ from pathlib import Path
 import time
 from typing import Any
 
+from app.core.langsmith import DEFAULT_EVAL_PROJECT, configure_langsmith, traceable
 from app.graph.workflow import EnterpriseWorkflow
 from app.rag.agentic_rag import AgenticRAGService
 
@@ -69,6 +70,7 @@ def _run_mode(
     }
 
 
+@traceable(name="evaluation.enterprise.agentic_ab", run_type="chain")
 def run_agentic_ab(
     dataset_path: Path = DEFAULT_DATASET_PATH,
     reports_dir: Path = DEFAULT_REPORTS_DIR,
@@ -110,6 +112,7 @@ def run_agentic_ab(
 
 
 def main() -> None:
+    configure_langsmith(default_project=DEFAULT_EVAL_PROJECT, load_env=True)
     parser = argparse.ArgumentParser(description="Run Agentic RAG A/B evaluation.")
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET_PATH)
     parser.add_argument("--reports-dir", type=Path, default=DEFAULT_REPORTS_DIR)

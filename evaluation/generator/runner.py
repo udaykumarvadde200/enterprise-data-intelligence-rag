@@ -15,6 +15,7 @@ from deepeval.metrics import (
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 from langchain_core.documents import Document
 
+from app.core.langsmith import DEFAULT_EVAL_PROJECT, configure_langsmith, traceable
 from app.rag.answer_generator import GroundedAnswerGenerator
 from evaluation.datasets.ibm_loader import DEFAULT_IBM_DATASET_DIR, load_ibm_split
 from evaluation.judges.ollama_judge import LocalOllamaJudge
@@ -60,6 +61,7 @@ def load_abstention_cases(
     return data
 
 
+@traceable(name="evaluation.generator.collect", run_type="chain")
 def generate_isolated_outputs(
     split: str = "train",
     limit: int | None = 15,
@@ -165,6 +167,7 @@ def generate_isolated_outputs(
     return payload
 
 
+@traceable(name="evaluation.generator.score", run_type="chain")
 def score_generator_outputs(
     outputs_payload: dict[str, Any],
     judge_model: str = "qwen2.5:7b",
@@ -512,6 +515,7 @@ def render_calibration_sheet(report: dict[str, Any]) -> str:
 
 
 def main() -> None:
+    configure_langsmith(default_project=DEFAULT_EVAL_PROJECT, load_env=True)
     parser = argparse.ArgumentParser(
         description="Run isolated generator evaluation on golden contexts + abstention cases."
     )

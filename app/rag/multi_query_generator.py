@@ -1,5 +1,6 @@
 import re
 
+from app.core.langsmith import traceable
 from app.llm.ollama_client import OllamaClient
 
 
@@ -19,6 +20,7 @@ class MultiQueryGenerator:
         self.llm_client = llm_client or OllamaClient()
         self.max_alternatives = max_alternatives
 
+    @traceable(name="multi_query_generator.generate", run_type="chain")
     def generate(self, question: str) -> list[str]:
         """Return the original query plus distinct alternative queries."""
         question = question.strip()

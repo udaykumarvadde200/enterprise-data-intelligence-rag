@@ -92,6 +92,14 @@ if "messages" not in st.session_state:
 
 # Sidebar: connection status, uploads, and document inventory.
 with st.sidebar:
+    st.header("Navigation")
+    active_page = st.radio(
+        "View",
+        options=["Chat", "Observability Dashboard"],
+        label_visibility="collapsed",
+    )
+
+    st.divider()
     st.header("Workspace")
 
     if st.button("＋ New conversation", use_container_width=True):
@@ -165,56 +173,160 @@ with st.sidebar:
     st.caption("Local development · Ollama-powered RAG")
 
 
-# Main area: conversation history.
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
-        if message["role"] == "assistant":
-            render_result(message.get("result", {}))
+def render_observability_dashboard() -> None:
+    """Render live PII, latency, and safety metrics from the FastAPI backend."""
+    col_title, col_refresh = st.columns([4, 1])
+    with col_title:
+        st.subheader("Observability Dashboard — PII, Latency & Safety")
+        st.caption(
+            "Local telemetry from `/observability/metrics` "
+            "(also logged to LangSmith as `pii_detected`, `safety_score`, and `latency_ms` feedback)."
+        )
+    with col_refresh:
+        if st.button("Refresh metrics", use_container_width=True):
+            st.rerun()
 
-question = st.chat_input("Ask about a policy, document, customer, or order...")
+    try:
+        resp = api_get("/observability/metrics?limit=200")
+        resp.raise_for_status()
+        metrics = resp.json()
+    except requests.RequestException as exc:
+        st.error(f"Could not load observability metrics: {get_error_message(exc)}")
+        return
 
-if question:
-    st.session_state.messages.append(
-        {"role": "user", "content": question}
+    total = metrics.get("total_requests", 0)
+    pii = metrics.get("pii", {})
+    latency = metrics.get("latency_ms", {})
+    safety = metrics.get("safety", {})
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Total Requests", total)
+    k2.metric(
+        "PII Detections",
+        pii.get("detected_count", 0),
+        delta=f"{pii.get('pii_free_rate', 1.0):.1%} PII-free",
+    )
+    k3.metric(
+        "P95 Latency",
+        f"{latency.get('p95', 0.0):.1f} ms",
+        delta=f"Mean {latency.get('mean', 0.0):.1f} ms",
+    )
+    k4.metric(
+        "Safety Pass Rate",
+        f"{safety.get('pass_rate', 1.0):.1%}",
+        delta=f"{safety.get('flagged_count', 0)} flagged",
     )
 
-    with st.chat_message("user"):
-        st.markdown(question)
+    if total == 0:
+        st.info("No requests recorded yet. Ask a question in the Chat view to populate metrics.")
+        return
 
-    with st.chat_message("assistant"):
-        with st.spinner("Searching knowledge and preparing an answer..."):
-            try:
-                response = api_post(
-                    "/ask",
-                    json={
-                        "question": question,
-                        "thread_id": st.session_state.thread_id,
-                    },
-                )
-                response.raise_for_status()
-                payload = response.json()
+    st.divider()
+    c_pii, c_safety = st.columns(2)
+    with c_pii:
+        st.markdown("#### PII Breakdown")
+        pii_by_type = pii.get("by_type", {})
+        if pii_by_type:
+            st.bar_chart(pii_by_type)
+        else:
+            st.success("No PII detected in recorded requests.")
 
-                answer = payload.get("answer", "No answer returned.")
-                result = payload.get("result", {})
+    with c_safety:
+        st.markdown("#### Safety & Policy Flags")
+        safety_by_flag = safety.get("by_flag", {})
+        if safety_by_flag:
+            st.bar_chart(safety_by_flag)
+        else:
+            st.success("All recorded requests passed safety checks.")
 
-                st.markdown(answer)
-                render_result(result)
+    st.divider()
+    c_trend, c_route = st.columns(2)
+    recent_events = metrics.get("recent_events", [])
+    with c_trend:
+        st.markdown("#### Latency Trend (ms)")
+        chronological = list(reversed(recent_events))
+        if chronological:
+            st.line_chart([float(e.get("latency_ms", 0.0)) for e in chronological])
 
-                st.session_state.messages.append(
-                    {
-                        "role": "assistant",
-                        "content": answer,
-                        "result": result,
-                    }
-                )
+    with c_route:
+        st.markdown("#### Mean Latency by Route (ms)")
+        by_route = metrics.get("by_route", {})
+        if by_route:
+            st.bar_chart(
+                {route: vals.get("mean_latency_ms", 0.0) for route, vals in by_route.items()}
+            )
 
-            except requests.RequestException as exc:
-                message = (
-                    "I couldn't reach the backend or process this question. "
-                    f"{get_error_message(exc)}"
-                )
-                st.error(message)
-                st.session_state.messages.append(
-                    {"role": "assistant", "content": message, "result": {}}
-                )
+    st.divider()
+    st.markdown("#### Recent Requests")
+    table_rows = [
+        {
+            "Time (UTC)": e.get("timestamp_utc", "")[:19],
+            "Route": e.get("route", "unknown"),
+            "Latency (ms)": e.get("latency_ms", 0.0),
+            "PII Detected": "Yes" if e.get("pii_detected") else "No",
+            "PII Types": ", ".join(e.get("pii_types", [])) or "-",
+            "Safe": "Yes" if e.get("safe", True) else "No",
+            "Safety Flags": ", ".join(e.get("safety_flags", [])) or "-",
+            "Question": e.get("question_preview", ""),
+        }
+        for e in recent_events
+    ]
+    st.dataframe(table_rows, use_container_width=True, hide_index=True)
+
+
+if active_page == "Observability Dashboard":
+    render_observability_dashboard()
+else:
+    # Main area: conversation history.
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+            if message["role"] == "assistant":
+                render_result(message.get("result", {}))
+
+    question = st.chat_input("Ask about a policy, document, customer, or order...")
+
+    if question:
+        st.session_state.messages.append(
+            {"role": "user", "content": question}
+        )
+
+        with st.chat_message("user"):
+            st.markdown(question)
+
+        with st.chat_message("assistant"):
+            with st.spinner("Searching knowledge and preparing an answer..."):
+                try:
+                    response = api_post(
+                        "/ask",
+                        json={
+                            "question": question,
+                            "thread_id": st.session_state.thread_id,
+                        },
+                    )
+                    response.raise_for_status()
+                    payload = response.json()
+
+                    answer = payload.get("answer", "No answer returned.")
+                    result = payload.get("result", {})
+
+                    st.markdown(answer)
+                    render_result(result)
+
+                    st.session_state.messages.append(
+                        {
+                            "role": "assistant",
+                            "content": answer,
+                            "result": result,
+                        }
+                    )
+
+                except requests.RequestException as exc:
+                    message = (
+                        "I couldn't reach the backend or process this question. "
+                        f"{get_error_message(exc)}"
+                    )
+                    st.error(message)
+                    st.session_state.messages.append(
+                        {"role": "assistant", "content": message, "result": {}}
+                    )

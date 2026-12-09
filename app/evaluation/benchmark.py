@@ -3,6 +3,7 @@ from pathlib import Path
 
 from langchain_core.documents import Document
 
+from app.core.langsmith import DEFAULT_EVAL_PROJECT, configure_langsmith, langsmith_run_context
 from app.evaluation.dataset import load_evaluation_cases
 from app.evaluation.runner import evaluate_retriever
 from app.rag.bm25_retriever import BM25DocumentRetriever
@@ -39,6 +40,7 @@ ALTERNATIVE_QUERIES = {
 
 
 def main() -> None:
+    configure_langsmith(default_project=DEFAULT_EVAL_PROJECT, load_env=True)
     with CORPUS_PATH.open("r", encoding="utf-8-sig") as file:
         corpus_data = json.load(file)
 

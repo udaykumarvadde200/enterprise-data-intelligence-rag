@@ -3,6 +3,8 @@ from numbers import Real
 
 from langchain_core.documents import Document
 
+from app.core.langsmith import traceable
+
 
 class ContextFilter:
     """Deduplicate and limit retrieved evidence before generation."""
@@ -44,6 +46,7 @@ class ContextFilter:
 
         return not math.isfinite(score) or score < self.min_score
 
+    @traceable(name="context_filter.filter", run_type="chain")
     def filter(self, documents: list[Document]) -> list[Document]:
         selected = []
         seen = set()

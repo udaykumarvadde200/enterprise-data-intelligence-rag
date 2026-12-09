@@ -22,8 +22,11 @@ from app.auth.jwt_auth import (
 )
 from app.auth.rbac import roles_for_document
 from app.auth.user_store import UserStore
-from app.graph.workflow import EnterpriseWorkflow
+from app.core.langsmith import configure_langsmith
+from app.graph.workflow import EnterpriseWorkflow, telemetry_store
 from app.ingestion.document_loader import DocumentLoader
+
+configure_langsmith()
 
 
 logger = logging.getLogger(__name__)
@@ -413,3 +416,10 @@ async def upload_document(
             "on the next question."
         ),
     }
+
+
+@app.get("/observability/metrics")
+def get_observability_metrics(limit: int = 200) -> dict[str, Any]:
+    """Return aggregated PII, latency, and safety telemetry."""
+    bounded_limit = max(1, min(limit, 1000))
+    return telemetry_store.summarize(limit=bounded_limit)

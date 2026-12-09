@@ -1,5 +1,7 @@
 from langchain_core.documents import Document
 
+from app.core.langsmith import traceable
+
 
 class CrossEncoderReranker:
     """Rerank documents using a local cross-encoder classification model."""
@@ -102,6 +104,7 @@ class CrossEncoderReranker:
 
         return scores
 
+    @traceable(name="cross_encoder_reranker.rerank", run_type="chain")
     def rerank(
         self,
         query: str,

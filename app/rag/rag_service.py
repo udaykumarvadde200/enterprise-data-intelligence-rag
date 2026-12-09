@@ -1,3 +1,4 @@
+from app.core.langsmith import traceable
 from app.rag.answer_generator import AnswerResult, GroundedAnswerGenerator
 from app.rag.retrieval_pipeline import RetrievalPipeline
 
@@ -13,6 +14,7 @@ class RAGService:
         self.retrieval_pipeline = retrieval_pipeline
         self.answer_generator = answer_generator
 
+    @traceable(name="rag_service.ask", run_type="chain")
     def ask(
         self,
         query: str,

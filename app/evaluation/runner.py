@@ -6,6 +6,7 @@ from typing import Any
 
 from langchain_core.documents import Document
 
+from app.core.langsmith import DEFAULT_EVAL_PROJECT, langsmith_run_context, traceable
 from app.evaluation.metrics import (
     deduplicate_ids_preserve_order,
     hit_at_k,
@@ -112,6 +113,7 @@ def _aggregate_records(
     }
 
 
+@traceable(name="app.evaluation.retrieval_suite", run_type="chain")
 def evaluate_retrieval_suite(
     cases: list[Any],
     retrieve: Callable[[str], list[Document]],
@@ -131,48 +133,53 @@ def evaluate_retrieval_suite(
 
     records: list[dict[str, Any]] = []
 
-    for case in cases:
-        relevant = set(case.relevant_ids)
-        start = time.perf_counter()
-        docs = retrieve(case.query)
-        elapsed_ms = (time.perf_counter() - start) * 1000.0
+    with langsmith_run_context(
+        project_name=DEFAULT_EVAL_PROJECT,
+        tags=["eval", "app-evaluation"],
+        metadata={"ks": list(ks), "case_count": len(cases)},
+    ):
+        for case in cases:
+            relevant = set(case.relevant_ids)
+            start = time.perf_counter()
+            docs = retrieve(case.query)
+            elapsed_ms = (time.perf_counter() - start) * 1000.0
 
-        raw_sources = [str((doc.metadata or {}).get("source", "")) for doc in docs]
-        unique_doc_ids = deduplicate_ids_preserve_order(raw_sources)
-        scores = [
-            (doc.metadata or {}).get("rerank_score")
-            for doc in docs
-            if (doc.metadata or {}).get("rerank_score") is not None
-        ]
+            raw_sources = [str((doc.metadata or {}).get("source", "")) for doc in docs]
+            unique_doc_ids = deduplicate_ids_preserve_order(raw_sources)
+            scores = [
+                (doc.metadata or {}).get("rerank_score")
+                for doc in docs
+                if (doc.metadata or {}).get("rerank_score") is not None
+            ]
 
-        per_k: dict[str, dict[str, float | None]] = {}
-        for k in ks:
-            per_k[str(k)] = {
-                "precision": precision_at_k(unique_doc_ids, relevant, k),
-                "returned_precision": returned_precision_at_k(
-                    unique_doc_ids, relevant, k
-                ),
-                "recall": recall_at_k(unique_doc_ids, relevant, k),
-                "mrr": mrr_at_k(unique_doc_ids, relevant, k),
-                "hit": hit_at_k(unique_doc_ids, relevant, k),
-                "multi_source_coverage": multi_source_coverage_at_k(
-                    unique_doc_ids, relevant, k
-                ),
-            }
+            per_k: dict[str, dict[str, float | None]] = {}
+            for k in ks:
+                per_k[str(k)] = {
+                    "precision": precision_at_k(unique_doc_ids, relevant, k),
+                    "returned_precision": returned_precision_at_k(
+                        unique_doc_ids, relevant, k
+                    ),
+                    "recall": recall_at_k(unique_doc_ids, relevant, k),
+                    "mrr": mrr_at_k(unique_doc_ids, relevant, k),
+                    "hit": hit_at_k(unique_doc_ids, relevant, k),
+                    "multi_source_coverage": multi_source_coverage_at_k(
+                        unique_doc_ids, relevant, k
+                    ),
+                }
 
-        records.append(
-            {
-                "case_id": getattr(case, "case_id", case.query),
-                "query": case.query,
-                "category": getattr(case, "category", "unknown"),
-                "relevant_ids": sorted(relevant),
-                "retrieved_doc_ids": unique_doc_ids,
-                "returned_chunk_count": len(docs),
-                "rerank_scores": scores,
-                "latency_ms": elapsed_ms,
-                "metrics": per_k,
-            }
-        )
+            records.append(
+                {
+                    "case_id": getattr(case, "case_id", case.query),
+                    "query": case.query,
+                    "category": getattr(case, "category", "unknown"),
+                    "relevant_ids": sorted(relevant),
+                    "retrieved_doc_ids": unique_doc_ids,
+                    "returned_chunk_count": len(docs),
+                    "rerank_scores": scores,
+                    "latency_ms": elapsed_ms,
+                    "metrics": per_k,
+                }
+            )
 
     categories: dict[str, list[dict[str, Any]]] = {}
     for record in records:

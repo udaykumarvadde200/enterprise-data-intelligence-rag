@@ -2,6 +2,7 @@ import hashlib
 import logging
 import os
 import re
+import time
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,13 @@ from langchain_core.documents import Document
 from langgraph.graph import END, START, StateGraph
 
 from app.auth.rbac import format_allowed_roles_metadata, roles_for_document
+from app.core.langsmith import configure_langsmith, traceable
+from app.core.observability import (
+    TelemetryStore,
+    assess_safety,
+    detect_pii,
+    log_langsmith_observability_feedback,
+)
 from app.db.connection import DatabaseConnection
 from app.db.schema import (
     DEFAULT_ALLOWED_SQL_TABLES,
@@ -46,8 +54,10 @@ from app.writes.service import PendingPurchase, PurchaseWriter
 
 # Make ALLOW_WRITES from .env visible before the first chat message.
 load_dotenv()
+configure_langsmith()
 
 logger = logging.getLogger(__name__)
+telemetry_store = TelemetryStore()
 
 # A bare "yes" with nothing waiting should get a clear answer, not chat.
 # Weaker words such as "ok" or "sure" are left to normal conversation.
@@ -856,6 +866,7 @@ class EnterpriseWorkflow:
             f"Results:\n{formatted_rows}"
         )
 
+    @traceable(name="enterprise_workflow.ask", run_type="chain")
     def ask(
         self,
         question: str,
@@ -949,7 +960,38 @@ class EnterpriseWorkflow:
 
         conversation_id = f"{user_id}:{thread_id}"
 
-        return self.graph.invoke(
+        start = time.perf_counter()
+        output = self.graph.invoke(
             state,
             config={"configurable": {"thread_id": conversation_id}},
         )
+        latency_ms = round((time.perf_counter() - start) * 1000.0, 2)
+
+        answer = str(output.get("answer", ""))
+        result = output.get("result", {}) or {}
+        route = str(result.get("route") or output.get("route") or "unknown")
+        pii_types = detect_pii(f"{question}\n{answer}")
+        pii_detected = len(pii_types) > 0
+        safe, safety_flags = assess_safety(question, answer, result)
+
+        telemetry_store.record(
+            {
+                "thread_id": thread_id,
+                "user_id": user_id,
+                "route": route,
+                "latency_ms": latency_ms,
+                "pii_detected": pii_detected,
+                "pii_types": pii_types,
+                "safe": safe,
+                "safety_flags": safety_flags,
+                "question_preview": question[:120],
+            }
+        )
+        log_langsmith_observability_feedback(
+            pii_detected=pii_detected,
+            pii_types=pii_types,
+            safe=safe,
+            safety_flags=safety_flags,
+            latency_ms=latency_ms,
+        )
+        return output

@@ -12,6 +12,7 @@ from typing import Any
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 
+from app.core.langsmith import DEFAULT_EVAL_PROJECT, configure_langsmith, traceable
 from app.evaluation.retrieval_benchmark import (
     DeterministicHashEmbeddings,
     _ollama_runtime_metadata,
@@ -69,6 +70,7 @@ def _extract_doc_ids(documents: list[Document]) -> list[str]:
     return deduplicate_ids_preserve_order(raw_ids)
 
 
+@traceable(name="evaluation.retriever.stage", run_type="chain")
 def evaluate_ibm_stage(
     cases: tuple[IBMQuestionAnswer, ...] | list[IBMQuestionAnswer],
     retrieve: Callable[[str], list[Document]],
@@ -174,78 +176,82 @@ def run_ibm_retriever_baseline(
     Evaluates dense_only, bm25_only, hybrid_rrf, hybrid_rrf_rerank, and
     hybrid_rrf_rerank_filter using document-level relevance mapped from chunks.
     """
-    if mode not in {"live", "deterministic"}:
-        raise ValueError("mode must be 'live' or 'deterministic'.")
+    @traceable(name="evaluation.retriever.baseline", run_type="chain")
+    def _run_traced(retrieval_config: RetrievalConfig | None) -> dict[str, Any]:
+        if mode not in {"live", "deterministic"}:
+            raise ValueError("mode must be 'live' or 'deterministic'.")
 
-    config = config or RetrievalConfig(
-        persist_directory=str(persist_directory),
-        collection_name=collection_name,
-    )
-    dataset = load_ibm_split(
-        split=split,
-        dataset_dir=dataset_dir,
-        text_column="document",
-    )
+        resolved_cfg = retrieval_config or RetrievalConfig(
+            persist_directory=str(persist_directory),
+            collection_name=collection_name,
+        )
+        dataset = load_ibm_split(
+            split=split,
+            dataset_dir=dataset_dir,
+            text_column="document",
+        )
 
-    if embeddings is not None:
-        resolved_embeddings = embeddings
-        dense_label = type(embeddings).__name__
-    elif mode == "deterministic":
-        resolved_embeddings = DeterministicHashEmbeddings()
-        dense_label = "deterministic-hash-128d"
-    else:
-        resolved_embeddings = None
-        dense_label = f"ollama:{config.embedding_model}"
+        if embeddings is not None:
+            resolved_embeddings = embeddings
+            dense_label = type(embeddings).__name__
+        elif mode == "deterministic":
+            resolved_embeddings = DeterministicHashEmbeddings()
+            dense_label = "deterministic-hash-128d"
+        else:
+            resolved_embeddings = None
+            dense_label = f"ollama:{resolved_cfg.embedding_model}"
 
-    resolved_reranker = reranker or CrossEncoderReranker(
-        model_name=config.reranker_model,
-        batch_size=config.rerank_batch_size,
-        max_length=config.rerank_max_length,
-        local_files_only=(mode == "deterministic"),
-    )
+        resolved_reranker = reranker or CrossEncoderReranker(
+            model_name=resolved_cfg.reranker_model,
+            batch_size=resolved_cfg.rerank_batch_size,
+            max_length=resolved_cfg.rerank_max_length,
+            local_files_only=(mode == "deterministic"),
+        )
 
-    max_k = max(ks)
-    ollama_runtime = (
-        _ollama_runtime_metadata(config.embedding_model, "llama3.2:3b")
-        if mode == "live"
-        else None
-    )
+        max_k = max(ks)
+        ollama_runtime = (
+            _ollama_runtime_metadata(resolved_cfg.embedding_model, "llama3.2:3b")
+            if mode == "live"
+            else None
+        )
 
-    if mode == "deterministic" and Path(persist_directory) == DEFAULT_BENCHMARK_CHROMA_DIR:
-        with TemporaryDirectory(prefix="ibm_det_chroma_") as tmp_dir:
-            return _execute_stages(
-                dataset=dataset,
-                dataset_dir=dataset_dir,
-                persist_directory=tmp_dir,
-                collection_name=f"{collection_name}_det",
-                config=config,
-                mode=mode,
-                dense_label=dense_label,
-                resolved_embeddings=resolved_embeddings,
-                resolved_reranker=resolved_reranker,
-                ollama_runtime=ollama_runtime,
-                ks=ks,
-                max_k=max_k,
-                batch_size=batch_size,
-                rebuild_index=True,
-            )
+        if mode == "deterministic" and Path(persist_directory) == DEFAULT_BENCHMARK_CHROMA_DIR:
+            with TemporaryDirectory(prefix="ibm_det_chroma_") as tmp_dir:
+                return _execute_stages(
+                    dataset=dataset,
+                    dataset_dir=dataset_dir,
+                    persist_directory=tmp_dir,
+                    collection_name=f"{collection_name}_det",
+                    config=resolved_cfg,
+                    mode=mode,
+                    dense_label=dense_label,
+                    resolved_embeddings=resolved_embeddings,
+                    resolved_reranker=resolved_reranker,
+                    ollama_runtime=ollama_runtime,
+                    ks=ks,
+                    max_k=max_k,
+                    batch_size=batch_size,
+                    rebuild_index=True,
+                )
 
-    return _execute_stages(
-        dataset=dataset,
-        dataset_dir=dataset_dir,
-        persist_directory=persist_directory,
-        collection_name=collection_name,
-        config=config,
-        mode=mode,
-        dense_label=dense_label,
-        resolved_embeddings=resolved_embeddings,
-        resolved_reranker=resolved_reranker,
-        ollama_runtime=ollama_runtime,
-        ks=ks,
-        max_k=max_k,
-        batch_size=batch_size,
-        rebuild_index=rebuild_index,
-    )
+        return _execute_stages(
+            dataset=dataset,
+            dataset_dir=dataset_dir,
+            persist_directory=persist_directory,
+            collection_name=collection_name,
+            config=resolved_cfg,
+            mode=mode,
+            dense_label=dense_label,
+            resolved_embeddings=resolved_embeddings,
+            resolved_reranker=resolved_reranker,
+            ollama_runtime=ollama_runtime,
+            ks=ks,
+            max_k=max_k,
+            batch_size=batch_size,
+            rebuild_index=rebuild_index,
+        )
+
+    return _run_traced(config)
 
 
 def _execute_stages(
@@ -483,6 +489,7 @@ def write_ibm_retriever_reports(
 
 
 def main() -> None:
+    configure_langsmith(default_project=DEFAULT_EVAL_PROJECT, load_env=True)
     parser = argparse.ArgumentParser(
         description="Run isolated IBM watsonxDocsQA retriever baseline."
     )

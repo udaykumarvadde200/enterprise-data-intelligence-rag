@@ -2,6 +2,8 @@ from collections import defaultdict
 
 from langchain_core.documents import Document
 
+from app.core.langsmith import traceable
+
 
 class ReciprocalRankFusion:
     """Combine ranked document lists using Reciprocal Rank Fusion."""
@@ -20,6 +22,7 @@ class ReciprocalRankFusion:
             document.page_content,
         )
 
+    @traceable(name="rrf.fuse", run_type="chain")
     def fuse(
         self,
         ranked_lists: list[list[Document]],

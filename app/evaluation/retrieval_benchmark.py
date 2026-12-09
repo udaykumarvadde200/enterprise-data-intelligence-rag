@@ -15,6 +15,7 @@ import urllib.request
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 
+from app.core.langsmith import DEFAULT_EVAL_PROJECT, configure_langsmith
 from app.evaluation.dataset import BenchmarkCase, BenchmarkDataset, load_benchmark_dataset
 from app.evaluation.runner import METRIC_DENOMINATORS, evaluate_retrieval_suite
 from app.ingestion.text_splitter import TextChunker
@@ -1610,6 +1611,7 @@ def write_holdout_reports(
 
 
 def main() -> None:
+    configure_langsmith(default_project=DEFAULT_EVAL_PROJECT, load_env=True)
     parser = argparse.ArgumentParser(
         description="Run reproducible stage-by-stage RAG retrieval benchmark."
     )

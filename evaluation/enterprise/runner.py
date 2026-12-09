@@ -5,6 +5,7 @@ from pathlib import Path
 import time
 from typing import Any
 
+from app.core.langsmith import DEFAULT_EVAL_PROJECT, configure_langsmith, langsmith_run_context, traceable
 from app.graph.workflow import EnterpriseWorkflow
 
 
@@ -40,6 +41,7 @@ def _extract_citations(result: dict[str, Any]) -> list[str]:
     return list(dict.fromkeys(str(c) for c in citations))
 
 
+@traceable(name="evaluation.enterprise.case", run_type="chain")
 def evaluate_case(
     workflow: EnterpriseWorkflow,
     case: dict[str, Any],
@@ -107,6 +109,7 @@ def evaluate_case(
     }
 
 
+@traceable(name="evaluation.enterprise.run", run_type="chain")
 def run_enterprise_evaluation(
     workflow: EnterpriseWorkflow | None = None,
     dataset_path: Path = DEFAULT_DATASET_PATH,
@@ -180,6 +183,7 @@ def run_enterprise_evaluation(
 
 
 def main() -> None:
+    configure_langsmith(default_project=DEFAULT_EVAL_PROJECT, load_env=True)
     parser = argparse.ArgumentParser(
         description="Run internal enterprise golden dataset evaluation."
     )
