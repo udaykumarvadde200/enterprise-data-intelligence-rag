@@ -769,7 +769,7 @@ def run_retrieval_benchmark(
         else None
     )
 
-    with TemporaryDirectory(prefix="rag_eval_") as temp_dir:
+    with TemporaryDirectory(prefix="rag_eval_", ignore_cleanup_errors=True) as temp_dir:
         vector_store = ChromaVectorStore(
             persist_directory=str(Path(temp_dir) / "chroma"),
             collection_name="eval_corpus_v2",

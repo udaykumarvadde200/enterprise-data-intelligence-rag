@@ -113,3 +113,12 @@ def test_no_langsmith_network_calls_when_tracing_disabled(monkeypatch):
         assert run_offline(7) == 14
 
     assert calls == []
+
+
+def test_is_langsmith_enabled_reads_env_at_call_time(monkeypatch):
+    assert is_langsmith_enabled() is False
+    monkeypatch.setenv("LANGSMITH_TRACING", "true")
+    monkeypatch.setenv("LANGSMITH_API_KEY", "lsv2_runtime_key")
+    assert is_langsmith_enabled() is True
+    monkeypatch.setenv("LANGSMITH_TRACING", "false")
+    assert is_langsmith_enabled() is False

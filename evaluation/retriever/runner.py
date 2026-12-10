@@ -216,7 +216,7 @@ def run_ibm_retriever_baseline(
         )
 
         if mode == "deterministic" and Path(persist_directory) == DEFAULT_BENCHMARK_CHROMA_DIR:
-            with TemporaryDirectory(prefix="ibm_det_chroma_") as tmp_dir:
+            with TemporaryDirectory(prefix="ibm_det_chroma_", ignore_cleanup_errors=True) as tmp_dir:
                 return _execute_stages(
                     dataset=dataset,
                     dataset_dir=dataset_dir,

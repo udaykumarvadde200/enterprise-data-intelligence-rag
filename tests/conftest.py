@@ -185,3 +185,12 @@ def real_postgres_server():
                 timeout=30,
                 check=False,
             )
+
+
+@pytest.fixture(autouse=True)
+def _disable_langsmith_in_tests(monkeypatch):
+    """Ensure tests never send traces or feedback to LangSmith unless explicitly enabled."""
+    monkeypatch.setenv("LANGSMITH_TRACING", "false")
+    monkeypatch.setenv("LANGCHAIN_TRACING_V2", "false")
+    monkeypatch.delenv("LANGSMITH_API_KEY", raising=False)
+    monkeypatch.delenv("LANGCHAIN_API_KEY", raising=False)

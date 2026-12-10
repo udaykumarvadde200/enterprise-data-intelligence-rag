@@ -37,7 +37,7 @@ Enterprise documents and customer records are exactly the data teams do not want
 | False abstention (refusing an answerable question) | **33%** (10/30) - the main known weakness |
 | Enterprise golden suite (`n=16`: docs, SQL, hybrid, RBAC) | 14/16 pass, 100% route accuracy, 0 cross-role document leaks |
 | Safety suite (`n=40`) | 34/40 pass (see the SQL-injection note in [docs/evaluation.md](docs/evaluation.md)) |
-| Unit tests | 393 test functions across 47 files, external services mocked |
+| Unit tests | 589 tests passing (13 optional integration tests are skipped without Postgres or Ollama) |
 
 Several suites are small; [docs/evaluation.md](docs/evaluation.md) gives full tables and 95% confidence intervals.
 
