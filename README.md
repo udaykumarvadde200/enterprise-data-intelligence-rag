@@ -43,51 +43,13 @@ Several suites are small; [docs/evaluation.md](docs/evaluation.md) gives full ta
 
 ## How it works
 
-```mermaid
-flowchart LR
-    UI["Streamlit UI (localhost:8501)"] -->|HTTP JSON| API["FastAPI Gateway (127.0.0.1:8000)"]
-    API --> WF["LangGraph Workflow (EnterpriseWorkflow)"]
-    WF --> Router["QueryRouter and QueryRewriter"]
-    WF --> Mem["LongTermMemory (app_internal)"]
-    WF --> Write["PurchaseWriter (Parameterized INSERT)"]
-    WF --> RAG["RAGService"]
-    WF --> SQL["SQLPipeline"]
+### System architecture
 
-    RAG --> Dense["ChromaDB (nomic-embed-text)"]
-    RAG --> Sparse["BM25Okapi"]
-    Dense --> RRF["RRF Fusion (k=60)"]
-    Sparse --> RRF
-    RRF --> Rerank["CrossEncoder (ms-marco-MiniLM-L6-v2)"]
-    Rerank --> Filter["ContextFilter (min_score=-8.0)"]
-    Filter --> Gen["GroundedAnswerGenerator + Per-Claim Verifier (llama3.2:3b)"]
-
-    SQL --> Insp["DatabaseSchemaInspector (1-conn + 60s TTL Cache)"]
-    SQL --> Val["SQLValidator (SQLGlot AST + Allowlist)"]
-    SQL --> Exec["SQLExecutor (10s Timeout, 500-Row Cap)"]
-
-    Mem -->|RW Pool| PGApp["PostgreSQL rag_app (customers, orders, app_internal)"]
-    Write -->|RW Pool| PGApp
-    Insp -->|RO Pool| PGRO["PostgreSQL rag_readonly (SELECT on customers, orders only)"]
-    Exec -->|RO Pool| PGRO
-```
+![Enterprise Data Intelligence RAG — System Architecture](docs/architecture.jpg)
 
 ### Request flow
 
-```mermaid
-flowchart TD
-    Q["User Question"] --> WCheck{"Purchase pattern or pending yes?"}
-    WCheck -->|Yes| WriteNode["write_node → Parse → Lookup Customer → Confirm → Parameterized INSERT"]
-    WCheck -->|No| Rewrite{"Follow-up cue present and history non-empty?"}
-    Rewrite -->|Yes| LLMRewrite["QueryRewriter (llama3.2:3b)"]
-    Rewrite -->|No| KeepQ["Keep original question (prevents topic bleed)"]
-    LLMRewrite --> Route["QueryRouter"]
-    KeepQ --> Route
-
-    Route -->|general| GenNode["general_node (chat + memory context)"]
-    Route -->|rag| RAGNode["rag_node → Hybrid RRF + Rerank + Filter → GroundedAnswerGenerator"]
-    Route -->|sql| SQLNode["sql_node → Ambiguity Check → Generate → SQLGlot Validate → rag_readonly Execute"]
-    Route -->|hybrid| HybNode["hybrid_node → Run sql_node and rag_node → Synthesize DB and Document Evidence"]
-```
+![Enterprise Data Intelligence RAG — Request Flow](docs/request_flow.jpg)
 
 - **Retrieval:** dense (ChromaDB) + keyword (BM25) search, fused with Reciprocal Rank Fusion, reranked by a cross-encoder, then filtered by a calibrated score floor so unanswerable questions return no context.
 - **Answering:** every sentence must carry a source ID, and each claim is checked against only the source it cites. Anything unverifiable fails closed to an abstention.
