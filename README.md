@@ -47,7 +47,7 @@ Several suites are small; [docs/evaluation.md](docs/evaluation.md) gives full ta
 flowchart LR
     UI["Streamlit UI (localhost:8501)"] -->|HTTP JSON| API["FastAPI Gateway (127.0.0.1:8000)"]
     API --> WF["LangGraph Workflow (EnterpriseWorkflow)"]
-    WF --> Router["QueryRouter & QueryRewriter"]
+    WF --> Router["QueryRouter and QueryRewriter"]
     WF --> Mem["LongTermMemory (app_internal)"]
     WF --> Write["PurchaseWriter (Parameterized INSERT)"]
     WF --> RAG["RAGService"]
@@ -65,9 +65,9 @@ flowchart LR
     SQL --> Val["SQLValidator (SQLGlot AST + Allowlist)"]
     SQL --> Exec["SQLExecutor (10s Timeout, 500-Row Cap)"]
 
-    Mem -->|RW Pool| PGApp["PostgreSQL: rag_app (customers, orders, app_internal)"]
+    Mem -->|RW Pool| PGApp["PostgreSQL rag_app (customers, orders, app_internal)"]
     Write -->|RW Pool| PGApp
-    Insp -->|RO Pool| PGRO["PostgreSQL: rag_readonly (SELECT on customers, orders only)"]
+    Insp -->|RO Pool| PGRO["PostgreSQL rag_readonly (SELECT on customers, orders only)"]
     Exec -->|RO Pool| PGRO
 ```
 
@@ -75,18 +75,18 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    Q["User Question"] --> WCheck{"Purchase pattern or pending 'yes'?"}
-    WCheck -->|Yes| WriteNode["write_node -> Parse -> Lookup Customer -> Confirm -> Parameterized INSERT"]
-    WCheck -->|No| Rewrite{"Follow-up cue present & history non-empty?"}
+    Q["User Question"] --> WCheck{"Purchase pattern or pending yes?"}
+    WCheck -->|Yes| WriteNode["write_node → Parse → Lookup Customer → Confirm → Parameterized INSERT"]
+    WCheck -->|No| Rewrite{"Follow-up cue present and history non-empty?"}
     Rewrite -->|Yes| LLMRewrite["QueryRewriter (llama3.2:3b)"]
     Rewrite -->|No| KeepQ["Keep original question (prevents topic bleed)"]
     LLMRewrite --> Route["QueryRouter"]
     KeepQ --> Route
 
     Route -->|general| GenNode["general_node (chat + memory context)"]
-    Route -->|rag| RAGNode["rag_node -> Hybrid RRF + Rerank + Filter -> GroundedAnswerGenerator"]
-    Route -->|sql| SQLNode["sql_node -> Ambiguity Check -> Generate -> SQLGlot Validate -> rag_readonly Execute"]
-    Route -->|hybrid| HybNode["hybrid_node -> Run sql_node & rag_node -> Synthesize DATABASE RESULTS + DOCUMENT EVIDENCE"]
+    Route -->|rag| RAGNode["rag_node → Hybrid RRF + Rerank + Filter → GroundedAnswerGenerator"]
+    Route -->|sql| SQLNode["sql_node → Ambiguity Check → Generate → SQLGlot Validate → rag_readonly Execute"]
+    Route -->|hybrid| HybNode["hybrid_node → Run sql_node and rag_node → Synthesize DB and Document Evidence"]
 ```
 
 - **Retrieval:** dense (ChromaDB) + keyword (BM25) search, fused with Reciprocal Rank Fusion, reranked by a cross-encoder, then filtered by a calibrated score floor so unanswerable questions return no context.
