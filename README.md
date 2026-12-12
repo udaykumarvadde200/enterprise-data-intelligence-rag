@@ -71,6 +71,24 @@ flowchart LR
     Exec -->|RO Pool| PGRO
 ```
 
+### Request flow
+
+```mermaid
+flowchart TD
+    Q["User Question"] --> WCheck{"Purchase pattern or pending 'yes'?"}
+    WCheck -->|Yes| WriteNode["write_node -> Parse -> Lookup Customer -> Confirm -> Parameterized INSERT"]
+    WCheck -->|No| Rewrite{"Follow-up cue present & history non-empty?"}
+    Rewrite -->|Yes| LLMRewrite["QueryRewriter (llama3.2:3b)"]
+    Rewrite -->|No| KeepQ["Keep original question (prevents topic bleed)"]
+    LLMRewrite --> Route["QueryRouter"]
+    KeepQ --> Route
+
+    Route -->|general| GenNode["general_node (chat + memory context)"]
+    Route -->|rag| RAGNode["rag_node -> Hybrid RRF + Rerank + Filter -> GroundedAnswerGenerator"]
+    Route -->|sql| SQLNode["sql_node -> Ambiguity Check -> Generate -> SQLGlot Validate -> rag_readonly Execute"]
+    Route -->|hybrid| HybNode["hybrid_node -> Run sql_node & rag_node -> Synthesize DATABASE RESULTS + DOCUMENT EVIDENCE"]
+```
+
 - **Retrieval:** dense (ChromaDB) + keyword (BM25) search, fused with Reciprocal Rank Fusion, reranked by a cross-encoder, then filtered by a calibrated score floor so unanswerable questions return no context.
 - **Answering:** every sentence must carry a source ID, and each claim is checked against only the source it cites. Anything unverifiable fails closed to an abstention.
 - **SQL safety:** generated SQL is parsed (sqlglot), restricted to an allowlist of two tables, and executed through a separate read-only PostgreSQL role with a 10 s timeout and a 500-row cap.
