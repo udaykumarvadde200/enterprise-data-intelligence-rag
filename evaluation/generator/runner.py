@@ -18,6 +18,14 @@ from langchain_core.documents import Document
 from app.core.langsmith import DEFAULT_EVAL_PROJECT, configure_langsmith, traceable
 from app.rag.answer_generator import GroundedAnswerGenerator
 from evaluation.datasets.ibm_loader import DEFAULT_IBM_DATASET_DIR, load_ibm_split
+from evaluation.experiments.tracker import (
+    apply_random_seed,
+    collect_package_versions,
+    current_git_state,
+    disable_langsmith_tracing,
+    hash_dataset_files,
+    resolve_model_provenance,
+)
 from evaluation.judges.ollama_judge import LocalOllamaJudge
 
 
@@ -515,7 +523,8 @@ def render_calibration_sheet(report: dict[str, Any]) -> str:
 
 
 def main() -> None:
-    configure_langsmith(default_project=DEFAULT_EVAL_PROJECT, load_env=True)
+    import os
+
     parser = argparse.ArgumentParser(
         description="Run isolated generator evaluation on golden contexts + abstention cases."
     )
@@ -529,7 +538,46 @@ def main() -> None:
     parser.add_argument("--judge-model", default="qwen2.5:7b")
     parser.add_argument("--skip-abstention", action="store_true")
     parser.add_argument("--output-dir", default=str(DEFAULT_REPORTS_DIR))
+    parser.add_argument(
+        "--enable-langsmith",
+        action="store_true",
+        default=False,
+        help="Enable optional LangSmith tracing (disabled by default for offline evals).",
+    )
+    parser.add_argument(
+        "--random-seed",
+        type=int,
+        default=None,
+        help="Optional random seed recorded in report metadata.",
+    )
     args = parser.parse_args()
+
+    # Disable tracing before any LangSmith client or callback initializes.
+    if not args.enable_langsmith:
+        disable_langsmith_tracing()
+    else:
+        configure_langsmith(default_project=DEFAULT_EVAL_PROJECT, load_env=True)
+
+    # Apply random seed to available RNGs and record outcome.
+    seed_status = apply_random_seed(args.random_seed)
+
+    # Capture Git state BEFORE generating any reports or artifacts.
+    git_state = current_git_state()
+    dataset_files: dict[str, Path] = {
+        f"ibm_qa_{args.split}_parquet": Path(DEFAULT_IBM_DATASET_DIR) / f"qa_{args.split}.parquet",
+    }
+    if not args.skip_abstention:
+        dataset_files["abstention_cases"] = DEFAULT_ABSTENTION_PATH
+    dataset_hashes = hash_dataset_files(dataset_files)
+    package_versions = collect_package_versions()
+    model_provenance = resolve_model_provenance(
+        generator_model=os.getenv("OLLAMA_MODEL", "llama3.2:3b"),
+        verifier_model=os.getenv("OLLAMA_VERIFIER_MODEL", os.getenv("OLLAMA_MODEL", "llama3.2:3b")),
+        judge_model=args.judge_model,
+        embedding_model=os.getenv("OLLAMA_EMBEDDING_MODEL", "nomic-embed-text"),
+        reranker_model="not_used_in_isolated_generator_eval",
+        reranker_revision=None,
+    )
 
     effective_limit = None if args.limit <= 0 else args.limit
     out_dir = Path(args.output_dir)
@@ -547,6 +595,15 @@ def main() -> None:
         judge_model=args.judge_model,
         checkpoint_path=cp_path,
     )
+    report["reproducibility"] = {
+        "git_state": git_state,
+        "dataset_hashes": dataset_hashes,
+        "model_provenance": model_provenance,
+        "package_versions": package_versions,
+        "random_seed": args.random_seed,
+        "seed_status": seed_status,
+        "langsmith_enabled": bool(args.enable_langsmith),
+    }
 
     json_path = out_dir / f"ibm_generator_eval_{args.split}.json"
     md_path = out_dir / f"ibm_generator_eval_{args.split}.md"

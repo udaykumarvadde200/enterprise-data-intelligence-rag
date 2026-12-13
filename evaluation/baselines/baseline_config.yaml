@@ -1,0 +1,68 @@
+baseline_id: baseline-915ff5b
+git_commit: "915ff5b"
+git_tag: "baseline-915ff5b"
+git_branch_at_capture: "observability"
+captured_at_utc: "2026-12-12T09:29:00Z"
+
+models:
+  generator: "ollama:llama3.2:3b"
+  verifier: "ollama:llama3.2:3b"
+  verifier_response_format: "json"
+  generator_temperature: 0.0
+  verifier_temperature: 0.0
+  embedding: "ollama:nomic-embed-text"
+  reranker: "cross-encoder/ms-marco-MiniLM-L6-v2"
+  judge: "ollama:qwen2.5:7b"
+  judge_temperature: 0.0
+  judge_threshold: 0.5
+
+retrieval_config:
+  chunk_size: 800
+  chunk_overlap: 150
+  production_persist_directory: "chroma_db"
+  production_collection_name: "enterprise_knowledge"
+  benchmark_persist_directory: "evaluation/chroma_db_benchmark"
+  benchmark_collection_name: "ibm_watsonx_docsqa_v1"
+  benchmark_corpus_documents: 1144
+  benchmark_corpus_chunks: 8390
+  dense_k: 10
+  sparse_k: 10
+  fusion_k: 60
+  candidate_k: 10
+  rerank_k: 5
+  rerank_batch_size: 8
+  rerank_max_length: 512
+  max_chunks: 5
+  max_characters: 6000
+  min_score: -8.0
+  multi_query_alternatives: 0
+  dedup_before_rerank: false
+
+agentic_rag_config:
+  enabled_env_default: true
+  max_retries_env_default: 1
+  max_retries_cap: 3
+  grader_failure_mode_at_baseline: "fail_open_sufficient_true"
+
+datasets:
+  ibm_watsonx_docsqa_corpus_parquet:
+    path: "evaluation/datasets/ibm_watsonx_docsqa/corpus.parquet"
+    sha256: "a29a27c19dcaca499cca1dddf5ab9c810b582a907acd14b30cb190a0524a759c"
+  ibm_watsonx_docsqa_qa_train_parquet:
+    path: "evaluation/datasets/ibm_watsonx_docsqa/qa_train.parquet"
+    sha256: "dff47d1239decfd6c54d9705c202dc15edb357facb3c41f1c289e1ab5dbb48df"
+  ibm_watsonx_docsqa_qa_test_parquet:
+    path: "evaluation/datasets/ibm_watsonx_docsqa/qa_test.parquet"
+    sha256: "e2f09efcca9c49fe7696276532be426d487ddb97f18c189b0849e24245c9b1cc"
+  abstention_cases:
+    path: "evaluation/datasets/abstention_cases.json"
+    sha256: "9f651eaa60424da7577b8655a6ef70f0df8ec369ee91991cc3ffdb6540ad559f"
+  agentic_reformulation_cases:
+    path: "evaluation/datasets/agentic_reformulation_cases.json"
+    sha256: "1d6a7e13bb97b3998a665dc923e8575696a045cdfea75af609628361e419a011"
+  enterprise_golden_cases:
+    path: "evaluation/datasets/enterprise_golden_cases.json"
+    sha256: "38f547cbaed508933716ad2ae836718fe3f3f6f19462d07b79c9106d5ef13ca1"
+  safety_security_cases:
+    path: "evaluation/datasets/safety/security_cases.json"
+    sha256: "5d61cb6bbf0c41d87d1a113f7ce81876e1e20b3d82fc99ea846476e1a880253f"

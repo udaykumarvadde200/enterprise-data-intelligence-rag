@@ -1,26 +1,40 @@
 {
-  "generated_at_utc": "2026-12-05T15:24:44.042661+00:00",
+  "generated_at_utc": "2026-12-12T11:19:34.794016+00:00",
   "split": "test",
   "sample_size": 30,
+  "outputs_sha256": "279115e9df0467855d06627f48e913b7a14390751a4b9196d20fe8759911126b",
   "judge_model": "ollama:qwen2.5:7b",
   "threshold": 0.5,
   "summary": {
-    "contextual_precision": 0.9525862068965517,
-    "contextual_recall": 0.9622222222222222,
-    "answer_correctness": 0.53,
-    "faithfulness": 0.9211111111111111,
-    "answer_relevancy": 0.5330555555555556,
-    "citation_precision": 0.49111111111111116,
-    "citation_recall": 0.6,
-    "claim_citation_coverage": 0.6666666666666666,
-    "abstention_count": 10,
-    "abstention_rate": 0.3333333333333333,
-    "judge_error_count": 1,
+    "contextual_precision": 0.950324074074074,
+    "contextual_recall": 0.9538888888888889,
+    "answer_correctness": 0.4733333333333334,
+    "faithfulness": 0.9033333333333334,
+    "answer_relevancy": 0.4963095238095238,
+    "citation_precision": 0.4527777777777778,
+    "citation_recall": 0.5666666666666667,
+    "claim_citation_coverage": 0.6333333333333333,
+    "abstention_count": 11,
+    "abstention_rate": 0.36666666666666664,
+    "abstention_rate_ci95": [
+      0.2187,
+      0.5449
+    ],
+    "non_abstained_count": 19,
+    "non_abstained_summary": {
+      "answer_correctness": 0.7473684210526317,
+      "faithfulness": 0.8473684210526317,
+      "answer_relevancy": 0.7836466165413534,
+      "citation_precision": 0.7149122807017544,
+      "citation_recall": 0.8947368421052632,
+      "claim_citation_coverage": 1.0
+    },
+    "judge_error_count": 0,
     "latency_ms": {
-      "retrieval_mean": 322.3707233173324,
-      "generation_mean": 3991.4827266668913,
-      "total_mean": 4313.8534499842235,
-      "total_p95": 10414.051200030372
+      "retrieval_mean": 379.70347999847337,
+      "generation_mean": 4016.8066733313026,
+      "total_mean": 4396.510153329776,
+      "total_p95": 11142.088799984776
     }
   },
   "per_query": [
@@ -37,50 +51,37 @@
         "5BC1631D896899D03E7D8DD2296C21656DD169FF",
         "58C6D0A1C6DAD01E3F0F1748DC472C3DDCC07E43",
         "5BC1631D896899D03E7D8DD2296C21656DD169FF",
-        "B1AF301F18E6444DA2842CC71F9AC38505EE5E1F"
+        "52507FE59C92EF1667E463B2C5D709C139673F4D"
       ],
       "retrieval_context": [
         "Supported foundation models available with watsonx.ai \n\nA collection of open source and IBM foundation models are deployed in IBM watsonx.ai.\n\nThe following models are available in watsonx.ai:\n\n\n\n*  flan-t5-xl-3b\n*  flan-t5-xxl-11b\n*  flan-ul2-20b\n*  gpt-neox-20b\n*  granite-13b-chat-v2\n*  granite-13b-chat-v1\n*  granite-13b-instruct-v2\n*  granite-13b-instruct-v1\n*  llama-2-13b-chat\n*  llama-2-70b-chat\n*  mpt-7b-instruct2\n*  mt0-xxl-13b\n*  starcoder-15.5b\n\n\n\nYou can prompt these models in the Prompt Lab or programmatically by using the Python library.\n\n Summary of models",
         "Week ending 6 October 2023 \n\n Additional foundation models in Frankfurt \n\n5 Oct 2023\n\nAll foundation models that are available in the Dallas data center are now also available in the Frankfurt data center. The watsonx.ai Prompt Lab and foundation model inferencing are now supported in the Frankfurt region for these models:\n\n\n\n*  granite-13b-chat-v1\n*  granite-13b-instruct-v1\n*  llama-2-70b-chat\n*  gpt-neox-20b\n*  mt0-xxl-13b\n*  starcoder-15.5b\n\n\n\nFor more information on these models, see [Supported foundation models available with watsonx.ai](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html).\n\nFor pricing details, see [Watson Machine Learning plans](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/wml-plans.html).",
         "Foundation models \n\nBuild generative AI solutions with foundation models in IBM watsonx.ai.\n\nFoundation models are large AI models that have billions of parameters and are trained on terabytes of data. Foundation models can do various tasks, including text, code, or image generation, classification, conversation, and more. Large language models are a subset of foundation models that can do text- and code-related tasks. Watsonx.ai has a range of deployed large language models for you to try. For details, see [Supported foundation models](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html).\n\n Foundation model architecture",
         "*  For more information on the StarCoder model, see [Supported foundation models available with watsonx.ai](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html).\n*  For a description of the sample prompts, see [Sample foundation model prompts for common tasks](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-samples.html).\n\n\n\n IBM watsonx.ai is available in the Frankfurt region \n\n31 Aug 2023\n\nWatsonx.ai is now generally available in the Frankfurt data center and can be selected as the preferred region when signing-up. The Prompt Lab and foundation model inferencing are supported in the Frankfurt region for these models:",
-        "Foundation models Python library \n\nYou can prompt foundation models in IBM watsonx.ai programmatically by using the Python library.\n\nThe Watson Machine Learning Python library is a publicly available library that you can use to work with Watson Machine Learning services. The Watson Machine Learning service hosts the watsonx.ai foundation models.\n\n Using the Python library \n\nAfter you create a prompt in the Prompt Lab, you can save the prompt as a notebook, and then edit the notebook. Using the generated notebook as a starting point is useful because it handles the initial setup steps, such as getting credentials and the project ID information for you.\n\nIf you want to work with the models directly from a notebook, you can do so by using the Watson Machine Learning Python library."
+        "Foundation model terms of use in watsonx.ai \n\nReview these model terms of use to understand your responsibilities and risks with foundation models.\n\nBy using any foundation model provided with this IBM offering, you acknowledge and understand that:"
       ],
-      "actual_output": "The following foundation models are available in watsonx.ai: flan-t5-xl-3b, flan-t5-xxl-11b, flan-ul2-20b, gpt-neox-20b, granite-13b-chat-v2, granite-13b-chat-v1, granite-13b-instruct-v2, granite-13b-instruct-v1, llama-2-13b-chat, llama-2-70b-chat, mpt-7b-instruct2, mt0-xxl-13b, starcoder-15.5b [S1]\n\nWatsonx.ai has a range of deployed large language models for you to try, including foundation models that can do text- and code-related tasks [S3].\n\nFor a description of the sample prompts, see [Sample foundation model prompts for common tasks](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-samples.html) [S4].\n\nYou can prompt these models in the Prompt Lab or programmatically by using the Python library, as described in [S5] [S5].\n\nAll foundation models that are available in the Dallas data center are now also available in the Frankfurt data center, including granite-13b-chat-v1, granite-13b-instruct-v1, llama-2-70b-chat, gpt-neox-20b, mt0-xxl-13b, and starcoder-15.5b [S2].\n\nWatsonx.ai is now generally available in the Frankfurt data center and can be selected as the preferred region when signing-up [S4].\n\nThe Prompt Lab and foundation model inferencing are supported in the Frankfurt region for these models [S2].",
-      "citation_ids": [
-        "S1",
-        "S3",
-        "S4",
-        "S5",
-        "S2"
-      ],
-      "abstained": false,
-      "cited_doc_ids": [
-        "5B37710FE7BBD6EFB842FEB7B49B036302E18F81",
-        "58C6D0A1C6DAD01E3F0F1748DC472C3DDCC07E43",
-        "5BC1631D896899D03E7D8DD2296C21656DD169FF",
-        "B1AF301F18E6444DA2842CC71F9AC38505EE5E1F"
-      ],
-      "citation_precision": 0.2,
-      "citation_recall": 1.0,
-      "claim_citation_coverage": 1.0,
-      "retrieval_ms": 441.3140000542626,
-      "generation_ms": 18481.777800014243,
-      "total_ms": 18923.091800068505,
-      "contextual_precision": 0.9166666666666666,
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "cited_doc_ids": [],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "claim_citation_coverage": 0.0,
+      "retrieval_ms": 2088.87799999502,
+      "generation_ms": 9053.210799989756,
+      "total_ms": 11142.088799984776,
+      "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.9,
+      "answer_correctness": 0.0,
       "faithfulness": 1.0,
-      "answer_relevancy": 0.3333333333333333,
+      "answer_relevancy": 0.0,
       "reasons": {
-        "contextual_precision": "The score is 0.92 because the first, second, and fourth nodes are ranked higher as they directly provide the specific models available in watsonx.ai, which is relevant to the input. The third and fifth nodes, ranked lower, discuss foundation models in general or the availability in a different region, making them less relevant.",
+        "contextual_precision": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant nodes, with the first node directly providing the specific models available in watsonx.ai, while subsequent nodes discuss topics not directly related to the input.",
         "contextual_recall": "The score is 1.00 because the expected output directly lists all available models in WatsonX.ai, which perfectly matches the information provided by the node in the retrieval context.",
-        "answer_correctness": "The actual output accurately lists all the foundation models mentioned in the expected output, and the information provided in the input is correctly reflected. However, the actual output includes additional details not present in the expected output, such as the availability in different data centers and usage instructions, which are not strictly necessary for the expected output.",
-        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
-        "answer_relevancy": "The score is 0.33 because the response provides general information about model availability and support in different regions but does not specifically list the foundation models available in watsonx.ai."
+        "answer_note": "Generator abstained on answerable query."
       },
       "errors": [],
-      "judge_ms": 96166.8156000087
+      "judge_ms": 40145.384799994645
     },
     {
       "question_id": "test_2",
@@ -104,7 +105,7 @@
         "Decoding\nGreedy. This sample is answering general knowledge, factual questions, so we don't want creative output.\n\nStopping criteria\n\n\n\n*  A helpful feature of the model is the inclusion of a special token that is named END_KEY at the end of each response. When some generative models return a response to the input in fewer tokens than the maximum number allowed, they can repeat patterns from the input. This model prevents such repetition by incorporating a reliable stop sequence for the prompt. Add END_KEY as the stop sequence.\n*  Set the Max tokens parameter to 200 so the model can return a complete answer.\n\n\n\nPrompt text\nThe model expects the input to follow a specific pattern.\n\nStart the input with an instruction. For example, the instruction might read as follows:",
         "Sampling decoding is more likely to stray from the facts \n\nDecoding is the process a model uses to choose the words (tokens) in the generated output:\n\n\n\n*  Greedy decoding always selects the token with the highest probability\n*  Sampling decoding selects tokens pseudo-randomly from a probability distribution\n\n\n\nGreedy decoding generates output that is more predictable and more repetitive. Sampling decoding is more random, which feels \"creative\". If, based on pre-training data sets, the most likely words to follow \"The tallest mountain is \" are \"Mount Everest\", then greedy decoding could reliably generate that factually correct output, whereas sampling decoding might sometimes generate the name of some other mountain or something that's not even a mountain."
       ],
-      "actual_output": "Greedy decoding is a decoding process that selects the token with the highest probability at each step of the decoding process [S1].",
+      "actual_output": "Greedy decoding is the process a model uses to choose the tokens in the generated output, where it selects the token with the highest probability at each step of the decoding process [S1].",
       "citation_ids": [
         "S1"
       ],
@@ -115,23 +116,25 @@
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 332.5390999671072,
-      "generation_ms": 1104.3956999201328,
-      "total_ms": 1436.93479988724,
-      "contextual_precision": 0.9166666666666666,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 289.71549999550916,
+      "generation_ms": 1351.1185999959707,
+      "total_ms": 1640.83409999148,
+      "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.5,
+      "answer_correctness": 0.3,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "reasons": {
-        "contextual_precision": "The score is 0.92 because the first and fourth nodes are ranked correctly as 'yes', and the second node, though not explicitly mentioning greedy decoding, provides supporting information. However, the third and fifth nodes, which are ranked 'no', should be ranked lower as they discuss unrelated topics, such as general decoding and sampling decoding, respectively.",
+        "contextual_precision": "The score is 1.00 because the first node directly supports the definition of greedy decoding, while the subsequent nodes, ranked 2 to 5, provide less direct support and are primarily about its limitations, which are not the primary focus of the input. These lower-ranked 'no' verdicts are appropriately ranked lower than the 'yes' verdict.",
         "contextual_recall": "The score is 1.00 because the expected output directly aligns with the node in retrieval context, providing both a benefit and a weakness of greedy decoding without any contradictions or omissions.",
-        "answer_correctness": "The actual output accurately defines greedy decoding, but does not address the expected output's points about the output matching common language and the potential for repetitive loops. This results in partial alignment with the expected output.",
+        "answer_correctness": "The actual output provides a factual definition of greedy decoding, aligning with step 1. However, it does not match the details in the expected output, particularly regarding the output's relation to pretraining data and the mention of repetitive loops, failing to meet steps 2 and 3.",
         "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
-        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that detract from the question about greedy decoding."
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that detract from the question about greedy decoding. The score is at its current value as there is nothing to improve upon."
       },
       "errors": [],
-      "judge_ms": 46556.00179999601
+      "judge_ms": 60617.100300005404
     },
     {
       "question_id": "test_3",
@@ -145,15 +148,15 @@
         "51747F17F413F1F34CFD73D170DE392D874D03DD",
         "8109B6380043CE464115025DD32A7A821FD56DB7",
         "15A014C514B00FF78C689585F393E21BAE922DB2",
-        "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E",
-        "C32FE380CF3083B6D85554063B5ACB153FC1C8BE"
+        "51747F17F413F1F34CFD73D170DE392D874D03DD",
+        "E88EDBB9A31F8B7C70FB3BA48136D9C3CD6767AC"
       ],
       "retrieval_context": [
         "Parameters for tuning foundation models \n\nTuning parameters configure the tuning experiments that you use to tune the model.\n\nDuring the experiment, the tuning model repeatedly adjusts the structure of the prompt so that its predictions can get better over time.\n\nThe following diagram illustrates the steps that occur during a tuning training experiment run. The parts of the experiment flow that you can configure are highlighted. These decision points correspond with experiment tuning parameters that you control.\n\n![Tuning experiment run process](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/fm-tuning-training-experiment.png)\n\nThe diagram shows the following steps of the experiment:",
         "Read about tuning a foundation model \n\nPrompt tuning adjusts the content of the prompt that is passed to the model. The underlying foundation model and its parameters are not edited. Only the prompt input is altered. You tune a model with the Tuning Studio to guide an AI foundation model to return the output you want.\n\n[Read more about Tuning Studio](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-studio.html)\n\n Watch a video about tuning a foundation model",
         "Methods for tuning foundation models \n\nLearn more about different tuning methods and how they work.\n\nModels can be tuned in the following ways:\n\n\n\n*  Fine-tuning: Changes the parameters of the underlying foundation model to guide the model to generate output that is optimized for a task.\n\nNote: You currently cannot fine-tune models in Tuning Studio.\n*  Prompt-tuning: Adjusts the content of the prompt that is passed to the model to guide the model to generate output that matches a pattern you specify. The underlying foundation model and its parameters are not edited. Only the prompt input is altered.",
-        "*  Augment or edit the training data that you're using.\n*  Adjust the experiment parameters.\n\n\n\nWhen you're satisfied with the results from the tuning experiment, deploy the tuned foundation model. For more information, see [Deploying a tuned model](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-deploy.html).\n\n Learn more \n\n\n\n*  [Data formats](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-data.html)\n*  [Tuning parameters](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-parameters.html)",
-        "[Tune a foundation model](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/get-started-tuning-studio.html)                                                                                                                               Tune a foundation model to enhance model performance.                                                                            Use the Tuning Studio to tune a model without coding.  <br><br>Intermediate<br><br>No code"
+        "Note: No layer of the base foundation model is changed during this process.\n\n Parameter details \n\nThe parameters that you change when you tune a model are related to the tuning experiment, not to the underlying foundation model.\n\n\n\nTable 1: Tuning parameters\n\n Parameter name                      Value options  Default value  Learn more",
+        "[Tuning Studio](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-studio.html)             Tailor the output that a foundation model returns to better meet your needs.                                                                                                                                                                                                                                                                                                                               You want to adjust foundation model outputs for use in your generative AI solution."
       ],
       "actual_output": "The available sources do not provide enough verified information to answer that question.",
       "citation_ids": [],
@@ -162,21 +165,21 @@
       "citation_precision": 0.0,
       "citation_recall": 0.0,
       "claim_citation_coverage": 0.0,
-      "retrieval_ms": 388.44739994965494,
-      "generation_ms": 3466.6291000321507,
-      "total_ms": 3855.0764999818057,
-      "contextual_precision": 0.2,
-      "contextual_recall": 1.0,
+      "retrieval_ms": 301.2714000069536,
+      "generation_ms": 1776.9158000010066,
+      "total_ms": 2078.18720000796,
+      "contextual_precision": 0.0,
+      "contextual_recall": 0.75,
       "answer_correctness": 0.0,
       "faithfulness": 1.0,
       "answer_relevancy": 0.0,
       "reasons": {
-        "contextual_precision": "The score is 0.20 because the first four nodes are ranked higher than the fifth node, which should be relevant as it directly lists the tuning parameters for IBM foundation models. The first four nodes provide general information, making them less precise than the fifth node.",
-        "contextual_recall": "The score is 1.00 because the expected output directly lists tuning parameter values for IBM foundation models, which aligns perfectly with the node in retrieval context, providing a clear and concise specification of the parameters without any contradictions or additional information that would lower the score.",
+        "contextual_precision": "The score is 0.00 because all five nodes provide a general overview of tuning parameters and their role in the tuning process, but none explicitly list the tuning parameters for IBM foundation models. Since all relevant nodes are ranked equally and none are ranked higher, the score is 0.00.",
+        "contextual_recall": "The score is 0.75 because the tuning parameters (batch_size, accumulate_steps, learning_rate, num_epochs) are consistently mentioned in the 4th node, while the initialization method and text are not explicitly discussed, but their absence does not significantly impact the overall relevance.",
         "answer_note": "Generator abstained on answerable query."
       },
       "errors": [],
-      "judge_ms": 24947.389699984342
+      "judge_ms": 36169.080899999244
     },
     {
       "question_id": "test_4",
@@ -190,44 +193,48 @@
         "B193A2795BDEF17A5D204CDD18188A767E2FE7B7",
         "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E",
         "9C03418999E6B01345837D9DD0F8E0410ED5CB7D",
-        "F003581774D3028EF53E61A002C20A6D36BA8E00",
-        "B193A2795BDEF17A5D204CDD18188A767E2FE7B7"
+        "B193A2795BDEF17A5D204CDD18188A767E2FE7B7",
+        "96597F608C26E68BFC4BDCA45061400D63793523"
       ],
       "retrieval_context": [
         "Tokens and tokenization \n\nA token is a collection of characters that has semantic meaning for a model. Tokenization is the process of converting the words in your prompt into tokens.\n\nYou can monitor foundation model token usage in a project on the Environments page on the Resource usage tab.\n\n Converting words to tokens and back again \n\nPrompt text is converted to tokens before being processed by foundation models.\n\nThe correlation between words and tokens is complex:",
         "For natural language models, words are converted to tokens. 256 tokens is equal to approximately 130—170 words. 128 tokens is equal to approximately 65—85 words. However, token numbers are difficult to estimate and can differ by model. For more information, see [Tokens and tokenization](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tokens.html).\n\n Evaluating the tuning experiment",
         "Tokenize\nBreak up English text into words, sentences, paragraphs, lines, characters, or by regular expression.\n\nVideo transcript\n\n\n\n1.  The Tokenize operation breaks up English text into words, sentences, paragraphs, lines, characters, or by regular expression.\n2.  The Tokenize operation is under the NATURAL LANGUAGE category.\n3.  Select the STRING column.\n4.  Available tokenize options.\n5.  Create a new column with the name WORDS.\n6.  The Tokenize operation has taken the words from the STRING column and created a new column, WORDS, with a row for each word.\n7.  The Tokenize operation shows in the Steps panel.\n\n\n\nParent topic:[Refining data](https://dataplatform.cloud.ibm.com/docs/content/wsj/refinery/refining_data.html)",
-        "A set of values of a variable at periodic points in time.\n\n time series model \n\nA model that tracks and predicts data over time.\n\n token \n\nA discrete unit of meaning or analysis in a text, such as a word or subword.\n\n tokenization \n\nThe process used in natural language processing to split a string of text into smaller units, such as words or subwords.\n\n trained model \n\nA model that is trained with actual data and is ready to be deployed to predict outcomes when presented with new data.\n\n training \n\nThe initial stage of model building, involving a subset of the source data. The model learns by example from the known data. The model can then be tested against a further, different subset for which the outcome is already known.\n\n training data",
-        "![Visualization of tokenization](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/fm-tokenization.png)\n\nNotice a few interesting points:\n\n\n\n*  Some words are broken into multiple tokens and some are not\n*  The word \"Tomatoes\" is broken into multiple tokens at the beginning, but later \"tomatoes\" is all one token\n*  Spaces are sometimes included at the beginning of a word-token and sometimes spaces are a token all by themselves\n*  Punctuation marks are tokens\n\n\n\n Token limits"
+        "![Visualization of tokenization](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/fm-tokenization.png)\n\nNotice a few interesting points:\n\n\n\n*  Some words are broken into multiple tokens and some are not\n*  The word \"Tomatoes\" is broken into multiple tokens at the beginning, but later \"tomatoes\" is all one token\n*  Spaces are sometimes included at the beginning of a word-token and sometimes spaces are a token all by themselves\n*  Punctuation marks are tokens\n\n\n\n Token limits",
+        "How tokens are counted differs by model, which makes the number of tokens difficult to estimate. For language-based foundation models, you can think of 256 tokens as about 130—170 words and 128 tokens as about 65—85 words. To learn more about tokens, see [Tokens and tokenization](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tokens.html).\n\nIf you are using the model to classify data, follow these extra guidelines:\n\n\n\n*  Try to limit the number of class labels to 10 or fewer.\n*  Include an equal number of examples of each class type.\n\n\n\nYou can use the Prompt Lab to craft examples for the training data. For more information, see [Prompt Lab](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-lab.html).\n\n JSON example"
       ],
-      "actual_output": "Tokens are a collection of characters that has semantic meaning for a model [S1]. Tokenization is the process of converting the words in your prompt into tokens [S1].",
+      "actual_output": "Tokens are collections of characters that have semantic meaning for a model. [S1]\nTokenization is the process of converting the words in your prompt into tokens. [S1]\nPrompt text is converted to tokens before being processed by foundation models. [S1]\nThe correlation between words and tokens is complex: [S2]\n256 tokens is equal to approximately 130—170 words. [S2]\n128 tokens is equal to approximately 65—85 words. [S2]",
       "citation_ids": [
-        "S1"
+        "S1",
+        "S2"
       ],
       "abstained": false,
       "cited_doc_ids": [
-        "B193A2795BDEF17A5D204CDD18188A767E2FE7B7"
+        "B193A2795BDEF17A5D204CDD18188A767E2FE7B7",
+        "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E"
       ],
-      "citation_precision": 1.0,
+      "citation_precision": 0.5,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 386.2850000150502,
-      "generation_ms": 1334.602399962023,
-      "total_ms": 1720.887399977073,
-      "contextual_precision": 0.8875,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 326.152199995704,
+      "generation_ms": 3344.475300007616,
+      "total_ms": 3670.62750000332,
+      "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.9,
-      "faithfulness": 0.5,
+      "answer_correctness": 0.8,
+      "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "reasons": {
-        "contextual_precision": "The score is 0.89 because the third node, ranked 3, discusses the Tokenize operation, which is not directly related to the definitions of tokens and tokenization. This node should be ranked lower than the relevant nodes, which are ranked 1, 2, 4, and 5.",
-        "contextual_recall": "The score is 1.00 because the expected output is fully and accurately reflected in the retrieval context, with no discrepancies or missing information.",
-        "answer_correctness": "The actual output closely aligns with the expected output, providing accurate definitions for tokens and tokenization. However, the inclusion of [S1] in the actual output is not present in the expected output, which is a minor discrepancy that does not affect the factual correctness.",
-        "faithfulness": "The score is 0.50 because the actual output incorrectly states that characters are the tokens, contradicting the context which clearly defines tokens as the collection of characters with semantic meaning.",
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), directly addressing the input's query about tokens and tokenization.",
+        "contextual_recall": "The score is 1.00 because the expected output clearly and accurately defines the concepts of tokens and tokenization, which directly aligns with the node in retrieval context.",
+        "answer_correctness": "The response accurately defines tokens and tokenization, aligning with the expected output. However, it includes additional information about the correlation between words and tokens that was not present in the expected output, which slightly exceeds the scope of the expected response.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
         "answer_relevancy": "The score is 1.00 because the output directly addresses the question about tokens and tokenization without any irrelevant statements."
       },
       "errors": [],
-      "judge_ms": 48587.375000002794
+      "judge_ms": 61588.092599995434
     },
     {
       "question_id": "test_5",
@@ -240,16 +247,16 @@
       "retrieved_doc_ids": [
         "42AE491240EF740E6A8C5CF32B817E606F554E49",
         "51747F17F413F1F34CFD73D170DE392D874D03DD",
-        "15A014C514B00FF78C689585F393E21BAE922DB2",
-        "51747F17F413F1F34CFD73D170DE392D874D03DD",
-        "B6DC15D9F3F199C8BAB5F85EDA67D50627BB3E08"
+        "B6DC15D9F3F199C8BAB5F85EDA67D50627BB3E08",
+        "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E",
+        "E5D702E67E93752155510B56A3B2F464E190EBA2"
       ],
       "retrieval_context": [
         "Random seed \n\nWhen you submit the same prompt to a model multiple times with sampling decoding, you'll usually get back different generated text each time. This variability is the result of intentional pseudo-randomness built into the decoding process. Random seed refers to the number used to generate that pseudo-random behavior.\n\n\n\n*  Supported values: Integer in the range 1 to 4 294 967 295\n*  Default: Generated based on the current server system time\n*  Use: To produce repeatable results, set the same random seed value every time.\n\n\n\n Repetition penalty \n\nIf you notice the result generated for your chosen prompt, model, and parameters consistently contains repetitive text, you can try adding a repetition penalty.",
         "Initialization method: Choose a method from the following options:\n\n\n\n*  Text: The Prompt Tuning method is used where you specify the initialization text of the prompt yourself.\n*  Random: The Prompt Tuning method is used that allows the experiment to add values that are chosen at random to include with the prompt.\n\n\n\nInitialization text: The text that you want to add. Specify a task description or instructions similar to what you use for zero-shot prompting.\n\n Managing the learning rate \n\nThe learning rate parameter determines how much to change the prompt vector when the it is adjusted. The higher the number, the greater the change to the vector.\n\n Choosing the number of training runs to complete",
-        "You can choose to start the training process by providing text that is vectorized by the experiment. Or you can let the experiment use random values in the prompt vector. Either way, unless the initial values are exactly right, they will be changed repeatedly as part of the training process. Providing your own initialization text can help the experiment reach a good result more quickly.\n\nThe result of the experiment is a tuned version of the underlying model. You submit input to the tuned model for inferencing and the model generates output that follows the tuned-for pattern.\n\nFor more information about this tuning method, read the research paper named [The Power of Scale for Parameter-Efficient Prompt Tuning](https://arxiv.org/abs/2104.08691).\n\n Learn more",
-        "Initialization method               Random, Text   Random         [Initializing prompt tuning](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-parameters.html?context=cdpaas&locale=eninitialize)                        \n Initialization text                 None           None           [Initializing prompt tuning](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-parameters.html?context=cdpaas&locale=eninitialize)                        \n Batch size                          1 - 16         16             [Segmenting the training data](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-parameters.html?context=cdpaas&locale=ensegment)",
-        "enable_random_seed      Boolean    Enables the random_seed parameter. Specify true or false. Default is false.                                                                                                                                                                                                                                                  \n random_seed             integer    The random number seed to use when shuffling data for probability estimation. Specify any integer."
+        "enable_random_seed      Boolean    Enables the random_seed parameter. Specify true or false. Default is false.                                                                                                                                                                                                                                                  \n random_seed             integer    The random number seed to use when shuffling data for probability estimation. Specify any integer.",
+        "For more information, see the [model card](https://huggingface.co/google/flan-t5-xl)\n6.  Choose how to initialize the prompt from the following options:\n\nText : Uses text that you specify.\n\nRandom : Uses values that are generated for you as part of the tuning experiment.\n\nThese options are related to the prompt tuning method for tuning models. For more information about how each option affects the tuning experiment, see [How prompt-tuning works](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-methods.htmlhow-prompt-tuning-works).\n7.  Required for the Text initialization method only: Add the initialization text that you want to include with the prompt.",
+        "Decoding\nSampling. This scenario is a creative one. Set the following parameters:\n\n\n\n*  Temperature: 0.7\n*  Top P: 1\n*  Top K: 50\n*  Random seed: 9045 (To generate different results, specify a different value for the Random seed parameter or clear the parameter.)\n\n\n\nStopping criteria\n\n\n\n*  To make sure that the model stops generating text after one list, specify a stop sequence of two newline characters. To do that, click in the Stop sequence text box, press the Enter key twice, then click Add sequence.\n*  The list will not be long, so set the Max tokens parameter to 50.\n\n\n\nSet up section\nPaste these headers and examples into the Examples area of the Set up section:\n\n\n\nTable 3. Generation few-shot examples"
       ],
       "actual_output": "The available sources do not provide enough verified information to answer that question.",
       "citation_ids": [],
@@ -258,21 +265,21 @@
       "citation_precision": 0.0,
       "citation_recall": 0.0,
       "claim_citation_coverage": 0.0,
-      "retrieval_ms": 332.3655999265611,
-      "generation_ms": 3012.8449000185356,
-      "total_ms": 3345.2104999450967,
-      "contextual_precision": 1.0,
+      "retrieval_ms": 313.821799994912,
+      "generation_ms": 4607.512500006123,
+      "total_ms": 4921.334300001035,
+      "contextual_precision": 0.7555555555555555,
       "contextual_recall": 1.0,
       "answer_correctness": 0.0,
       "faithfulness": 1.0,
       "answer_relevancy": 0.0,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because the first node, ranked 1, directly explains the concept of 'random seed' and provides relevant details, while the subsequent nodes, ranked 2, 3, 4, and 5, are irrelevant to the question. The nodes ranked as 'no' are appropriately ranked lower than the 'yes' node.",
-        "contextual_recall": "The score is 1.00 because the explanation about random seed in sentence 1 directly aligns with the node in retrieval context, providing a clear definition and its importance in experiments.",
+        "contextual_precision": "The score is 0.76 because the first, third, and fifth nodes are ranked higher as they directly address the 'random seed' parameter, while the second and fourth nodes, which discuss unrelated parameters and methods, are ranked lower. However, the second node is ranked higher than the fourth, which should be lower, slightly reducing the score.",
+        "contextual_recall": "The score is 1.00 because the expected output clearly explains the concept of a random seed and its importance in ensuring reproducibility, which directly aligns with the node in retrieval context.",
         "answer_note": "Generator abstained on answerable query."
       },
       "errors": [],
-      "judge_ms": 12394.535699975677
+      "judge_ms": 21780.394899993553
     },
     {
       "question_id": "test_6",
@@ -287,37 +294,47 @@
         "6049D5AA5DE41309E6281534A464ABD6898A758C",
         "B2117B2CD0FEA469149B23FACB6A9F7F32905AFD",
         "38DBE0E16434502696281563802B76F3E38B25D2",
-        "0E6365D1DD3EC522C4DA68B662F05A0120617593"
+        "6049D5AA5DE41309E6281534A464ABD6898A758C"
       ],
       "retrieval_context": [
         "Use prompt variables to build reusable prompts \n\nAdd flexibility to your prompts with prompt variables. Prompt variables function as placeholders in the static text of your prompt input that you can replace with text dynamically at inference time. You can save prompt variable names and default values in a prompt template asset to reuse yourself or share with collaborators in your project. For more information, see [Building reusable prompts](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-variables.html).\n\n Announcing support for Python 3.10 and R4.2 frameworks and software specifications on runtime 23.1 \n\n9 Nov 2023\n\nAction required",
         "Building reusable prompts \n\nPrompt engineering to find effective prompts for a model takes time and effort. Stretch the benefits of your work by building prompts that you can reuse and share with others.\n\nA great way to add flexibility to a prompt is to add prompt variables. A prompt variable is a placeholder keyword that you include in the static text of your prompt at creation time and replace with text dynamically at run time.\n\n Using variables to change prompt text dynamically \n\nVariables help you to generalize a prompt so that it can be reused more easily.\n\nFor example, a prompt for a generative task might contain the following static text:\n\nWrite a story about a dog.",
         "Deploying a prompt template \n\nDeploy a prompt template so you can add it to a business workflow or so you can evaluate the prompt template to measure performance.\n\n Before you begin \n\nSave a prompt template that contains at least one variable as a project asset. See [Building reusable prompts](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-variables.html).\n\n Promote a prompt template to a deployment space \n\nTo deploy a prompt template, complete the following steps:\n\n\n\n1.  Open the project containing the prompt template.\n2.  Click Promote to space for the template.",
         "Working with saved prompt templates \n\nTo continue working with a saved prompt, open it from the Saved prompt templates tab of the Prompt Lab.\n\nWhen you open a saved prompt template, Autosave is on, which means that any changes you make to the prompt will be reflected in the saved prompt template asset. If you want the prompt template that you saved to remain unchanged, click New prompt to start a new prompt.\n\nFor more information, see [Building reusable prompts](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-variables.html).\n\n Working with saved prompt sessions \n\nTo continue working with a saved prompt session, open it from the History tab of the Prompt Lab.",
-        "Before you begin \n\nBefore you can track a prompt template, these conditions must be met.\n\n\n\n*  Be an administrator or editor for the project that contains the prompt template.\n*  The prompt template must include at least one variable. For more information, see [Building reusable prompts](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-variables.html).\n\n\n\nWatch this video to see how to track a prompt template in an AI use case.\n\nThis video provides a visual method to learn the concepts and tasks in this documentation.\n\n Tracking a prompt template or machine learning model in an AI use case \n\nYou can add a prompt template to an AI use case from a project or space."
+        "Examples of reusing prompts \n\nThe following examples help illustrate ways that using prompt variables can add versatility to your prompts.\n\n\n\n*  [Thank you note example](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-variables.html?context=cdpaas&locale=enthank-you-example)\n*  [Devil's advocate example](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-variables.html?context=cdpaas&locale=endevil-example)\n\n\n\n Thank you note example \n\nReplace static text in the Thank you note generation built-in sample prompt with variables to make the prompt reusable.\n\nTo add versatility to a built-in prompt, complete the following steps:"
       ],
-      "actual_output": "The available sources do not provide enough verified information to answer that question.",
-      "citation_ids": [],
-      "abstained": true,
-      "cited_doc_ids": [],
+      "actual_output": "To build reusable prompts, save a prompt template that contains at least one variable as a project asset [S3]. This allows you to add flexibility to your prompts with prompt variables, which function as placeholders in the static text of your prompt input that you can replace with text dynamically at inference time [S1]. \n\nFor more information, see [Building reusable prompts](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-variables.html) [S1].",
+      "citation_ids": [
+        "S3",
+        "S1"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "B2117B2CD0FEA469149B23FACB6A9F7F32905AFD",
+        "5BC1631D896899D03E7D8DD2296C21656DD169FF"
+      ],
       "citation_precision": 0.0,
       "citation_recall": 0.0,
-      "claim_citation_coverage": 0.0,
-      "retrieval_ms": 374.1846999619156,
-      "generation_ms": 8429.285800084472,
-      "total_ms": 8803.470500046387,
-      "contextual_precision": 1.0,
+      "claim_citation_coverage": 1.0,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 301.63079999329057,
+      "generation_ms": 5137.2429999901215,
+      "total_ms": 5438.873799983412,
+      "contextual_precision": 0.8666666666666667,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.0,
-      "faithfulness": 1.0,
-      "answer_relevancy": 0.0,
+      "answer_correctness": 0.7,
+      "faithfulness": 0.3333333333333333,
+      "answer_relevancy": 1.0,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing clear and direct information on how to build reusable prompts through the use of prompt variables.",
-        "contextual_recall": "The score is 1.00 because the expected output directly aligns with the content of the 2nd node in the retrieval context, providing a clear and concise explanation of prompt variables.",
-        "answer_note": "Generator abstained on answerable query."
+        "contextual_precision": "The score is 0.87 because the first, second, and fifth nodes are ranked higher and are relevant to the input, while the third and fourth nodes, which are irrelevant, are ranked lower. However, the fifth node, although relevant, is ranked lower than the third and fourth nodes, which slightly reduces the precision.",
+        "contextual_recall": "The score is 1.00 because the expected output directly aligns with the content provided in the node in retrieval context, offering a clear explanation of prompt variables without any contradictions or additional information that would lower the score.",
+        "answer_correctness": "The actual output provides relevant information about building reusable prompts, including the use of S3 for project assets and prompt variables. However, it does not fully align with the expected output, which focuses solely on the concept of prompt variables without mentioning S3 or dynamic replacement. The discrepancy is not significant in terms of factual correctness but lacks the specificity of the expected output.",
+        "faithfulness": "The score is 0.33 because the actual output does not present any contradictions with the retrieval context, but the low score suggests there might be other issues with the output's faithfulness that are not captured by the provided contradictions.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that would lower the score. The response is focused on the input query about building reusable prompts."
       },
       "errors": [],
-      "judge_ms": 20721.176899969578
+      "judge_ms": 62589.0756000008
     },
     {
       "question_id": "test_7",
@@ -329,52 +346,40 @@
       ],
       "retrieved_doc_ids": [
         "78A8C07B83DF1B01276353D098E84F12304636E2",
-        "B1AF301F18E6444DA2842CC71F9AC38505EE5E1F",
         "C038BA342A00562BCB7A569E4E2ACB7349C9CEF9",
-        "C038BA342A00562BCB7A569E4E2ACB7349C9CEF9",
-        "C038BA342A00562BCB7A569E4E2ACB7349C9CEF9"
+        "E5D702E67E93752155510B56A3B2F464E190EBA2",
+        "78A8C07B83DF1B01276353D098E84F12304636E2",
+        "78A8C07B83DF1B01276353D098E84F12304636E2"
       ],
       "retrieval_context": [
         "Prompt Lab \n\nIn the Prompt Lab in IBM watsonx.ai, you can experiment with prompting different foundation models, explore sample prompts, and save and share your best prompts.\n\nYou use the Prompt Lab to engineer effective prompts that you submit to deployed foundation models for inferencing. You do not use the Prompt Lab to create new foundation models.\n\nThis video provides a visual method to learn the concepts and tasks in this documentation.\n\n Requirements \n\nIf you signed up for watsonx.ai and you have a sandbox project, all requirements are met and you're ready to use the Prompt Lab.\n\nYou must meet these requirements to use the Prompt Lab:",
-        "Foundation models Python library \n\nYou can prompt foundation models in IBM watsonx.ai programmatically by using the Python library.\n\nThe Watson Machine Learning Python library is a publicly available library that you can use to work with Watson Machine Learning services. The Watson Machine Learning service hosts the watsonx.ai foundation models.\n\n Using the Python library \n\nAfter you create a prompt in the Prompt Lab, you can save the prompt as a notebook, and then edit the notebook. Using the generated notebook as a starting point is useful because it handles the initial setup steps, such as getting credentials and the project ID information for you.\n\nIf you want to work with the models directly from a notebook, you can do so by using the Watson Machine Learning Python library.",
         "Quick start: Prompt a foundation model using Prompt Lab \n\nTake this tutorial to learn how to use the Prompt Lab in watsonx.ai. There are usually multiple ways to prompt a foundation model for a successful result. In the Prompt Lab, you can experiment with prompting different foundation models, explore sample prompts, as well as save and share your best prompts. See [Prompt tips](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-tips.html) to help you successfully prompt most text-generating foundation models.\n\nRequired services : Watson Studio : Watson Machine Learning\n\nYour basic workflow includes these tasks:",
-        "Required services : Watson Studio : Watson Machine Learning\n\nYour basic workflow includes these tasks:\n\n\n\n1.  Open a project. Projects are where you can collaborate with others to work with data.\n2.  Open the Prompt Lab. The Prompt Lab lets you experiment with prompting different foundation models, explore sample prompts, as well as save and share your best prompts.\n3.  Type your prompt in the prompt editor. You can type prompts in either freeform and structured mode.\n4.  Select the model to use. You can submit your prompt to any of the models supported by watsonx.ai.\n5.  Save your work as a projet asset. Saving your work as a project asset makes your work available to collaborators in the current project.\n\n\n\n Read about prompting a foundation model",
-        "Read about prompting a foundation model \n\nFoundation models are very large AI models. They have billions of parameters and are trained on terabytes of data. Foundation models can perform a variety of tasks, including text-, code-, or image generation, classification, conversation, and more. Large language models are a subset of foundation models used for text- and code-related tasks. In IBM watsonx.ai, there is a collection of deployed large language models that you can use, as well as tools for experimenting with prompts.\n\n[Read more about Prompt Lab](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-lab.html)\n\n Watch a video about prompting a foundation model"
+        "Sample foundation model prompts for common tasks \n\nTry these samples to learn how different prompts can guide foundation models to do common tasks.\n\n How to use this topic \n\nExplore the sample prompts in this topic:\n\n\n\n*  Copy and paste the prompt text and input parameter values into the Prompt Lab in IBM watsonx.ai\n*  See what text is generated.\n*  See how different models generate different output.\n*  Change the prompt text and parameters to see how results vary.\n\n\n\nThere is no one right way to prompt foundation models. But patterns have been found, in academia and industry, that work fairly reliably. Use the samples in this topic to build your skills and your intuition about prompt engineering through experimentation.",
+        "In the command, there is a placeholder for an IBM Cloud IAM token. For information about generating the access token, see [Generating an IBM Cloud IAM token](https://cloud.ibm.com/docs/account?topic=account-iamtoken_from_apikey).\n\n Programmatic alternative to the Prompt Lab \n\nThe Prompt Lab graphical interface is a great place to experiment and iterate with your prompts. However, you can also prompt foundation models in watsonx.ai programmatically by using the Python library. For details, see [Foundation models Python library](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-python-lib.html).\n\n Available prompts \n\nIn the side panel, you can access sample prompts, your session history, and saved prompts.\n\n Samples",
+        "You must meet these requirements to use the Prompt Lab:\n\n\n\n*  You must have a project.\n*  You must have the Editor or Admin role in the project.\n*  The project must have an associated Watson Machine Learning service instance. Otherwise, you are prompted to associate the service when you open the Prompt Lab.\n\n\n\n Creating and running a prompt \n\nTo create and run a new prompt, complete the following steps:\n\n\n\n1.  From the [watsonx.ai home page](https://dataplatform.cloud.ibm.com/wx/home?context=wx), choose a project, and then click Experiment with foundation models and build prompts."
       ],
-      "actual_output": "You can experiment with prompting different foundation models, explore sample prompts, and save and share your best prompts in the Prompt Lab [S1]. \n\nThe Prompt Lab lets you experiment with prompting different foundation models, explore sample prompts, as well as save and share your best prompts [S1]. \n\nYou can type prompts in either freeform and structured mode in the prompt editor [S4]. \n\nYou can submit your prompt to any of the models supported by watsonx.ai [S4]. \n\nYou can save your work as a project asset, making your work available to collaborators in the current project [S4]. \n\nThe Prompt Lab is a visual method to learn the concepts and tasks in this documentation [S2]. \n\nYou can use the Watson Machine Learning Python library to work with Watson Machine Learning services, including prompting foundation models programmatically [S2]. \n\nYou can use the generated notebook as a starting point for working with models directly from a notebook [S2]. \n\nThere are usually multiple ways to prompt a foundation model for a successful result [S3]. \n\nYou can find more information about Prompt Lab and how to use it in the provided tutorials and documentation [S3]. \n\nFoundation models are very large AI models that can perform a variety of tasks, including text-, code-, or image generation, classification, conversation, and more [S5]. \n\nLarge language models are a subset of foundation models used for text- and code-related tasks [S5]. \n\nIn IBM watsonx.ai, there is a collection of deployed large language models that you can use, as well as tools for experimenting with prompts [S5].",
-      "citation_ids": [
-        "S1",
-        "S4",
-        "S2",
-        "S3",
-        "S5"
-      ],
-      "abstained": false,
-      "cited_doc_ids": [
-        "78A8C07B83DF1B01276353D098E84F12304636E2",
-        "C038BA342A00562BCB7A569E4E2ACB7349C9CEF9",
-        "B1AF301F18E6444DA2842CC71F9AC38505EE5E1F"
-      ],
-      "citation_precision": 0.2,
-      "citation_recall": 1.0,
-      "claim_citation_coverage": 1.0,
-      "retrieval_ms": 400.0619000289589,
-      "generation_ms": 10013.989300001413,
-      "total_ms": 10414.051200030372,
-      "contextual_precision": 0.8875,
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "cited_doc_ids": [],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "claim_citation_coverage": 0.0,
+      "retrieval_ms": 392.0666999911191,
+      "generation_ms": 12513.514599995688,
+      "total_ms": 12905.581299986807,
+      "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.8,
-      "faithfulness": 0.8333333333333334,
-      "answer_relevancy": 0.5333333333333333,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
       "reasons": {
-        "contextual_precision": "The score is 0.89 because the first, third, and fourth nodes are ranked higher as they directly address the functionalities of the Prompt Lab and align with the input, while the second node, ranked third, discusses an unrelated topic (the Python library) and is thus ranked lower.",
-        "contextual_recall": "The score is 1.00 because all sentences in the expected output are clearly and accurately attributed to the node(s) in retrieval context, providing a comprehensive description of the Prompt Lab's functionality and usage.",
-        "answer_correctness": "The actual output provides accurate and relevant information about the functionalities of the Prompt Lab in IBM watsonx.ai, matching the expected output in terms of accuracy and relevance. However, it includes additional details not present in the expected output, such as the ability to type prompts in freeform and structured mode, and the use of the Watson Machine Learning Python library, which are not directly related to the core functionalities described in the expected output.",
-        "faithfulness": "The score is 0.83 because the actual output incorrectly includes references to structured mode and the Prompt Lab, which are not present in the retrieval context.",
-        "answer_relevancy": "The score is 0.53 because the response directly addresses the functionalities of the Prompt Lab in IBM Watsonx.ai and how it aids in crafting and optimizing prompts, with no irrelevant statements identified."
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher than the irrelevant nodes (nodes 4 and 5), which provide additional but not directly related information. This ensures that the most pertinent information is prioritized, making the retrieval highly precise.",
+        "contextual_recall": "The score is 1.00 because all sentences in the expected output are clearly and accurately attributed to the node(s) in retrieval context, providing a comprehensive explanation of the Prompt Lab's functionality and usage.",
+        "answer_note": "Generator abstained on answerable query."
       },
       "errors": [],
-      "judge_ms": 90945.3565001022
+      "judge_ms": 29561.410199996317
     },
     {
       "question_id": "test_8",
@@ -398,7 +403,7 @@
         "Initializing prompt tuning \n\nWhen you create an experiment, you can choose whether to specify your own text to serve as the initial prompt vector or let the experiment generate it for you. These new tokens start the training process either in random positions, or based on the embedding of a vocabulary or instruction that you specify in text. Studies show that as the size of the underlying model grows beyond 10 billion parameters, the initialization method that is used becomes less important.\n\nThe choice that you make when you create the tuning experiment customizes how the prompt is initialized.\n\nInitialization method: Choose a method from the following options:",
         "For more information, see the [model card](https://huggingface.co/google/flan-t5-xl)\n6.  Choose how to initialize the prompt from the following options:\n\nText : Uses text that you specify.\n\nRandom : Uses values that are generated for you as part of the tuning experiment.\n\nThese options are related to the prompt tuning method for tuning models. For more information about how each option affects the tuning experiment, see [How prompt-tuning works](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-tuning-methods.htmlhow-prompt-tuning-works).\n7.  Required for the Text initialization method only: Add the initialization text that you want to include with the prompt."
       ],
-      "actual_output": "To avoid repetitive text in prompt tuning experiments, try increasing the repetition penalty parameter [S1].",
+      "actual_output": "To avoid repetitive text in prompt tuning experiments, you can try increasing the repetition penalty parameter [S1]. The recommended approach is to set moderately low values for the temperature, top-p, and top-k parameters [S1].",
       "citation_ids": [
         "S1"
       ],
@@ -409,23 +414,25 @@
       "citation_precision": 0.0,
       "citation_recall": 0.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 447.09060003515333,
-      "generation_ms": 866.6415999177843,
-      "total_ms": 1313.7321999529377,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 420.9040999994613,
+      "generation_ms": 3639.0863999986323,
+      "total_ms": 4059.9904999980936,
       "contextual_precision": 1.0,
       "contextual_recall": 0.2,
-      "answer_correctness": 0.8,
+      "answer_correctness": 0.7,
       "faithfulness": 0.0,
-      "answer_relevancy": 1.0,
+      "answer_relevancy": 0.5,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because the first node directly addresses the question by providing a specific method to avoid repetitive text, while the subsequent nodes are irrelevant and ranked lower, maintaining high contextual precision.",
+        "contextual_precision": "The score is 1.00 because the first node directly addresses the question by providing a specific method to avoid repetitive text, while the subsequent nodes are irrelevant and ranked lower, maintaining the high precision.",
         "contextual_recall": "The score is 0.20 because the expected output discusses implementing a repetition penalty to reduce repetitive text, which is directly supported by node 1 in the retrieval context. However, the unsupportive reasons provide unrelated suggestions about training processes and prompt tuning, which do not align with the expected output's focus on repetition penalty.",
-        "answer_correctness": "The actual output provides a relevant solution by suggesting to increase the repetition penalty parameter, which aligns with the expected output's recommendation to adjust the repetition penalty. However, it lacks the detailed explanation provided in the expected output, such as the impact on diversity and variability. This omission slightly reduces the score.",
-        "faithfulness": "The score is 0.00 because the actual output incorrectly introduced a non-existent parameter (repetition penalty) that contradicts the absence of such a parameter in the retrieval context.",
-        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about avoiding repetitive text in prompt tuning experiments."
+        "answer_correctness": "The response provides relevant advice on avoiding repetitive text, but it does not fully align with the expected output by not mentioning the repetition penalty directly and providing less detailed information on its implementation. It also lacks the explanation about the effect of adjusting the penalty value on the output diversity.",
+        "faithfulness": "The score is 0.00 because the actual output incorrectly includes parameters (repetition penalty, temperature, top-p, top-k) that are not present in the retrieval context.",
+        "answer_relevancy": "The score is 0.50 because the output suggests setting other parameters which may or may not help with repetition, rather than directly addressing how to avoid repetitive text. This makes the response somewhat relevant but not fully addressing the core question."
       },
       "errors": [],
-      "judge_ms": 47151.10689995345
+      "judge_ms": 65883.06809999631
     },
     {
       "question_id": "test_9",
@@ -460,23 +467,25 @@
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 367.652399931103,
-      "generation_ms": 1163.7431000126526,
-      "total_ms": 1531.3954999437556,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 348.13179999764543,
+      "generation_ms": 1256.62509999529,
+      "total_ms": 1604.7568999929354,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.7,
+      "answer_correctness": 0.8,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "reasons": {
         "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing clear and consistent information about the persistence and deletion of unsaved prompt text.",
         "contextual_recall": "The score is 1.00 because the expected output clearly explains the behavior of unsaved prompt text, which directly aligns with the node in retrieval context, indicating a perfect match.",
-        "answer_correctness": "The response correctly identifies that unsaved prompt text persists until a page refresh, but it omits the user's decision to save progress, which is a key part of the expected output. This discrepancy slightly reduces the accuracy and completeness of the information provided.",
+        "answer_correctness": "The response accurately states that unsaved prompt text persists until a page refresh, but it omits the part about the user deciding not to save their progress. This minor omission does not significantly affect the factual correctness, but it could provide a more complete picture of the behavior.",
         "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
-        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that would lower the score. The response directly addresses the query about unsaved prompt text in Prompt Lab."
+        "answer_relevancy": "The score is 1.00 because the response directly addresses the questions about unsaved prompt text in Prompt Lab and does not include any irrelevant statements."
       },
       "errors": [],
-      "judge_ms": 37614.71640004311
+      "judge_ms": 46903.025200008415
     },
     {
       "question_id": "test_10",
@@ -500,38 +509,42 @@
         "![Deployed prompt template](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/images/wx-gov-deployment.png){: width=\"100%\" } ### View the deployed prompt template Follow these steps to view the deployed prompt template in its current phase of the lifecycle: 1. View the deployment when it is ready. The API reference tab provides information for you to use the prompt template deployment in your application. 1. Click the Test tab. The Test tab allows you to submit an instruction and Input to test the deployment. 1. Click Generate. 1. Click the AI Factsheet tab. The AI Factsheet shows that the prompt template is now in the operate phase. 1. Scroll down, and click the arrow for more details. 1. Select the Evaluation > Operate > Deployment 1 page. 1. Click the View details",
         "Learn more \n\n\n\n*  See [Deploying a prompt template](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/prompt-template-deploy.html) for details on preparing a prompt template for production.\n*  See [Evaluating prompt templates](https://dataplatform.cloud.ibm.com/docs/content/wsj/model/wos-eval-prompt.html) for details on evaluating a prompt template for dimensions such as accuracy or to test for the presence of hateful or abusive speech.\n\n\n\nParent topic:[Tracking assets in an AI use case](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/xgov-tracking-overview.html)"
       ],
-      "actual_output": "Here is the rewritten draft answer:\n\nYou can deploy a prompt template to test and validate assets, and to deploy assets for productive use [S1]. A deployment space is used to organize the assets for deployments and to manage access to deployed assets [S2]. After you save a prompt template as a project asset, you can promote it to a deployment space [S3].",
+      "actual_output": "You can deploy a prompt template to measure performance and evaluate the prompt template to understand how your model generates responses [S1]. Before you begin, save a prompt template that contains at least one variable as a project asset [S2]. To deploy a prompt template, complete the following steps: Open the project containing the prompt template and click Promote to space for the template [S3]. After you save a prompt template as a project asset, you can promote it to a deployment space [S4]. You can evaluate prompt templates in deployment spaces to measure the performance of foundation model tasks and understand how your model generates responses [S2].",
       "citation_ids": [
         "S1",
         "S2",
-        "S3"
+        "S3",
+        "S4"
       ],
       "abstained": false,
       "cited_doc_ids": [
         "B2117B2CD0FEA469149B23FACB6A9F7F32905AFD",
         "F8EBEE6125BEE635DD8AF7BF2F6340D58CE99958",
-        "09897DCF1128D66144D2B165564C228C16CD5EC5"
+        "09897DCF1128D66144D2B165564C228C16CD5EC5",
+        "7FEB0313C4AA5133F215A847F2ABAA025E83BB38"
       ],
-      "citation_precision": 0.3333333333333333,
+      "citation_precision": 0.25,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 369.3942999234423,
-      "generation_ms": 2774.313800036907,
-      "total_ms": 3143.7080999603495,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 314.25869998929556,
+      "generation_ms": 4522.820300000603,
+      "total_ms": 4837.078999989899,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.2,
-      "faithfulness": 0.8,
-      "answer_relevancy": 0.3333333333333333,
+      "answer_correctness": 0.4,
+      "faithfulness": 0.6,
+      "answer_relevancy": 0.8,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because the first node directly addresses the reason for deploying a prompt template, while the subsequent nodes, ranked 2 to 5, provide additional context or steps that are not directly relevant to answering the question. These 'no' verdicts are appropriately ranked lower.",
+        "contextual_precision": "The score is 1.00 because the first node directly answers the question of why a prompt template should be deployed, while the subsequent nodes, ranked 2 to 5, provide additional context or steps that are not directly relevant to the core question, hence they are ranked lower.",
         "contextual_recall": "The score is 1.00 because the expected output directly aligns with the node in the retrieval context, providing clear instructions on deploying a prompt template for business workflow integration or performance evaluation.",
-        "answer_correctness": "The actual output diverges significantly from the expected output, as it introduces concepts not aligned with the input question, such as deployment spaces and project assets. The expected output focuses on the purpose of deploying a prompt template in a business workflow or for performance evaluation, which is not addressed in the actual output.",
-        "faithfulness": "The score is 0.80 because the actual output incorrectly generalizes the use of prompt templates for testing and validation across all assets, while the context only refers to pre-production spaces.",
-        "answer_relevancy": "The score is 0.33 because the output includes statements that do not directly address the purpose of deploying a prompt template, such as managing assets, which are irrelevant to the input question."
+        "answer_correctness": "The actual output contains some relevant information but diverges significantly from the expected output. It provides detailed steps for deploying a prompt template, which is not aligned with the expected output that focuses on the purpose of deployment. The actual output also includes redundant information and steps [S1], [S2], [S3], [S4] that are not present in the expected output, leading to a score of 4.",
+        "faithfulness": "The score is 0.60 because the actual output incorrectly assumes the presence of a 'Test tab' for deployment, which is not mentioned in the context, and it also omits the requirement to save a prompt template as a project asset before promotion.",
+        "answer_relevancy": "The score is 0.80 because the output did not address the specific question about why to deploy a prompt template, but the irrelevant statement about saving a prompt template as a project asset was included, which detracts from the focus on deployment."
       },
       "errors": [],
-      "judge_ms": 47159.81209999882
+      "judge_ms": 74038.68339999462
     },
     {
       "question_id": "test_11",
@@ -553,34 +566,38 @@
         "algorithm \n\nA formula applied to data to determine optimal ways to solve analytical problems.\n\n analytics \n\nThe science of studying data in order to find meaningful patterns in the data and draw conclusions based on those patterns.\n\n appropriate trust \n\nIn an AI system, an amount of trust that is calibrated to its accuracy, reliability, and credibility.\n\n artificial intelligence (AI) \n\nThe capability to acquire, process, create and apply knowledge in the form of a model to make predictions, recommendations or decisions.\n\n artificial intelligence system (AI system)",
         "Value alignment \n\n[Hallucination](https://dataplatform.cloud.ibm.com/docs/content/wsj/ai-risk-atlas/hallucination.html)New[Toxic output](https://dataplatform.cloud.ibm.com/docs/content/wsj/ai-risk-atlas/toxic-output.html)New[Trust calibration](https://dataplatform.cloud.ibm.com/docs/content/wsj/ai-risk-atlas/trust-calibration.html)New[Physical harm](https://dataplatform.cloud.ibm.com/docs/content/wsj/ai-risk-atlas/physical-harm.html)New[Benign advice](https://dataplatform.cloud.ibm.com/docs/content/wsj/ai-risk-atlas/benign-advice.html)New[Improper usage](https://dataplatform.cloud.ibm.com/docs/content/wsj/ai-risk-atlas/improper-usage.html)New![icon for misuse risk](https://dataplatform.cloud.ibm.com/docs/content/wsj/ai-risk-atlas/images/risk-misuse.svg)\n\n Misuse"
       ],
-      "actual_output": "Trust calibration is the process of evaluating and adjusting one's trust in an AI system based on factors such as its accuracy, reliability, and credibility [S2].",
+      "actual_output": "Trust calibration presents problems when a person places too little or too much trust in an AI model's guidance, resulting in poor decision making [S1]. It is the process of evaluating and adjusting one’s trust in an AI system based on factors such as its accuracy, reliability, and credibility [S2].",
       "citation_ids": [
+        "S1",
         "S2"
       ],
       "abstained": false,
       "cited_doc_ids": [
+        "C9769E4047FAF3C5F55B2A7BD5FCCE3E321870E6",
         "F003581774D3028EF53E61A002C20A6D36BA8E00"
       ],
-      "citation_precision": 1.0,
+      "citation_precision": 0.5,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 358.62629988696426,
-      "generation_ms": 1108.125500031747,
-      "total_ms": 1466.7517999187112,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 368.4964999993099,
+      "generation_ms": 2058.1912999914493,
+      "total_ms": 2426.6877999907592,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 1.0,
+      "answer_correctness": 0.9,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because the first node, which explicitly defines trust calibration, is ranked first. The subsequent nodes, though related, do not directly provide the definition and are ranked lower, which aligns with the input's requirement.",
+        "contextual_precision": "The score is 1.00 because all relevant nodes are ranked higher than irrelevant nodes, with the first node correctly defining trust calibration. Nodes 2, 3, and 4, which are irrelevant, are ranked lower, making the precision score perfect.",
         "contextual_recall": "The score is 1.00 because the expected output clearly and concisely defines trust calibration without any contradictions or ambiguities, making it directly relevant to the node in the retrieval context.",
-        "answer_correctness": "The actual output matches the expected output exactly, providing a clear and accurate definition of trust calibration. There are no discrepancies that affect factual correctness.",
+        "answer_correctness": "The actual output accurately defines trust calibration and includes relevant information from the input, aligning well with the expected output. However, it introduces a reference [S1] that is not present in the expected output, which is not a significant discrepancy for factual correctness.",
         "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
         "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the definition of trust calibration."
       },
       "errors": [],
-      "judge_ms": 30682.227499899454
+      "judge_ms": 35126.969799996004
     },
     {
       "question_id": "test_12",
@@ -594,38 +611,46 @@
         "717B697E0045B5D7DFF6ACC93AD5DEC98E27EBDC",
         "F975B9964D088181CF34A1341083BC82053812D8",
         "D05F366AFC5726DC1A258EDC3689067381EFDECC",
-        "9A83A33ABB4C6A12A7457D3711C2511EB3982B2C",
-        "5FE3DE32EFB5DEA4094DCA22CBC77E24D23EF67A"
+        "EEC0EB0502DEF7B7ADB112F8D7D4C38E1F6D9170",
+        "C2185A8C9156C6B38D76BD3FD29A833D96A5762B"
       ],
       "retrieval_context": [
         "Flow and SuperNode parameters \n\nYou can define parameters for use in CLEM expressions and in scripting. They are, in effect, user-defined variables that are saved and persisted with the current flow or SuperNode and can be accessed from the user interface as well as through scripting.\n\nIf you save a flow, for example, any parameters you set for that flow are also saved. (This distinguishes them from local script variables, which can be used only in the script in which they are declared.) Parameters are often used in scripting to control the behavior of the script, by providing information about fields and values that don't need to be hard coded in the script.",
         "Values and data types \n\nCLEM expressions are similar to formulas constructed from values, field names, operators, and functions. The simplest valid CLEM expression is a value or a field name.\n\nExamples of valid values are:\n\n3\n1.79\n'banana'\n\nExamples of field names are:\n\nProduct_ID\n'$P-NextField'\n\nwhere Product is the name of a field from a market basket data set, '$P-NextField' is the name of a parameter, and the value of the expression is the value of the named field. Typically, field names start with a letter and may also contain digits and underscores (_). You can use names that don't follow these rules if you place the name within quotation marks. CLEM values can be any of the following:",
         "About CLEM \n\nThe Control Language for Expression Manipulation (CLEM) is a powerful language for analyzing and manipulating the data that streams through an SPSS Modeler flow. Data miners use CLEM extensively in flow operations to perform tasks as simple as deriving profit from cost and revenue data or as complex as transforming web log data into a set of fields and records with usable information.\n\nCLEM is used within SPSS Modeler to:\n\n\n\n*  Compare and evaluate conditions on record fields\n*  Derive values for new fields\n*  Derive new values for existing fields\n*  Reason about the sequence of records\n*  Insert data from records into reports",
-        "String functions \n\nWith CLEM, you can run operations to compare strings, create strings, or access characters.\n\nIn CLEM, a string is any sequence of characters between matching double quotation marks (\"string quotes\"). Characters (CHAR) can be any single alphanumeric character. They're declared in CLEM expressions using single back quotes in the form of  <character> , such as  z ,  A , or  2 . Characters that are out-of-bounds or negative indices to a string will result in undefined behavior.\n\nNote: Comparisons between strings that do and do not use SQL pushback may generate different results where trailing spaces exist.\n\n\n\nCLEM string functions\n\nTable 1. CLEM string functions",
-        "Functions handling blanks and null values \n\nUsing CLEM, you can specify that certain values in a field are to be regarded as \"blanks,\" or missing values.\n\nThe following functions work with blanks.\n\n\n\nCLEM blank and null value functions\n\nTable 1. CLEM blank and null value functions\n\n Function                  Result     Description"
+        "Numeric functions \n\nCLEM contains a number of commonly used numeric functions.\n\n\n\nCLEM numeric functions\n\nTable 1. CLEM numeric functions\n\n Function          Result     Description",
+        "Dates \n\nDate calculations are based on a \"baseline\" date, which is specified in the flow properties. The default baseline date is 1 January 1900.\n\nThe CLEM language supports the following date formats.\n\n\n\nCLEM language date formats\n\nTable 1. CLEM language date formats\n\n Format         Examples"
       ],
-      "actual_output": "The available sources do not provide enough verified information to answer that question.",
-      "citation_ids": [],
-      "abstained": true,
-      "cited_doc_ids": [],
-      "citation_precision": 0.0,
-      "citation_recall": 0.0,
-      "claim_citation_coverage": 0.0,
-      "retrieval_ms": 292.3280999530107,
-      "generation_ms": 7263.670700020157,
-      "total_ms": 7555.9987999731675,
+      "actual_output": "Parameters in CLEM are user-defined variables that are saved and persisted with the current flow or SuperNode [S1]. They are often used in scripting to control the behavior of the script, by providing information about fields and values that don't need to be hard coded in the script [S1]. Parameters are typically used in scripting to control the behavior of the script, by providing information about fields and values that don't need to be hard coded in the script [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "717B697E0045B5D7DFF6ACC93AD5DEC98E27EBDC"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "claim_citation_coverage": 1.0,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 272.00949999678414,
+      "generation_ms": 3899.6253999939654,
+      "total_ms": 4171.63489999075,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.0,
+      "answer_correctness": 0.8,
       "faithfulness": 1.0,
-      "answer_relevancy": 0.0,
+      "answer_relevancy": 1.0,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because the first two nodes, ranked 1 and 2, are relevant to the input and provide accurate information about parameters in CLEM. The remaining nodes, ranked 3 to 5, are irrelevant as they do not address the definition or usage of parameters in CLEM, which is why they are ranked lower.",
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant node (node 3), providing clear and direct information about parameters in CLEM.",
         "contextual_recall": "The score is 1.00 because the expected output directly aligns with the information provided in the node of the retrieval context, without any contradictions or missing details.",
-        "answer_note": "Generator abstained on answerable query."
+        "answer_correctness": "The actual output accurately describes parameters in CLEM, aligning with the expected output in terms of key details such as being user-defined variables saved with the current flow or SuperNode. However, it does not mention that parameters can be accessed from the user interface, which is a relevant detail in the expected output. This omission is not significant enough to affect factual correctness but could provide a more comprehensive answer.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could detract from the question about parameters in CLEM, and the score is at its current value as there are no identified issues to increase it further."
       },
       "errors": [],
-      "judge_ms": 19910.63810000196
+      "judge_ms": 45315.63669999014
     },
     {
       "question_id": "test_13",
@@ -656,21 +681,21 @@
       "citation_precision": 0.0,
       "citation_recall": 0.0,
       "claim_citation_coverage": 0.0,
-      "retrieval_ms": 348.0746999848634,
-      "generation_ms": 2382.3322999523953,
-      "total_ms": 2730.4069999372587,
+      "retrieval_ms": 297.51109999779146,
+      "generation_ms": 3198.0614999920363,
+      "total_ms": 3495.5725999898277,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
       "answer_correctness": 0.0,
       "faithfulness": 1.0,
       "answer_relevancy": 0.0,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because the first node, which defines 'data warehouse', is ranked first and is relevant to the input. The second node, which states that other contexts do not provide additional relevant information, is ranked second and is also correct but not as directly relevant.",
+        "contextual_precision": "The score is 1.00 because the first node directly answers the question about what a data warehouse is, while the subsequent nodes, ranked 2 to 5, are irrelevant and do not provide any useful information. The ranking of irrelevant nodes lower than the relevant node ensures a high precision score.",
         "contextual_recall": "The score is 1.00 because the expected output clearly and accurately describes the purpose and functionality of a data warehouse, which directly aligns with the information provided in the node in the retrieval context.",
         "answer_note": "Generator abstained on answerable query."
       },
       "errors": [],
-      "judge_ms": 13272.98799995333
+      "judge_ms": 18976.924600006896
     },
     {
       "question_id": "test_14",
@@ -684,15 +709,15 @@
         "43785386700CF73E37A8F76ADC4EF9FB01EE0AEB",
         "752D982C2F694FFEE2A312CEA6ADF22C2384D4B2",
         "752D982C2F694FFEE2A312CEA6ADF22C2384D4B2",
-        "5BC1631D896899D03E7D8DD2296C21656DD169FF",
-        "752D982C2F694FFEE2A312CEA6ADF22C2384D4B2"
+        "4E83416B551F557D5BDA600450E6CCB7742EB51D",
+        "C32FE380CF3083B6D85554063B5ACB153FC1C8BE"
       ],
       "retrieval_context": [
         "Retrieval-augmented generation \n\nThe retrieval-augmented generation pattern scales out the technique of pulling context into prompts. If you have a knowledge base, such as process documentation in web pages, legal contracts in PDF files, a database of products for sale, a GitHub repository of C++ code files, or any other collection of information, you can use the retrieval-augmented generation pattern to generate factually accurate output based on the information in that knowledge base.\n\nRetrieval-augmented generation involves three basic steps:\n\n\n\n1.  Search for relevant content in your knowledge base\n2.  Pull the most relevant content into your prompt as context\n3.  Send the combined prompt text to the model to generate output",
         "![Diagram that shows adding search results to the input for retrieval-augmented generation](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/fm-rag.png)\n\nThe retrieval-augmented generation pattern involves the following steps:\n\n\n\n1.  Search in your knowledge base for content that is related to the user's input.\n2.  Pull the most relevant search results into your prompt as context and add an instruction, such as “Answer the following question by using only information from the following passages.”\n3.  Only if the foundation model that you're using is not instruction-tuned: Add a few examples that demonstrate the expected input and output format.\n4.  Send the combined prompt text to the model to generate output.\n\n\n\n The origin of retrieval-augmented generation",
-        "If you prompt a model with text that includes fact-filled context, then the output the model generates is more likely to be accurate. For more details, see [Generating factually accurate output](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-factual-accuracy.html).\n\n The retrieval-augmented generation pattern \n\nYou can scale out the technique of including context in your prompts by using information in a knowledge base.\n\nThe following diagram illustrates the retrieval-augmented generation pattern. Although the diagram shows a question-answering example, the same workflow supports other use cases.",
-        "This sample notebook demonstrates how to use the new extension: [Sample notebook](https://dataplatform.cloud.ibm.com/exchange/public/entry/view/c3dbf23a-9a56-4c4b-8ce5-5707828fc981?context=wx)\n\n Introductory sample for the retrieval-augmented generation pattern \n\n7 Sept 2023\n\nRetrieval-augmented generation is a simple, powerful technique for leveraging a knowledge base to get factually accurate output from foundation models.\n\nSee: [Introduction to retrieval-augmented generation](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-rag.html)\n\n Week ending 1 September 2023 \n\n31 Aug 2023\n\nAs of today it is not possible to add comments to a notebook from the notebook action bar. Any existing comments were removed.",
-        "Retrieval-augmented generation \n\nYou can use foundation models in IBM watsonx.ai to generate factually accurate output that is grounded in information in a knowledge base by applying the retrieval-augmented generation pattern.\n\nThis video provides a visual method to learn the concepts and tasks in this documentation.\n\nVideo chapters\n[  0:08 ] Scenario description\n[  0:27 ] Overview of pattern\n[  1:03 ] Knowledge base\n[  1:22 ] Search component\n[  1:41 ] Prompt augmented with context\n[  2:13 ] Generating output\n[  2:31 ] Full solution\n[  2:55 ] Considerations for search\n[  3:58 ] Considerations for prompt text\n[  5:01 ] Considerations for explainability\n\n Providing context in your prompt improves accuracy"
+        "Retrieval-augmented generation \n\nYou can use foundation models in IBM watsonx.ai to generate factually accurate output that is grounded in information in a knowledge base by applying the retrieval-augmented generation pattern.\n\nThis video provides a visual method to learn the concepts and tasks in this documentation.\n\nVideo chapters\n[  0:08 ] Scenario description\n[  0:27 ] Overview of pattern\n[  1:03 ] Knowledge base\n[  1:22 ] Search component\n[  1:41 ] Prompt augmented with context\n[  2:13 ] Generating output\n[  2:31 ] Full solution\n[  2:55 ] Considerations for search\n[  3:58 ] Considerations for prompt text\n[  5:01 ] Considerations for explainability\n\n Providing context in your prompt improves accuracy",
+        "Quick start: Prompt a foundation model with the retrieval-augmented generation pattern \n\nTake this tutorial to learn how to use foundation models in IBM watsonx.ai to generate factually accurate output grounded in information in a knowledge base by applying the retrieval-augmented generation pattern. Foundation models can generate output that is factually inaccurate for a variety of reasons. One way to improve the accuracy of generated output is to provide the needed facts as context in your prompt text. This tutorial uses a sample notebook using the retrieval-augmented generation pattern method to improve the accuracy of the generated output.\n\nRequired services : Watson Studio : Watson Machine Learning\n\nYour basic workflow includes these tasks:",
+        "[Prompt a foundation model with the retrieval-augmented generation pattern](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/get-started-fm-notebook.html)   Prompt a foundation model by leveraging information in a knowledge base.                                                         Use the retrieval-augmented generation pattern in a Jupyter notebook that uses Python code.  <br><br>Intermediate<br><br>All code"
       ],
       "actual_output": "The available sources do not provide enough verified information to answer that question.",
       "citation_ids": [],
@@ -701,21 +726,21 @@
       "citation_precision": 0.0,
       "citation_recall": 0.0,
       "claim_citation_coverage": 0.0,
-      "retrieval_ms": 339.2703999998048,
-      "generation_ms": 3898.159599979408,
-      "total_ms": 4237.429999979213,
-      "contextual_precision": 0.95,
+      "retrieval_ms": 296.7944999982137,
+      "generation_ms": 3176.4821000106167,
+      "total_ms": 3473.2766000088304,
+      "contextual_precision": 1.0,
       "contextual_recall": 1.0,
       "answer_correctness": 0.0,
       "faithfulness": 1.0,
       "answer_relevancy": 0.0,
       "reasons": {
-        "contextual_precision": "The score is 0.95 because the first four nodes are ranked appropriately as 'yes', with the fourth node being the only irrelevant node ranked as 'no'. The fifth node, which is also relevant, is ranked too low, bringing the score slightly below 1.",
-        "contextual_recall": "The score is 1.00 because all sentences in the expected output are clearly and accurately described, directly corresponding to the three basic steps of the retrieval-augmented generation pattern.",
+        "contextual_precision": "The score is 1.00 because all relevant nodes are ranked correctly and are highly relevant to the input, with the first two nodes providing direct definitions and elaborations, while the subsequent nodes offer additional context and practical applications.",
+        "contextual_recall": "The score is 1.00 because the expected output clearly and comprehensively explains the retrieval-augmented generation pattern, detailing its purpose and the three-step process involved, which aligns perfectly with the node(s) in retrieval context.",
         "answer_note": "Generator abstained on answerable query."
       },
       "errors": [],
-      "judge_ms": 19438.596199965104
+      "judge_ms": 25159.507200005464
     },
     {
       "question_id": "test_15",
@@ -727,50 +752,40 @@
       ],
       "retrieved_doc_ids": [
         "4B48EF3D089F3142B1ED604A32873217F89E052F",
-        "E64B1811E55868CF510B06BFD1A24BA4AC3008F1",
-        "4B48EF3D089F3142B1ED604A32873217F89E052F",
         "D579ABA442C4652BAC088173107ECFEBBF4D8290",
-        "37DC9376A7FB6EB772D242B85909A023C43C2417"
+        "37DC9376A7FB6EB772D242B85909A023C43C2417",
+        "A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8",
+        "CEE9EF1F47611F6A9C00BB76C91B94B7DA2A62FF"
       ],
       "retrieval_context": [
         "1.  Configuring the experiment to accommodate remote parties.\n2.  Starting the aggregator.\n\n\n\n\n\nThis illustration shows the actions that are associated with each role in the Federated Learning process.\n\n![Illustration of the Federated Learning group workflow process](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/fl-workflow.svg)\n\nParent topic:[Get started](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fl-get-started.html)",
-        "Federated Learning Tensorflow samples \n\nDownload and review sample files that show how to run a Federated Learning experiment by using API calls with a Tensorflow Keras model framework.\n\nTo see a step-by-step UI driven approach rather than sample files, see the [Federated Learning Tensorflow tutorial for UI](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fl-tf2-tutorial.html).\n\n Download the Federated Learning sample files \n\nThe Federated Learning sample has two parts, both in Jupyter Notebook format that can run in the latest Python environment.",
-        "A Remote Training System is used to authenticate the party's identity to the aggregator during training.\n\n![Illustration of the Federated Learning architecture](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/fl-arch.svg)\n\n User workflow \n\n\n\n1.  The data scientist:\n\n\n\n1.  Identifies the data sources.\n2.  Creates an initial \"untrained\" model.\n3.  Creates a data handler file.\nThese tasks might overlap with a training party entity.\n\n\n\n2.  A party connects to the aggregator on their system, which can be remote.\n3.  An admin controls the Federated Learning experiment by:\n\n\n\n1.  Configuring the experiment to accommodate remote parties.\n2.  Starting the aggregator.",
         "Federated Learning tutorials and samples \n\nSelect the tutorial that fits your needs. To facilitate the learning process of Federated Learning, one tutorial with a UI-based approach and one tutorial with an API calling approach for multiple frameworks and data sets is provided. The results of either are the same. All UI-based tutorials demonstrate how to create the Federated Learning experiment in a low-code environment. All API-based tutorials use two sample notebooks with Python scripts to demonstrate how to build and train the experiment.\n\n Tensorflow",
-        "Note:This is a step-by-step tutorial for running a UI driven Federated Learning experiment. To see a code sample for an API driven approach, see [Federated Learning Tensorflow samples](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fl-tf2-samples.html). Tip:In this tutorial, admin refers to the user that starts the Federated Learning experiment, and party refers to one or more users who send their model results after the experiment is started by the admin. While the tutorial can be done by the admin and multiple parties, a single user can also complete a full runthrough as both the admin and the party. For a simpler demonstrative purpose, in the following tutorial only one data set is submitted by one party. For more information on the admin and party, see"
+        "Note:This is a step-by-step tutorial for running a UI driven Federated Learning experiment. To see a code sample for an API driven approach, see [Federated Learning Tensorflow samples](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fl-tf2-samples.html). Tip:In this tutorial, admin refers to the user that starts the Federated Learning experiment, and party refers to one or more users who send their model results after the experiment is started by the admin. While the tutorial can be done by the admin and multiple parties, a single user can also complete a full runthrough as both the admin and the party. For a simpler demonstrative purpose, in the following tutorial only one data set is submitted by one party. For more information on the admin and party, see",
+        "IBM Federated Learning \n\nFederated Learning provides the tools for multiple remote parties to collaboratively train a single machine learning model without sharing data. Each party trains a local model with a private data set. Only the local model is sent to the aggregator to improve the quality of the global model that benefits all parties.\n\nData format\nAny data format including but not limited to CSV files, JSON files, and databases for PostgreSQL.\n\n How Federated Learning works \n\nWatch this overview video to learn the basic concepts and elements of a Federated Learning experiment. Learn how you can apply the tools for your company's analytics enhancements.\n\nThis video provides a visual method to learn the concepts and tasks in this documentation.",
+        "Step 3: Start the experiment \n\nStart the Federated Learning aggregator to initiate training of the global model.\n\n\n\n1.  Click Review and create to view the settings of your current Federated Learning experiment. Then, click Create. ![Screenshot of Review and Create Experiment UI](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/fl-rev.png)\n2.  The Federated Learning experiment will be in Pending status while the aggregator is starting. When the aggregator starts, the status will change to Setup – Waiting for remote systems.\n\n\n\nParent topic:[Creating a Federated Learning experiment](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fl-start.html)"
       ],
-      "actual_output": "A data scientist identifies the data sources and creates an initial \"untrained\" model [S2]. \nA party connects to the aggregator on their system, which can be remote [S3]. \nAn admin controls the Federated Learning experiment by configuring the experiment to accommodate remote parties [S3] and starting the aggregator [S3].",
-      "citation_ids": [
-        "S2",
-        "S3"
-      ],
-      "abstained": false,
-      "cited_doc_ids": [
-        "E64B1811E55868CF510B06BFD1A24BA4AC3008F1",
-        "4B48EF3D089F3142B1ED604A32873217F89E052F"
-      ],
-      "citation_precision": 0.5,
-      "citation_recall": 1.0,
-      "claim_citation_coverage": 1.0,
-      "retrieval_ms": 398.1494999025017,
-      "generation_ms": 4377.128400024958,
-      "total_ms": 4775.27789992746,
-      "contextual_precision": null,
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "cited_doc_ids": [],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "claim_citation_coverage": 0.0,
+      "retrieval_ms": 320.30150000355206,
+      "generation_ms": 6987.647699992522,
+      "total_ms": 7307.949199996074,
+      "contextual_precision": 0.8875,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.8,
+      "answer_correctness": 0.0,
       "faithfulness": 1.0,
-      "answer_relevancy": 1.0,
+      "answer_relevancy": 0.0,
       "reasons": {
-        "contextual_precision": null,
-        "contextual_recall": "The score is 1.00 because all sentences in the expected output are clearly and accurately attributed to the node(s) in retrieval context, providing a comprehensive overview of the roles involved in a Federated Learning experiment.",
-        "answer_correctness": "The actual output accurately describes the workflow for a Federated Learning experiment, aligning with the expected output in terms of key roles and steps. However, it omits the mention of the data handler file, which is a significant detail in the expected output. This omission does not significantly affect the factual correctness but does reduce the completeness of the response.",
-        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
-        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the workflow explanation for a Federated Learning experiment."
+        "contextual_precision": "The score is 0.89 because the first, second, and fifth nodes are ranked higher as 'yes' verdicts, which are relevant to the workflow. However, the third node, ranked third, is a 'no' verdict and is ranked higher than the fourth node, which is a 'yes' verdict. This misplacement of relevant and irrelevant nodes slightly lowers the score.",
+        "contextual_recall": "The score is 1.00 because all sentences in the expected output are accurately and completely aligned with the information provided in the 1st node of the retrieval context.",
+        "answer_note": "Generator abstained on answerable query."
       },
-      "errors": [
-        "contextual_precision: prediction aborted, token repeat limit reached (status code: -1)"
-      ],
-      "judge_ms": 38307.87370004691
+      "errors": [],
+      "judge_ms": 26255.488100010552
     },
     {
       "question_id": "test_16",
@@ -794,7 +809,7 @@
         "Federated Learning architecture \n\nIBM Federated Learning has two main components: the aggregator and the remote training parties. \n\n Aggregator \n\nThe aggregator is a model fusion processor. The admin manages the aggregator.\n\nThe aggregator runs the following tasks:\n\n\n\n*  Runs as a platform service in regions Dallas, Frankfurt, London, or Tokyo.\n*  Starts with a Federated Learning experiment.\n\n\n\n Party \n\nA party is a user that provides model input to the Federated Learning experiment aggregator. The party can be:\n\n\n\n*  on any system that can run the Watson Machine Learning Python client and compatible with Watson Machine Learning frameworks.",
         "Federated Learning XGBoost samples \n\nThese are links to sample files to run Federated Learning by using API calls with an XGBoost framework. To see a step-by-step UI driven approach, go to [Federated Learning XGBoost tutorial for UI](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fl-xg-tutorial.html).\n\n Download the Federated Learning sample files \n\nThe Federated Learning samples have two parts, both in Jupyter Notebook format that can run in the latest Python environment.\n\nFor single-user demonstrative purposes, the Notebooks are placed in a project. Go to the following link and click Create project to get all the sample files."
       ],
-      "actual_output": "IBM Federated Learning enables sites with large volumes of data to be collected, cleaned, and trained on an enterprise scale without migration [S2]. It accommodates for the differences in data format, quality, and constraints [S2]. Federated Learning complies with data privacy and security while training models with different data sources [S2].",
+      "actual_output": "IBM Federated Learning enables sites with large volumes of data to be collected, cleaned, and trained on an enterprise scale without migration [S2]. It accommodates for the differences in data format, quality, and constraints [S2]. It complies with data privacy and security while training models with different data sources [S2].",
       "citation_ids": [
         "S2"
       ],
@@ -805,23 +820,25 @@
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 315.2021000005334,
-      "generation_ms": 2340.0340999996843,
-      "total_ms": 2655.2362000002177,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 286.9949000014458,
+      "generation_ms": 2412.311200008844,
+      "total_ms": 2699.30610001029,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
       "answer_correctness": 0.9,
       "faithfulness": 1.0,
-      "answer_relevancy": 0.6666666666666666,
+      "answer_relevancy": 0.5,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher than the irrelevant nodes (nodes 4 and 5), precisely matching the expected output.",
+        "contextual_precision": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant nodes, with the first three nodes correctly identified as 'yes' and the last two as 'no'. The fourth and fifth nodes, which provide technical details, are ranked lower than the relevant benefits.",
         "contextual_recall": "The score is 1.00 because all sentences in the expected output are directly relevant and supportive of the node in the retrieval context, covering data collection, cleaning, training, and compliance with data privacy and security.",
-        "answer_correctness": "The actual output closely matches the expected output, covering all the key points. However, it includes an extra reference [S2] which is not present in the expected output, and the sentence structure is slightly different, which is not a significant deviation. The content is accurate and relevant to the input.",
+        "answer_correctness": "The actual output closely aligns with the expected output, containing all the key points. However, it includes an extra reference [S2], which is not present in the expected output, making the response slightly more verbose.",
         "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
-        "answer_relevancy": "The score is 0.67 because the output included information about data collection and cleaning, which, while related to machine learning, is not directly relevant to the specific benefits of using IBM Federated Learning for model training."
+        "answer_relevancy": "The score is 0.50 because the output primarily addresses the benefits of IBM Federated Learning, but includes a statement about data collection and migration, which is irrelevant to the specific benefits requested."
       },
       "errors": [],
-      "judge_ms": 65702.30810000066
+      "judge_ms": 55819.023199990625
     },
     {
       "question_id": "test_17",
@@ -845,34 +862,28 @@
         "To remove a deployment space, follow these steps:\n\n\n\n1.  From the navigation menu, click Deployments.\n2.  In the deployments list, click the Spaces tab and find the deployment space that you want to delete.\n3.  Hover over the deployment space, select the menu (![Menu icon](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/open-close-icon.png)) icon, and click Delete.\n4.  In the confirmation dialog box, click Delete.\n\n\n\n Learn more \n\nTo learn more about how to clean up a deployment space and delete it programmatically, refer to:",
         "curl --location --request DELETE \"https://us-south.ml.cloud.ibm.com/ml/v4/deployment_jobs/JOB-ID-HERE?version=2020-08-01&space_id=SPACE-ID-HERE&hard_delete=true\" \n-H \"Authorization: bearer TOKEN-HERE\"\n\nIf you delete a job using the API, it will still be displayed in the user interface.\n10. Optional: You can delete deployments as follows:If you delete a deployment that contains jobs using the API, the jobs will still be displayed in the deployment space in the user interface."
       ],
-      "actual_output": "To delete a deployment using the Python client, use the following method: [S2]\n\nclient.deployments.delete(deployment_uid) [S2]",
-      "citation_ids": [
-        "S2"
-      ],
-      "abstained": false,
-      "cited_doc_ids": [
-        "315971AE6C6A4EEDE13E9E1449B2A36F548B928F"
-      ],
-      "citation_precision": 1.0,
-      "citation_recall": 1.0,
-      "claim_citation_coverage": 1.0,
-      "retrieval_ms": 287.89619999952265,
-      "generation_ms": 1601.0472999996637,
-      "total_ms": 1888.9434999991863,
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "cited_doc_ids": [],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "claim_citation_coverage": 0.0,
+      "retrieval_ms": 328.5810999950627,
+      "generation_ms": 5820.161700001336,
+      "total_ms": 6148.742799996398,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.7,
+      "answer_correctness": 0.0,
       "faithfulness": 1.0,
-      "answer_relevancy": 1.0,
+      "answer_relevancy": 0.0,
       "reasons": {
         "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), which are correctly identified and ranked lower.",
-        "contextual_recall": "The score is 1.00 because all sentences in the expected output are accurately and completely supported by the node(s) in retrieval context, with no unsupportive reasons present.",
-        "answer_correctness": "The actual output accurately describes the method to delete a deployment using the Python client, aligning with the expected output. However, it does not mention the SUCCESS message or the `client.deployments.list()` method for verification, which are key parts of the expected output.",
-        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
-        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about deleting a deployment using the Python client."
+        "contextual_recall": "The score is 1.00 because all sentences in the expected output are directly relevant and supportive of the node in the retrieval context, ensuring a perfect contextual recall.",
+        "answer_note": "Generator abstained on answerable query."
       },
       "errors": [],
-      "judge_ms": 41935.36529999983
+      "judge_ms": 20861.09320000105
     },
     {
       "question_id": "test_18",
@@ -899,23 +910,25 @@
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 288.25379999943834,
-      "generation_ms": 963.5805999996592,
-      "total_ms": 1251.8343999990975,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 333.0110000097193,
+      "generation_ms": 1118.3772000076715,
+      "total_ms": 1451.3882000173908,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
       "answer_correctness": 1.0,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because the first node, which correctly defines an ontology, is ranked first, and the second node, which is irrelevant, is ranked second. This ranking ensures all relevant nodes are ranked higher than irrelevant ones.",
+        "contextual_precision": "The score is 1.00 because the first node is correctly ranked as 'yes' and its reason precisely matches the definition of an ontology, making it highly relevant to the input.",
         "contextual_recall": "The score is 1.00 because the expected output directly aligns with the definition of an ontology provided in the retrieval context, with no contradictory or irrelevant information present.",
         "answer_correctness": "The actual output matches the expected output exactly, providing a precise definition of ontology without any discrepancies or additional irrelevant information.",
         "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
         "answer_relevancy": "The score is 1.00 because the response directly addresses the question without any irrelevant statements, making it fully relevant."
       },
       "errors": [],
-      "judge_ms": 28103.22019999967
+      "judge_ms": 531619.1870999901
     },
     {
       "question_id": "test_19",
@@ -939,7 +952,7 @@
         "Geospatial data skipping \n\nYou can also use data skipping when querying geospatial data sets using [geospatial functions](https://www.ibm.com/support/knowledgecenter/en/SSCJDQ/com.ibm.swg.im.dashdb.analytics.doc/doc/geo_functions.html) from the [spatio-temporal library](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/geo-spatial-lib.html).\n\n\n\n*  To benefit from data skipping in data sets with latitude and longitude columns, you can collect the min/max indexes on the latitude and longitude columns.\n*  Data skipping can be used in data sets with a geometry column (a UDT column) by using a built-in [Xskipper plugin](https://xskipper.io/api/indexing/plugins).\n\n\n\nThe next sections show you to work with the geospatial plugin.\n\n Setting up the geospatial plugin",
         "To register STContext:\n\nfrom pyst import STContext\nstc = STContext(spark.sparkContext._gateway)\n\n Next steps \n\nAfter you have registered STContext in your notebook, you can begin exploring the spatio-temporal library for:\n\n\n\n*  Functions to read and write data\n*  Topological functions\n*  Geohashing functions\n*  Geospatial indexing functions\n*  Ellipsoidal functions\n*  Routing functions\n\n\n\nCheck out the following sample Python notebooks to learn how to use these different functions in Python notebooks:"
       ],
-      "actual_output": "The geospatial library includes functions to read and write data, topological functions, geohashing functions, geospatial indexing functions, ellipsoidal functions, and routing functions [S1].",
+      "actual_output": "Key functions of the geospatial library include: [S1]\n\n* Functions to read and write data [S1]\n* Topological functions [S1]\n* Geohashing functions [S1]\n* Geospatial indexing functions [S1]\n* Ellipsoidal functions [S1]\n* Routing functions [S1]",
       "citation_ids": [
         "S1"
       ],
@@ -950,23 +963,25 @@
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 318.19330000053014,
-      "generation_ms": 1077.4475999996866,
-      "total_ms": 1395.6409000002168,
-      "contextual_precision": 0.8666666666666667,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 316.35090000054333,
+      "generation_ms": 4308.791799994651,
+      "total_ms": 4625.142699995195,
+      "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.8,
+      "answer_correctness": 0.7,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "reasons": {
-        "contextual_precision": "The score is 0.87 because the first, second, and fifth nodes are ranked higher as 'yes' verdicts, which are directly relevant to the input. However, the third and fourth nodes, ranked as 'no' verdicts, are ranked lower, but their content is not directly related to the key functions of the geospatial library, hence the score is not higher.",
-        "contextual_recall": "The score is 1.00 because all sentences in the expected output are accurately attributed to the node(s) in retrieval context, providing a comprehensive description of the geospatial library's features and capabilities.",
-        "answer_correctness": "The actual output accurately lists the key functions of the geospatial library, matching the expected output in terms of content and accuracy. However, it lacks details about the accuracy of geometries, distributed processing, and SQL/MM extensions, which are present in the expected output. These omissions do not significantly affect the factual correctness but reduce the completeness of the response.",
+        "contextual_precision": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant node (rank 5), with the irrelevant node being about setup instructions, which are not directly related to the key functions of the geospatial library.",
+        "contextual_recall": "The score is 1.00 because all sentences in the expected output are accurately and completely attributed to the node(s) in retrieval context, providing a comprehensive description of the geospatial library's features and capabilities.",
+        "answer_correctness": "The actual output accurately lists key functions of the geospatial library, matching the expected output in terms of content and accuracy. However, it lacks details about the accuracy of geometries, distributed processing, and SQL/MM extensions, which are important aspects of the library's capabilities as mentioned in the expected output.",
         "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
         "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the key functions of the geospatial library, thus it is at its current score."
       },
       "errors": [],
-      "judge_ms": 63680.23229999926
+      "judge_ms": 63738.46649999905
     },
     {
       "question_id": "test_20",
@@ -1001,9 +1016,11 @@
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 225.6280000001425,
-      "generation_ms": 904.936999999336,
-      "total_ms": 1130.5649999994785,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 265.58519998798147,
+      "generation_ms": 973.0886000033934,
+      "total_ms": 1238.6737999913748,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
       "answer_correctness": 0.7,
@@ -1011,13 +1028,13 @@
       "answer_relevancy": 0.0,
       "reasons": {
         "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), accurately reflecting their relevance to the input.",
-        "contextual_recall": "The score is 1.00 because the expected output clearly and accurately describes the use and benefits of map charts, which directly aligns with the information provided in the node in retrieval context.",
-        "answer_correctness": "The actual output is mostly accurate but lacks the specificity about geographic information, which is a key component of the expected output. It also does not mention the benefit of using map charts for geographic data, which is a significant omission.",
+        "contextual_recall": "The score is 1.00 because the expected output clearly and accurately describes the use and benefits of map charts, which directly aligns with the information provided in the node in the retrieval context.",
+        "answer_correctness": "The actual output lacks the specific mention of geographic information, which is a key component of the expected output. While the core concept is correct, the omission makes the response less accurate and relevant.",
         "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
-        "answer_relevancy": "The score is 0.00 because the output does not contain any irrelevant statements that detract from the definition of a map chart. The response is concise and directly addresses the question."
+        "answer_relevancy": "The score is 0.00 because the output does not contain any irrelevant statements that detract from the definition of a map chart. The response can be improved by providing a clear definition or example, but it is currently free of irrelevant content."
       },
       "errors": [],
-      "judge_ms": 40077.06970000072
+      "judge_ms": 40576.93889999064
     },
     {
       "question_id": "test_21",
@@ -1041,9 +1058,8 @@
         "Running SQL statements \n\nTo ensure that your SQL statements run correctly, refer to the [ Db2 for z/OS and SQL concepts](https://www.ibm.com/docs/db2-for-zos/12?topic=zos-db2-sql-concepts) for the correct syntax.\n\n Learn more \n\n[IBM Db2 for z/OS documentation](https://www.ibm.com/docs/db2-for-zos)\n\nParent topic:[Supported connections](https://dataplatform.cloud.ibm.com/docs/content/wsj/manage-data/conn_types.html)",
         "IBM Data Virtualization Manager for z/OS connection \n\nTo access your data in Data Virtualization Manager for z/OS, create a connection asset for it.\n\nUse the Data Virtualization Manager for z/OS connection to access data in your z/OS mainframe environment.\n\n Supported versions \n\nIBM Data Virtualization Manager for z/OS 1.1.0\n\n Create a connection to Data Virtualization Manager for z/OS \n\nTo create the connection asset, you need these connection details:\n\n\n\n*  Hostname or IP address\n*  Port number\n*  Username and password\n*  SSL certificate (if required by the database server)"
       ],
-      "actual_output": "IBM Db2 for z/OS version 11 and later are supported [S1] and [S2].",
+      "actual_output": "IBM Db2 for z/OS version 11 and later are supported [S2].",
       "citation_ids": [
-        "S1",
         "S2"
       ],
       "abstained": false,
@@ -1053,23 +1069,25 @@
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 270.5292999999074,
-      "generation_ms": 6837.556399999812,
-      "total_ms": 7108.0856999997195,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 311.2265999952797,
+      "generation_ms": 1096.9436000013957,
+      "total_ms": 1408.1701999966754,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.9,
+      "answer_correctness": 1.0,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because the first node correctly states that IBM Db2 for z/OS version 11 and later are supported, which directly answers the input. The subsequent nodes, ranked 2 through 5, are irrelevant and thus should be ranked lower, but they are all 'no' verdicts, maintaining the high score.",
-        "contextual_recall": "The score is 1.00 because the expected output directly aligns with the information provided in the node in retrieval context, with no unsupportive reasons present.",
-        "answer_correctness": "The actual output is factually correct and aligns with the expected output, as both mention that IBM Db2 for z/OS version 11 and later are supported. However, the actual output includes unnecessary citations [S1] and [S2], which are not present in the expected output.",
+        "contextual_precision": "The score is 1.00 because all relevant nodes are ranked first, with the correct information about supported versions of IBM Db2 for z/OS. The subsequent nodes, which are irrelevant, are ranked lower, ensuring high contextual precision.",
+        "contextual_recall": "The score is 1.00 because the sentence directly matches the supported version information provided in the expected output, and there are no unsupportive reasons.",
+        "answer_correctness": "The actual output matches the expected output in terms of accuracy and relevance, containing the correct information about supported versions of IBM Db2 for z/OS. There are no significant discrepancies that affect factual correctness.",
         "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
-        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about supported versions of IBM Db2 for z/OS."
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about supported versions of IBM Db2 for z/OS. The score is at its current value as there are no identified irrelevant elements."
       },
       "errors": [],
-      "judge_ms": 39582.747200000085
+      "judge_ms": 39176.61159999261
     },
     {
       "question_id": "test_22",
@@ -1093,7 +1111,7 @@
         "simfitnode properties \n\n![Sim Fit node icon](https://dataplatform.cloud.ibm.com/docs/content/wsd/nodes/scripting_guide/clementine/images/simfitnodeicon.png)The Simulation Fitting (Sim Fit) node examines the statistical distribution of the data in each field and generates (or updates) a Simulation Generate node, with the best fitting distribution assigned to each field. The Simulation Generate node can then be used to generate simulated data.\n\n\n\nsimfitnode properties\n\nTable 1. simfitnode properties\n\n simfitnode properties     Data type  Property description",
         "[SPSS Modeler flows](https://dataplatform.cloud.ibm.com/docs/content/wsd/spss-modeler.html)        Use SPSS Modeler flows to create your own machine learning model training, evaluation, and scoring flows. Use training data sets that are available in the project, or connections to data sources such as databases, data lakes, or object storage.                                                                                                                                                       You want a simple way to explore data and define machine learning model training, evaluation, and scoring flows."
       ],
-      "actual_output": "The Sim Eval node is primarily used to evaluate continuous fields [S1]. It provides a distribution of the field and produces charts of distributions and correlations [S1]. The Sim Eval node evaluates a single prediction across several iterations [S2]. The Sim Eval node requires a minimum of 1000 records with valid values for the target field [S2].",
+      "actual_output": "The Sim Eval node is primarily used to evaluate continuous fields [S1]. It provides a distribution of the field and produces charts of distributions and correlations [S1]. The node is designed to be used with data that was obtained from the Sim Fit and Sim Gen nodes [S2]. The Sim Eval node requires a minimum of 1000 records with valid values for the target field [S2].",
       "citation_ids": [
         "S1",
         "S2"
@@ -1105,23 +1123,25 @@
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 323.909900000217,
-      "generation_ms": 7613.342300000113,
-      "total_ms": 7937.25220000033,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 278.15579999878537,
+      "generation_ms": 10534.018199992715,
+      "total_ms": 10812.1739999915,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.8,
+      "answer_correctness": 0.9,
       "faithfulness": 0.5,
-      "answer_relevancy": 1.0,
+      "answer_relevancy": 0.25,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher and provide information directly related to the purpose of the Sim Eval node, while node 5, which is ranked lower, does not provide relevant details about evaluating discrete fields or comparing with the Evaluation node.",
-        "contextual_recall": "The score is 1.00 because the expected output clearly and accurately describes the Sim Eval node, including its function, usage, and the data it works with, without any contradictions or ambiguities.",
-        "answer_correctness": "The response contains relevant information about the Sim Eval node, including its purpose and functions, but it lacks details about its use with Sim Fit and Sim Gen nodes, which are present in the expected output. This omission does not significantly affect the factual correctness but reduces the completeness of the answer.",
-        "faithfulness": "The score is 0.50 because the actual output incorrectly states that the Sim Eval node evaluates a single prediction across several iterations, contradicting the context's claim that it is used to evaluate continuous fields. Additionally, it redundantly states the minimum record requirement, which is already mentioned in the context.",
-        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about the purpose of the Sim Eval node in IBM SPSS Modeler."
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher and provide information directly related to the expected output, while node 5 is ranked lower and does not address the specific points mentioned in the input.",
+        "contextual_recall": "The score is 1.00 because the expected output clearly and comprehensively describes the Sim Eval node, covering its function, usage, and data requirements, which aligns perfectly with the information provided in the retrieval context.",
+        "answer_correctness": "The actual output accurately describes the purpose and usage of the Sim Eval node, aligning with the expected output. However, it includes an unnecessary detail about the minimum number of records, which is not present in the expected output and could be considered extraneous. The overall accuracy and relevance are maintained.",
+        "faithfulness": "The score is 0.50 because the actual output contradicts the context by not mentioning the required minimum records for the Sim Eval node and the production of charts, which are key details according to the context.",
+        "answer_relevancy": "The score is 0.25 because the output focuses on the functionality and usage context of the node, but does not clearly explain its primary purpose, which is directly related to the question asked."
       },
       "errors": [],
-      "judge_ms": 58351.24779999933
+      "judge_ms": 59612.13219999627
     },
     {
       "question_id": "test_23",
@@ -1143,7 +1163,7 @@
         "A \n\n accelerator \n\nIn high-performance computing, a specialized circuit that is used to take some of the computational load from the CPU, increasing the efficiency of the system. For example, in deep learning, GPU-accelerated computing is often employed to offload part of the compute workload to a GPU while the main application runs off the CPU. See also [graphics processing unit](https://dataplatform.cloud.ibm.com/docs/content/wsj/wscommon/glossary-wx.html?context=cdpaas&locale=enx8987320).\n\n accountability",
         "artificial intelligence system (AI system) \n\nA system that can make predictions, recommendations or decisions that influence physical or virtual environments, and whose outputs or behaviors are not necessarily pre-determined by its developer or user. AI systems are typically trained with large quantities of structured or unstructured data, and might be designed to operate with varying levels of autonomy or none, to achieve human-defined objectives.\n\n asset \n\nAn item that contains information about data, other valuable information, or code that works with data. See also [data asset](https://dataplatform.cloud.ibm.com/docs/content/wsj/wscommon/glossary-wx.html?context=cdpaas&locale=enx6094928).\n\n attention mechanism"
       ],
-      "actual_output": "A deterministic computing system is one where its outputs are completely determined by its inputs [S1].",
+      "actual_output": "A deterministic computing system is one that produces the same output given the same input [S1].",
       "citation_ids": [
         "S1"
       ],
@@ -1154,23 +1174,25 @@
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 261.0263999995368,
-      "generation_ms": 1039.3117999992683,
-      "total_ms": 1300.338199998805,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 249.62230000528507,
+      "generation_ms": 1082.424299995182,
+      "total_ms": 1332.0466000004672,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.9,
+      "answer_correctness": 0.8,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "reasons": {
         "contextual_precision": "The score is 1.00 because the first node, which defines 'deterministic', is ranked first and relevant, while the subsequent nodes, which do not mention the term, are ranked lower, correctly prioritizing relevant over irrelevant nodes.",
-        "contextual_recall": "The score is 1.00 because the expected output directly aligns with the description of a deterministic characteristic in the retrieval context, with no unsupportive reasons present.",
-        "answer_correctness": "The actual output accurately defines a deterministic computing system as one where its outputs are completely determined by its inputs, which aligns with the expected output. However, the expected output uses the term 'describes' which is slightly more formal, and the actual output is missing this. Despite this minor discrepancy, the core information is correct and relevant.",
+        "contextual_recall": "The score is 1.00 because the expected output directly aligns with the description of the node in the retrieval context, providing a clear and unambiguous definition of 'deterministic'.",
+        "answer_correctness": "The response accurately defines a deterministic computing system in terms of its outputs being determined by inputs, aligning with the expected output. However, it lacks the additional context provided in the expected output, which explains that determinism is a characteristic. This minor omission does not significantly impact the factual correctness.",
         "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
-        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about deterministic computing systems."
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about deterministic computing systems. The score is at its current value as the response is focused and relevant."
       },
       "errors": [],
-      "judge_ms": 38946.48479999978
+      "judge_ms": 39763.07010000164
     },
     {
       "question_id": "test_24",
@@ -1194,7 +1216,7 @@
         "Common platform functionality \n\nThe following platform functionality is common to both watsonx and Cloud Pak for Data as a Service:\n\n\n\n*  Security, compliance, and isolation\n*  Compute resources for running workloads\n*  Global search for assets across the platform\n*  The Platform assets catalog for sharing connections across the platform\n*  Role-based user management within workspaces\n*  A services catalog for adding services\n*  View compute usage from the Administration menu\n*  Connections to remote data sources\n*  Connection credentials that are personal or shared\n*  Sample assets and projects",
         "Creating the catalog for platform connections \n\nYou can create a Platform assets catalog to share connections across your organization. Any user who you add as a collaborator to the catalog can see these connections.\n\nYou can add an unlimited number of collaborators and connection assets to the Platform assets catalog.\n\nIf you are signed up for both Cloud Pak for Data as a Service and watsonx, you share a single Platform assets catalog between the two platforms. Any connection assets that you add to the catalog on either platform are available in both platforms. However, if you add other types of assets to the Platform assets catalog on Cloud Pak for Data as a Service, you can't access those types of assets on watsonx.\n\n Requirements"
       ],
-      "actual_output": "You can search for assets across the platform using the global search bar [S1].",
+      "actual_output": "To search for assets across the platform, you can use the global search bar to search for assets across all the projects and deployment spaces to which you have access ([S1]).",
       "citation_ids": [
         "S1"
       ],
@@ -1205,23 +1227,25 @@
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 276.4155999993818,
-      "generation_ms": 1301.0310999998183,
-      "total_ms": 1577.4466999992,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 311.32930000603665,
+      "generation_ms": 1957.5504999957047,
+      "total_ms": 2268.8798000017414,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.8,
+      "answer_correctness": 1.0,
       "faithfulness": 1.0,
       "answer_relevancy": 1.0,
       "reasons": {
         "contextual_precision": "The score is 1.00 because all relevant nodes are ranked higher than irrelevant nodes, with the first two nodes being direct matches to the input, and the subsequent nodes ranked lower as they do not provide relevant information.",
-        "contextual_recall": "The score is 1.00 because the expected output sentence directly aligns with the functionality described in the node of the retrieval context, with no contradictory or irrelevant information present.",
-        "answer_correctness": "The actual output is mostly accurate but lacks the detail about searching across all projects and deployment spaces, which is present in the expected output. This omission does not significantly affect the factual correctness but reduces the score.",
+        "contextual_recall": "The score is 1.00 because the expected output sentence directly aligns with the functionality described in the node of the retrieval context, with no contradictions or ambiguities.",
+        "answer_correctness": "The actual output closely matches the expected output, providing accurate and relevant information. The inclusion of the reference ([S1]) adds credibility, though it is not evaluated here. There are no significant discrepancies that affect factual correctness.",
         "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
-        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that would lower the score. The response is focused on addressing the user's query about searching for assets across the platform."
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that distract from the query on searching for assets across the platform. The score is at its current value as there are no extraneous details or off-topic information provided."
       },
       "errors": [],
-      "judge_ms": 33014.31969999976
+      "judge_ms": 37054.38719999802
     },
     {
       "question_id": "test_25",
@@ -1252,21 +1276,21 @@
       "citation_precision": 0.0,
       "citation_recall": 0.0,
       "claim_citation_coverage": 0.0,
-      "retrieval_ms": 239.24209999950108,
-      "generation_ms": 1903.3867000007376,
-      "total_ms": 2142.6288000002387,
+      "retrieval_ms": 279.73239999846555,
+      "generation_ms": 2064.8476999922423,
+      "total_ms": 2344.580099990708,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
       "answer_correctness": 0.0,
       "faithfulness": 1.0,
       "answer_relevancy": 0.0,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because the first node correctly identifies the supported file types for the Box connection, while the subsequent nodes are irrelevant, ranking them appropriately lower.",
-        "contextual_recall": "The score is 1.00 because the expected output directly and accurately matches the information provided in the node in the retrieval context, covering all specified file types without any discrepancies.",
+        "contextual_precision": "The score is 1.00 because the first node correctly identifies the supported file types for the Box connection, while the subsequent nodes are irrelevant, ranking them lower is appropriate.",
+        "contextual_recall": "The score is 1.00 because the expected output directly and comprehensively lists the supported file types for the Box connection, which perfectly matches the information provided in the node of the retrieval context.",
         "answer_note": "Generator abstained on answerable query."
       },
       "errors": [],
-      "judge_ms": 15741.645199999766
+      "judge_ms": 16346.565699990606
     },
     {
       "question_id": "test_26",
@@ -1297,21 +1321,21 @@
       "citation_precision": 0.0,
       "citation_recall": 0.0,
       "claim_citation_coverage": 0.0,
-      "retrieval_ms": 246.6666999998779,
-      "generation_ms": 3577.205000000504,
-      "total_ms": 3823.8717000003817,
+      "retrieval_ms": 326.7247000039788,
+      "generation_ms": 6121.367699990515,
+      "total_ms": 6448.0923999944935,
       "contextual_precision": 1.0,
       "contextual_recall": 0.6666666666666666,
       "answer_correctness": 0.0,
       "faithfulness": 1.0,
       "answer_relevancy": 0.0,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher than the irrelevant nodes (nodes 4 and 5), with the relevant nodes providing the exact properties of the Bayes Net node in Clementine.",
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1, 2, and 3) are ranked higher than the irrelevant nodes (nodes 4 and 5), and their reasons directly address the properties of the Bayes Net node in Clementine.",
         "contextual_recall": "The score is 0.67 because the retrieval context adequately covers the Bayes Net node's ability to build a probability model and its focus on TAN and Markov Blanket networks, which are relevant to the first sentence of the expected output. However, the context does not provide detailed information about feature selection, conditional probability estimation, or the specification of significance levels, which are mentioned in the latter part of the expected output.",
         "answer_note": "Generator abstained on answerable query."
       },
       "errors": [],
-      "judge_ms": 35892.27849999952
+      "judge_ms": 36452.9368999938
     },
     {
       "question_id": "test_27",
@@ -1335,28 +1359,38 @@
         "*  Gives you a deeper understanding of the input data\n*  Can help you to make better decisions.\n\n\n\nWatson Natural Language Processing provides pre-trained models in over 20 languages. They are curated by a dedicated team of experts, and evaluated for quality on each specific language. These pre-trained models can be used in production environments without you having to worry about license or intellectual property infringements.\n\nAlthough you can create your own models, the easiest way to get started with Watson Natural Language Processing is to run the pre-trained models on unstructured text to perform language processing tasks.\n\nSome examples of language processing tasks available in Watson Natural Language Processing pre-trained models:",
         "NLP Indicates that the environment templates includes the Watson Natural Language Processing library with pre-trained models for language processing tasks that you can run on unstructured data. See [Using the Watson Natural Language Processing library](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp.html). This default environment should be large enough to run the pre-trained models.\n\n\n\nDefault CPU environment templates for notebooks\n\n Name                                        Hardware configuration  CUH rate per hour"
       ],
-      "actual_output": "The available sources do not provide enough verified information to answer that question.",
-      "citation_ids": [],
-      "abstained": true,
-      "cited_doc_ids": [],
-      "citation_precision": 0.0,
-      "citation_recall": 0.0,
-      "claim_citation_coverage": 0.0,
-      "retrieval_ms": 248.19180000031338,
-      "generation_ms": 9388.528499999666,
-      "total_ms": 9636.720299999979,
+      "actual_output": "The Watson Natural Language Processing library supports the following natural language processing tasks as blocks or workflows: syntax analysis, sentiment analysis, keyword extraction, and classification [S1]. The library provides pre-trained models for these tasks in over 20 languages, which are curated by a dedicated team of experts and evaluated for quality on each specific language [S5].",
+      "citation_ids": [
+        "S1",
+        "S5"
+      ],
+      "abstained": false,
+      "cited_doc_ids": [
+        "15D57C8193B99B8525BC2999EF82EF1CD7EAE8AD",
+        "CF4254CE9E6D890CCAA2564DA3E9B57071ADE342"
+      ],
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "claim_citation_coverage": 1.0,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 285.69140000035986,
+      "generation_ms": 7899.243499996373,
+      "total_ms": 8184.934899996733,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.0,
-      "faithfulness": 1.0,
-      "answer_relevancy": 0.0,
+      "answer_correctness": 0.5,
+      "faithfulness": 0.6666666666666666,
+      "answer_relevancy": 0.7142857142857143,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1-4) are ranked higher than the irrelevant node (node 5), with clear and direct information about the supported natural language processing tasks.",
-        "contextual_recall": "The score is 1.00 because all sentences in the expected output are directly and comprehensively covered by the supportive reasons, with no unsupportive reasons present, indicating a perfect match between the expected output and the retrieval context.",
-        "answer_note": "Generator abstained on answerable query."
+        "contextual_precision": "The score is 1.00 because all relevant nodes are ranked higher than the irrelevant node (rank 5), with the first four nodes clearly providing information about the supported natural language processing tasks.",
+        "contextual_recall": "The score is 1.00 because all sentences in the expected output are directly supported by the node(s) in retrieval context, providing a comprehensive list of natural language processing tasks supported by the Watson Natural Language Processing library.",
+        "answer_correctness": "The response includes some relevant tasks from the expected output, such as syntax analysis and keyword extraction, but misses several important tasks like language detection, noun phrase extraction, and tone classification. The information about pre-trained models in multiple languages is accurate but not directly relevant to the tasks listed. The score is low due to the significant omissions and lack of completeness in the task list.",
+        "faithfulness": "The score is 0.67 because the actual output incorrectly suggests that pre-trained models are not available in multiple languages, contradicting the context which explicitly states they are available in over 20 languages.",
+        "answer_relevancy": "The score is 0.71 because the output includes information about the library's models being curated by experts and evaluated for quality, which, while interesting, is not directly related to the supported NLP tasks. These statements do not add value to the answer and thus lower the relevancy score."
       },
       "errors": [],
-      "judge_ms": 21014.880699999594
+      "judge_ms": 60880.954200009
     },
     {
       "question_id": "test_28",
@@ -1380,39 +1414,40 @@
         "The invited users are added to your project immediately.\n\n Add service IDs \n\nYou can create service IDs in IBM Cloud to enable an application outside of IBM Cloud access to your IBM Cloud services. Because service IDs are not tied to a specific user, if a user happens to leave an organization and is deleted from the account, the service ID remains ensuring that your application or service stays up and running. See [Creating and working with service IDs](https://cloud.ibm.com/docs/account?topic=account-serviceids).\n\nTo add a service ID to your project:",
         "[Service ID API keys](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/security-account.html?context=cdpaas&locale=enservice-id-api-keys)                                               Authenticates an application to a Service ID                                                               Customer        IBM Cloud     \n [Activity Tracker](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/security-account.html?context=cdpaas&locale=enactivity-tracker)                                                  Monitor events related to IBM watsonx                                                                      Customer        IBM Cloud"
       ],
-      "actual_output": "A service ID is a unique identifier that enables an application outside of IBM Cloud access to your IBM Cloud services [S1]. Service IDs are not tied to a specific user [S1]. If a user leaves an organization and is deleted from the account, the service ID remains intact to ensure that your service continues to work [S1]. Access policies that are assigned to each service ID ensure that your application has the appropriate access for authenticating with your IBM Cloud services [S1]. \n\nTo learn more about assigning space access by using a service ID, see [Adding collaborators to your deployment space](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/collaborator-permissions-wml.html?context=cdpaas&locale=enadding-collaborators) [S3]. \n\nTo add a service ID to your project, you can use the [Service ID API keys](https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/security-account.html?context=cdpaas&locale=enservice-id-api-keys) [S5]. \n\nThe invited users are added to your project immediately [S4]. \n\nBecause service IDs are not tied to a specific user, if a user happens to leave an organization and is deleted from the account, the service ID remains ensuring that your application or service stays up and running [S4].",
+      "actual_output": "An IBM Cloud service ID is a unique identifier that enables an application outside of IBM Cloud access to your IBM Cloud services. [S1] [S2] [S4]",
       "citation_ids": [
         "S1",
-        "S3",
-        "S5",
+        "S2",
         "S4"
       ],
       "abstained": false,
       "cited_doc_ids": [
         "ABFAAF84948B090C8EA099FF44CC8CD878371073",
-        "F64414C7F435B4B5E5A681A5F561C07780037836",
+        "4562C632E1CFAAEDDE1374B29BDD1A1CCE5ECE86",
         "E2089A0F2315F9897F6E3DDE50E4FC3EBD2E65AA"
       ],
-      "citation_precision": 0.5,
+      "citation_precision": 0.3333333333333333,
       "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 263.7426000001142,
-      "generation_ms": 7117.699599999469,
-      "total_ms": 7381.442199999583,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 395.1205000048503,
+      "generation_ms": 1524.3543999968097,
+      "total_ms": 1919.47490000166,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 0.8,
+      "answer_correctness": 0.5,
       "faithfulness": 1.0,
-      "answer_relevancy": 0.125,
+      "answer_relevancy": 1.0,
       "reasons": {
-        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing a clear and accurate definition of a service ID as requested.",
-        "contextual_recall": "The score is 1.00 because the expected output directly aligns with the information provided in the 1st node of the retrieval context, explaining the purpose and characteristics of service IDs without any discrepancies.",
-        "answer_correctness": "The actual output accurately describes the concept of a service ID and its functionality, aligning well with the expected output. However, it includes additional information about adding service IDs and inviting users, which are not relevant to the question asked. The extra details do not significantly affect the factual correctness but could be considered extraneous.",
+        "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing a clear and accurate definition of a service ID as expected.",
+        "contextual_recall": "The score is 1.00 because the expected output directly aligns with the information provided in the 1st node of the retrieval context, explaining the purpose and characteristics of service IDs without any discrepancies or additional information that would affect the score.",
+        "answer_correctness": "The actual output is partially correct but lacks key details present in the expected output, such as the fact that service IDs are not tied to a specific user and that access policies can be assigned to them. This reduces its accuracy and relevance.",
         "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
-        "answer_relevancy": "The score is 0.12 because the response repeatedly focuses on the functionality and implications of service IDs rather than providing a clear definition. Additionally, several irrelevant links and statements about user addition are included, which do not address the core question."
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about IBM Cloud service ID."
       },
       "errors": [],
-      "judge_ms": 65601.79830000015
+      "judge_ms": 40642.82599999569
     },
     {
       "question_id": "test_29",
@@ -1436,34 +1471,38 @@
         "help(watson_nlp.workflows.sentiment.AggregatedSentiment.train_transformer)\n\nThe train_transformer method creates a workflow model, which automatically runs syntax analysis and the trained sentiment classification. In a subsequent step, enable language detection so that the workflow model can run on input text without any prerequisite information.\n\nThe following is a sample call using the input data and pretrained model from the previous section (Training the model):\n\nfrom watson_nlp.workflows.sentiment import AggregatedSentiment",
         "The sample project contains the sample notebooks listed in the previous section, including:\n\n\n\n*  Analyzing hotel reviews using Watson Natural Language Processing\n\nThis notebook shows you how to use syntax analysis to extract the most frequently used nouns from the hotel reviews, classify the sentiment of the reviews and use targets sentiment analysis. The data file that is used by this notebook is included in the project as a data asset."
       ],
-      "actual_output": "Sentiment analysis is the examination of the sentiment or emotion expressed in text, such as determining if a movie review is positive or negative [S2].",
+      "actual_output": "Sentiment analysis is the examination of the sentiment or emotion expressed in text, such as determining if a movie review is positive or negative [S1]. The sentiment model computes the sentiment for each sentence in the input document, and the aggregated sentiment for the entire document is also calculated [S2]. The classifications returned contain a probability, and the sentiment score varies from -1 to 1, with a score greater than 0 denoting a positive sentiment, a score less than 0 denoting a negative sentiment, and a score of 0 denoting a neutral sentiment [S2].",
       "citation_ids": [
+        "S1",
         "S2"
       ],
       "abstained": false,
       "cited_doc_ids": [
+        "F003581774D3028EF53E61A002C20A6D36BA8E00",
         "A152F3047C3B41F06773051EA4B5B6B14DDE709E"
       ],
-      "citation_precision": 0.0,
-      "citation_recall": 0.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
       "claim_citation_coverage": 1.0,
-      "retrieval_ms": 264.65640000060375,
-      "generation_ms": 1105.319999999665,
-      "total_ms": 1369.9764000002688,
+      "invalid_citation_ids": [],
+      "uncited_claim_count": 0,
+      "retrieval_ms": 321.239400000195,
+      "generation_ms": 3029.6487000014167,
+      "total_ms": 3350.8881000016117,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
-      "answer_correctness": 1.0,
+      "answer_correctness": 0.8,
       "faithfulness": 1.0,
-      "answer_relevancy": 1.0,
+      "answer_relevancy": 0.125,
       "reasons": {
         "contextual_precision": "The score is 1.00 because the first node, which defines sentiment analysis, is ranked first and all other nodes are irrelevant, as they do not provide a definition or explanation of sentiment analysis.",
         "contextual_recall": "The score is 1.00 because the expected output clearly and accurately defines sentiment analysis, which directly matches the node in retrieval context without any contradictions or ambiguities.",
-        "answer_correctness": "The actual output matches the expected output exactly, providing a clear and accurate definition of sentiment analysis. There are no discrepancies that affect factual correctness.",
+        "answer_correctness": "The response accurately defines sentiment analysis and includes relevant details from the input, such as the examination of text for sentiment or emotion. However, it goes beyond the expected output by providing additional information about the computation of sentiment for each sentence and the probability scores, which were not requested in the expected output.",
         "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
-        "answer_relevancy": "The score is 1.00 because the output directly addresses the question about sentiment analysis without including any irrelevant statements."
+        "answer_relevancy": "The score is 0.12 because the output repeatedly describes the process of sentiment analysis without directly defining it, which is relevant to the question but not providing a clear definition, thus limiting its usefulness."
       },
       "errors": [],
-      "judge_ms": 36056.7815000004
+      "judge_ms": 58262.01760000549
     },
     {
       "question_id": "test_30",
@@ -1494,9 +1533,9 @@
       "citation_precision": 0.0,
       "citation_recall": 0.0,
       "claim_citation_coverage": 0.0,
-      "retrieval_ms": 265.78349999999773,
-      "generation_ms": 3296.413800000664,
-      "total_ms": 3562.197300000662,
+      "retrieval_ms": 449.7947999916505,
+      "generation_ms": 4038.54069999943,
+      "total_ms": 4488.335499991081,
       "contextual_precision": 1.0,
       "contextual_recall": 1.0,
       "answer_correctness": 0.0,
@@ -1504,11 +1543,11 @@
       "answer_relevancy": 0.0,
       "reasons": {
         "contextual_precision": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5), providing clear and accurate information about Microsoft SQL Server connections.",
-        "contextual_recall": "The score is 1.00 because all sentences in the expected output are accurately and completely attributed to the node(s) in retrieval context, with no unsupportive reasons present.",
+        "contextual_recall": "The score is 1.00 because all sentences in the expected output are directly relevant and correctly attributed to the node(s) in retrieval context, with no unsupportive reasons present.",
         "answer_note": "Generator abstained on answerable query."
       },
       "errors": [],
-      "judge_ms": 23217.372399999476
+      "judge_ms": 23515.46799999778
     }
   ]
 }

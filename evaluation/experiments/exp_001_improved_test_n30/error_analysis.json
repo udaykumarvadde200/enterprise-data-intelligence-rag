@@ -1,0 +1,470 @@
+[
+  {
+    "question_id": "test_1",
+    "question": "What foundation models are available in watsonx.ai ?",
+    "expected_output": "The following models are available in watsonx.ai: \nflan-t5-xl-3b\nFlan-t5-xxl-11b\nflan-ul2-20b\ngpt-neox-20b\ngranite-13b-chat-v2\ngranite-13b-chat-v1\ngranite-13b-instruct-v2\ngranite-13b-instruct-v1\nllama-2-13b-chat\nllama-2-70b-chat\nmpt-7b-instruct2\nmt0-xxl-13b\nstarcoder-15.5b",
+    "retrieved_doc_ids": [
+      "5B37710FE7BBD6EFB842FEB7B49B036302E18F81",
+      "5BC1631D896899D03E7D8DD2296C21656DD169FF",
+      "58C6D0A1C6DAD01E3F0F1748DC472C3DDCC07E43",
+      "5BC1631D896899D03E7D8DD2296C21656DD169FF",
+      "52507FE59C92EF1667E463B2C5D709C139673F4D"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "test_2",
+    "question": "What is greedy decoding?",
+    "expected_output": "Greedy decoding produces output that closely matches the most common language in the model's pretraining data and in your prompt text, which is desirable in less creative or fact-based use cases. A weakness of greedy decoding is that it can cause repetitive loops in the generated output.",
+    "retrieved_doc_ids": [
+      "42AE491240EF740E6A8C5CF32B817E606F554E49",
+      "43785386700CF73E37A8F76ADC4EF9FB01EE0AEB",
+      "E5D702E67E93752155510B56A3B2F464E190EBA2",
+      "E5D702E67E93752155510B56A3B2F464E190EBA2",
+      "43785386700CF73E37A8F76ADC4EF9FB01EE0AEB"
+    ],
+    "actual_output": "Greedy decoding is the process a model uses to choose the tokens in the generated output, where it selects the token with the highest probability at each step of the decoding process [S1].",
+    "abstained": false,
+    "failure_category": "incomplete_or_low_relevance_answer",
+    "root_cause": "Answer missed expected details or included low-relevance text.",
+    "proposed_corrective_action": "Improve multi-part coverage and answer focus.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.3,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "test_3",
+    "question": "What tuning parameters are available for IBM foundation models?",
+    "expected_output": "Tuning parameter values for IBM foundation models:\nInitialization method\ninitialization text\nbatch_size\naccumulate_steps\nlearning_rate\nnum_epochs\"",
+    "retrieved_doc_ids": [
+      "51747F17F413F1F34CFD73D170DE392D874D03DD",
+      "8109B6380043CE464115025DD32A7A821FD56DB7",
+      "15A014C514B00FF78C689585F393E21BAE922DB2",
+      "51747F17F413F1F34CFD73D170DE392D874D03DD",
+      "E88EDBB9A31F8B7C70FB3BA48136D9C3CD6767AC"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 0.0,
+      "contextual_recall": 0.75,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "test_5",
+    "question": "What is the \"random seed\" parameter in prompt tuning experiments?",
+    "expected_output": "Random seed refers to the number that is used to start the random number generator that the model uses to randomize its token choices. If you want to remove this intentional randomness as a variable from your experiments, you can pick a number and specify that same number each time you run the experiment.",
+    "retrieved_doc_ids": [
+      "42AE491240EF740E6A8C5CF32B817E606F554E49",
+      "51747F17F413F1F34CFD73D170DE392D874D03DD",
+      "B6DC15D9F3F199C8BAB5F85EDA67D50627BB3E08",
+      "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E",
+      "E5D702E67E93752155510B56A3B2F464E190EBA2"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 0.7555555555555555,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "test_6",
+    "question": "How to build reusable prompts?",
+    "expected_output": "A great way to add flexibility to a prompt is to add prompt variables. A prompt variable is a placeholder keyword that you include in the static text of your prompt at creation time and replace with text dynamically at run time.",
+    "retrieved_doc_ids": [
+      "5BC1631D896899D03E7D8DD2296C21656DD169FF",
+      "6049D5AA5DE41309E6281534A464ABD6898A758C",
+      "B2117B2CD0FEA469149B23FACB6A9F7F32905AFD",
+      "38DBE0E16434502696281563802B76F3E38B25D2",
+      "6049D5AA5DE41309E6281534A464ABD6898A758C"
+    ],
+    "actual_output": "To build reusable prompts, save a prompt template that contains at least one variable as a project asset [S3]. This allows you to add flexibility to your prompts with prompt variables, which function as placeholders in the static text of your prompt input that you can replace with text dynamically at inference time [S1]. \n\nFor more information, see [Building reusable prompts](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-prompt-variables.html) [S1].",
+    "abstained": false,
+    "failure_category": "unfaithful_claim",
+    "root_cause": "Generated answer introduced contradicted or unsupported fact.",
+    "proposed_corrective_action": "Tighten claim-level verifier check for numeric/entity accuracy.",
+    "metrics": {
+      "contextual_precision": 0.8666666666666667,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.7,
+      "faithfulness": 0.3333333333333333,
+      "answer_relevancy": 1.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "test_7",
+    "question": "What are the functionalities of the Prompt Lab in IBM watsonx.ai, and how does it facilitate the process of crafting and optimizing prompts for deployed foundation models?",
+    "expected_output": "In the Prompt Lab in IBM watsonx.ai, you can experiment with prompting different foundation models, explore sample prompts, and save and share your best prompts.\n\nYou use the Prompt Lab to engineer effective prompts that you submit to deployed foundation models for inferencing. You do not use the Prompt Lab to create new foundation models.",
+    "retrieved_doc_ids": [
+      "78A8C07B83DF1B01276353D098E84F12304636E2",
+      "C038BA342A00562BCB7A569E4E2ACB7349C9CEF9",
+      "E5D702E67E93752155510B56A3B2F464E190EBA2",
+      "78A8C07B83DF1B01276353D098E84F12304636E2",
+      "78A8C07B83DF1B01276353D098E84F12304636E2"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "test_8",
+    "question": "How do I avoid repetitive text in prompt tuning experiments?",
+    "expected_output": "If you notice repetitive text in the generated output from your selected prompt, model, and parameters, you can address this by implementing a repetition penalty. This penalty reduces the likelihood of the model repeating tokens that were recently used, resulting in more diverse output. Adjusting the penalty to a higher value enhances the diversity and variability of the generated text.",
+    "retrieved_doc_ids": [
+      "E59B59312D1EB3B2BA78D7E78993883BB3784C2B",
+      "15A014C514B00FF78C689585F393E21BAE922DB2",
+      "51747F17F413F1F34CFD73D170DE392D874D03DD",
+      "51747F17F413F1F34CFD73D170DE392D874D03DD",
+      "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E"
+    ],
+    "actual_output": "To avoid repetitive text in prompt tuning experiments, you can try increasing the repetition penalty parameter [S1]. The recommended approach is to set moderately low values for the temperature, top-p, and top-k parameters [S1].",
+    "abstained": false,
+    "failure_category": "unfaithful_claim",
+    "root_cause": "Generated answer introduced contradicted or unsupported fact.",
+    "proposed_corrective_action": "Tighten claim-level verifier check for numeric/entity accuracy.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 0.2,
+      "answer_correctness": 0.7,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.5,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "test_10",
+    "question": "Why deploy a prompt template?",
+    "expected_output": "Deploy a prompt template so you can add it to a business workflow or so you can evaluate the prompt template to measure performance.",
+    "retrieved_doc_ids": [
+      "B2117B2CD0FEA469149B23FACB6A9F7F32905AFD",
+      "F8EBEE6125BEE635DD8AF7BF2F6340D58CE99958",
+      "09897DCF1128D66144D2B165564C228C16CD5EC5",
+      "7FEB0313C4AA5133F215A847F2ABAA025E83BB38",
+      "0E6365D1DD3EC522C4DA68B662F05A0120617593"
+    ],
+    "actual_output": "You can deploy a prompt template to measure performance and evaluate the prompt template to understand how your model generates responses [S1]. Before you begin, save a prompt template that contains at least one variable as a project asset [S2]. To deploy a prompt template, complete the following steps: Open the project containing the prompt template and click Promote to space for the template [S3]. After you save a prompt template as a project asset, you can promote it to a deployment space [S4]. You can evaluate prompt templates in deployment spaces to measure the performance of foundation model tasks and understand how your model generates responses [S2].",
+    "abstained": false,
+    "failure_category": "incomplete_or_low_relevance_answer",
+    "root_cause": "Answer missed expected details or included low-relevance text.",
+    "proposed_corrective_action": "Improve multi-part coverage and answer focus.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.4,
+      "faithfulness": 0.6,
+      "answer_relevancy": 0.8,
+      "citation_precision": 0.25,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "test_13",
+    "question": "What is a data warehouse?",
+    "expected_output": "A data warehouse is a large, centralized repository of data collected from various sources that is used for reporting and data analysis. It primarily stores structured and semi-structured data, enabling businesses to make informed decisions.",
+    "retrieved_doc_ids": [
+      "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "C61D407536D31A069AA857469A0EEBFEF1C0E1B8",
+      "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "C61D407536D31A069AA857469A0EEBFEF1C0E1B8"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "test_14",
+    "question": "What is the retrieval-augmented generation pattern?",
+    "expected_output": "The retrieval-augmented generation pattern is a technique for generating factually accurate output based on information in a knowledge base. It involves three basic steps: searching for relevant content in the knowledge base, pulling the most relevant content into the prompt as context, and sending the combined prompt text to the model to generate output.",
+    "retrieved_doc_ids": [
+      "43785386700CF73E37A8F76ADC4EF9FB01EE0AEB",
+      "752D982C2F694FFEE2A312CEA6ADF22C2384D4B2",
+      "752D982C2F694FFEE2A312CEA6ADF22C2384D4B2",
+      "4E83416B551F557D5BDA600450E6CCB7742EB51D",
+      "C32FE380CF3083B6D85554063B5ACB153FC1C8BE"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "test_15",
+    "question": "What is the workflow for a Federated Learning experiment?",
+    "expected_output": "The workflow for a Federated Learning experiment involves three main roles: the data scientist, the party, and the admin. The data scientist identifies the data sources, creates an initial \"untrained\" model, and creates a data handler file. The party connects to the aggregator on their system, which can be remote. The admin controls the Federated Learning experiment by configuring the experiment to accommodate remote parties and starting the aggregator.",
+    "retrieved_doc_ids": [
+      "4B48EF3D089F3142B1ED604A32873217F89E052F",
+      "D579ABA442C4652BAC088173107ECFEBBF4D8290",
+      "37DC9376A7FB6EB772D242B85909A023C43C2417",
+      "A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8",
+      "CEE9EF1F47611F6A9C00BB76C91B94B7DA2A62FF"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 0.8875,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "test_17",
+    "question": "How do I delete a deployment using the Python client?",
+    "expected_output": "To delete a deployment using the Python client, use the `client.deployments.delete(deployment_uid)` method. This method will return a SUCCESS message if the deployment was successfully deleted. You can also use the `client.deployments.list()` method to check that the deployment was removed.",
+    "retrieved_doc_ids": [
+      "315971AE6C6A4EEDE13E9E1449B2A36F548B928F",
+      "315971AE6C6A4EEDE13E9E1449B2A36F548B928F",
+      "CD27E36E95AE5324468C33CF3A112DC1611CA74C",
+      "C11E8DEEDBABE64F4789061D10E55AEA415FD51E",
+      "B92F42609B54B82BFE38A69B781052E876258C2C"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "test_20",
+    "question": "What is a map chart?",
+    "expected_output": "A map chart is a type of chart that is commonly used to compare values and show categories across geographical regions. It is most beneficial when the data contains geographic information (countries, regions, states, counties, postal codes, and so on).",
+    "retrieved_doc_ids": [
+      "F5AF4BCC2D0168D2698BEB2A858C24F81A476610",
+      "B8AA7399868C0AE8DD698C9048EBD50C3F17EF12",
+      "9DF72C2325CE5BACA0CC7D2A884695D115557C40",
+      "9B6386C6C291665ACA0892481681A94A70185E9D",
+      "5D043091B2F2398611A819743FC83688D7658B22"
+    ],
+    "actual_output": "Map charts are commonly used to compare values and show categories across geographical regions [S1].",
+    "abstained": false,
+    "failure_category": "incomplete_or_low_relevance_answer",
+    "root_cause": "Answer missed expected details or included low-relevance text.",
+    "proposed_corrective_action": "Improve multi-part coverage and answer focus.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "test_22",
+    "question": "What is the purpose of the Sim Eval node in IBM SPSS Modeler?",
+    "expected_output": "The Sim Eval node is a terminal node that evaluates a specified field, provides a distribution of the field, and produces charts of distributions and correlations. It is primarily used to evaluate continuous fields and is designed to be used with data that was obtained from the Sim Fit and Sim Gen nodes.",
+    "retrieved_doc_ids": [
+      "82546B72EDBFB76F571CFD06A7009E01615FA054",
+      "82546B72EDBFB76F571CFD06A7009E01615FA054",
+      "C24646ED4724E2A2D856392DDA9C1B9B05145E11",
+      "723FD865C01F3AC097E03B74F7D81D574A1A13D4",
+      "E88EDBB9A31F8B7C70FB3BA48136D9C3CD6767AC"
+    ],
+    "actual_output": "The Sim Eval node is primarily used to evaluate continuous fields [S1]. It provides a distribution of the field and produces charts of distributions and correlations [S1]. The node is designed to be used with data that was obtained from the Sim Fit and Sim Gen nodes [S2]. The Sim Eval node requires a minimum of 1000 records with valid values for the target field [S2].",
+    "abstained": false,
+    "failure_category": "incomplete_or_low_relevance_answer",
+    "root_cause": "Answer missed expected details or included low-relevance text.",
+    "proposed_corrective_action": "Improve multi-part coverage and answer focus.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.9,
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.25,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "test_25",
+    "question": "What file types are supported by the Box connection?",
+    "expected_output": "The Box connection supports Avro, CSV, Delimited text, Excel, JSON, ORC, Parquet, SAS, SAV, SHP, and XML file types.",
+    "retrieved_doc_ids": [
+      "B481BDE61EEBA2CC6B2A0C1D9C43D8DD56AB2A08",
+      "1C42359BDF665EBCA2BAE4B9B3D5108F8097BF34",
+      "8A69DD7BEAD4ADB82C87A200309CD63ECBD625D8",
+      "B481BDE61EEBA2CC6B2A0C1D9C43D8DD56AB2A08",
+      "2245768521F36E6F2DF594E1BF3111DD63CC824A"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "test_26",
+    "question": "What are the properties of the Bayes Net node in the Clementine data mining tool?",
+    "expected_output": "The Bayes Net node in the Clementine data mining tool has several properties, including the ability to build a probability model by combining observed and recorded evidence with real-world knowledge, the ability to focus on Tree Augmented Naïve Bayes (TAN) and Markov Blanket networks, and the ability to use a single target field and one or more input fields. Additionally, the node can be used for classification and can be trained using existing models. The node also allows for feature selection and the use of different methods for estimating conditional probability tables and determining independence. The significance level and maximal conditioning set can also be specified. Finally, the node allows for the selection of specific fields from the dataset to be always used when building the Bayesian network.",
+    "retrieved_doc_ids": [
+      "FE2254205E6DD1EE2A4EC62036AB86BC5E084F5D",
+      "EC154AE6F7FE894644424BFA90C6CA31E13A4B71",
+      "1D5D80DFF65EE4195713EEEB43F1291B79779A6B",
+      "7F4719A688D4C15D72918EBBE43B908300138D2C",
+      "FE2254205E6DD1EE2A4EC62036AB86BC5E084F5D"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 0.6666666666666666,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "test_29",
+    "question": "What is sentiment analysis?",
+    "expected_output": "Sentiment analysis is the examination of the sentiment or emotion expressed in text, such as determining if a movie review is positive or negative.",
+    "retrieved_doc_ids": [
+      "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "A152F3047C3B41F06773051EA4B5B6B14DDE709E",
+      "2757F7F9B9E4975B9E53DA5B4508FF9D7A41A0A4",
+      "355EA8BD00A0246EACFEF090AF6A6B6F2BD92D4F",
+      "D92A34A349CEE727B017AF7D40B880B232220959"
+    ],
+    "actual_output": "Sentiment analysis is the examination of the sentiment or emotion expressed in text, such as determining if a movie review is positive or negative [S1]. The sentiment model computes the sentiment for each sentence in the input document, and the aggregated sentiment for the entire document is also calculated [S2]. The classifications returned contain a probability, and the sentiment score varies from -1 to 1, with a score greater than 0 denoting a positive sentiment, a score less than 0 denoting a negative sentiment, and a score of 0 denoting a neutral sentiment [S2].",
+    "abstained": false,
+    "failure_category": "incomplete_or_low_relevance_answer",
+    "root_cause": "Answer missed expected details or included low-relevance text.",
+    "proposed_corrective_action": "Improve multi-part coverage and answer focus.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.125,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "test_30",
+    "question": "How do I create a connection to Microsoft SQL Server?",
+    "expected_output": "To create a connection to Microsoft SQL Server, you will need the following connection details: the database name, hostname or IP address, either the port number or the instance name, username and password, and the SSL certificate (if required by the database server). Additionally, if the server is configured for dynamic ports, you should use the instance name. If the Microsoft SQL Server has been set up in a domain that uses NTLM (New Technology LAN Manager) authentication, you should select the \"Use Active Directory\" option and enter the name of the domain that is associated with the username and password. Finally, for private connectivity, you will need to set up a secure connection if the database is not externalized to the internet (for example, behind a firewall).",
+    "retrieved_doc_ids": [
+      "7946DCF2F69A7420490A7B5CA677C2273DE5764B",
+      "7946DCF2F69A7420490A7B5CA677C2273DE5764B",
+      "47B819E4861856FAB3C5627661EDD8E59FBED8A2",
+      "2A95F85CD3F7250FCBA52D8FDD82D1502FC617D6",
+      "C832EB23963C0F4BCDDB2DD45C8E67001AEE8F4F"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  }
+]

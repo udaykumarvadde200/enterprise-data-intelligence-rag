@@ -1,0 +1,32 @@
+{
+  "contextual_precision": 0.9382777777777777,
+  "contextual_recall": 0.992,
+  "answer_correctness": 0.504,
+  "faithfulness": 0.8334761904761905,
+  "answer_relevancy": 0.6,
+  "citation_precision": 0.556,
+  "citation_recall": 0.72,
+  "claim_citation_coverage": 0.72,
+  "abstention_count": 7,
+  "abstention_rate": 0.28,
+  "abstention_rate_ci95": [
+    0.1428,
+    0.4758
+  ],
+  "non_abstained_count": 18,
+  "non_abstained_summary": {
+    "answer_correctness": 0.7,
+    "faithfulness": 0.7687169312169313,
+    "answer_relevancy": 0.8333333333333334,
+    "citation_precision": 0.7722222222222223,
+    "citation_recall": 1.0,
+    "claim_citation_coverage": 1.0
+  },
+  "judge_error_count": 0,
+  "latency_ms": {
+    "retrieval_mean": 0.004820000031031668,
+    "generation_mean": 35616.6312919982,
+    "total_mean": 35616.63611199823,
+    "total_p95": 77137.55139999557
+  }
+}

@@ -1,32 +1,32 @@
 {
-  "generated_at_utc": "2026-12-05T15:57:04.358573+00:00",
+  "generated_at_utc": "2026-12-12T11:50:06.452523+00:00",
   "sample_size": 8,
   "baseline_single_pass": {
     "enabled": false,
     "sample_size": 8,
-    "passed_count": 3,
-    "pass_rate": 0.375,
+    "passed_count": 4,
+    "pass_rate": 0.5,
     "retried_count": 0,
     "retry_recovery_count": 0,
-    "mean_latency_ms": 1872.08,
+    "mean_latency_ms": 1226.7,
     "per_case": [
       {
         "id": "ag_01",
-        "passed": false,
+        "passed": true,
         "src_ok": true,
-        "kw_ok": false,
+        "kw_ok": true,
         "retried": false,
         "attempts": 1,
         "queries_tried": [
           "How long do we have to keep supplier bills before we can archive or delete them?"
         ],
-        "latency_ms": 7570.44,
+        "latency_ms": 1810.79,
         "sources": [
           "legal_vendor_dpa.txt",
           "legal_retention_schedule.txt",
           "sec_mfa_recovery.txt"
         ],
-        "answer_preview": "The available sources do not provide enough verified information to answer that question."
+        "answer_preview": "Supplier bills must be retained in immutable WORM storage for 7 years from fiscal year close to satisfy corporate audit and tax compliance mandates [S2]."
       },
       {
         "id": "ag_02",
@@ -38,11 +38,11 @@
         "queries_tried": [
           "If a big company buys our software and wants their money back, what is the deadline?"
         ],
-        "latency_ms": 1150.98,
+        "latency_ms": 1717.01,
         "sources": [
           "fin_procurement_approval.txt"
         ],
-        "answer_preview": "Purchases of software subscriptions, cloud infrastructure, and external consulting contracts require an approved Purchase Order (PO) prior to vendor signature or auto-renewal [S1]."
+        "answer_preview": "The available sources do not provide enough verified information to answer that question."
       },
       {
         "id": "ag_03",
@@ -54,7 +54,7 @@
         "queries_tried": [
           "Can I carry over my unused holidays into next year, and when do extras expire?"
         ],
-        "latency_ms": 2592.18,
+        "latency_ms": 2633.7,
         "sources": [
           "hr_leave_policy.txt"
         ],
@@ -70,7 +70,7 @@
         "queries_tried": [
           "Our team needs to buy a 12 lakh cloud tool \u2014 who signs off on it?"
         ],
-        "latency_ms": 968.87,
+        "latency_ms": 984.23,
         "sources": [
           "proj_apollo_mirror.txt"
         ],
@@ -86,7 +86,7 @@
         "queries_tried": [
           "If the main database crashes, how much data could we lose at most and how fast should it come back?"
         ],
-        "latency_ms": 127.57,
+        "latency_ms": 137.04,
         "sources": [],
         "answer_preview": "I don't have enough information in the indexed sources to answer that question."
       },
@@ -100,11 +100,11 @@
         "queries_tried": [
           "How big of a file can someone upload and how many API calls per minute are allowed?"
         ],
-        "latency_ms": 1244.38,
+        "latency_ms": 1252.68,
         "sources": [
           "eng_api_rate_limits.txt"
         ],
-        "answer_preview": "Upload limit per document on /documents/upload: 15 MiB [S1].\nSustained API requests are rate-limited to 60 requests per minute per client token [S1]."
+        "answer_preview": "The maximum upload limit per document on /documents/upload is 15 MiB [S1]. Sustained API requests are rate-limited to 60 requests per minute per client token [S1]."
       },
       {
         "id": "ag_07",
@@ -116,7 +116,7 @@
         "queries_tried": [
           "Do I need a doctor's note if I am out sick for four days in a row?"
         ],
-        "latency_ms": 145.04,
+        "latency_ms": 140.73,
         "sources": [],
         "answer_preview": "I don't have enough information in the indexed sources to answer that question."
       },
@@ -130,23 +130,23 @@
         "queries_tried": [
           "What is the yearly sticker price for our top-tier enterprise intelligence package?"
         ],
-        "latency_ms": 1177.16,
+        "latency_ms": 1137.43,
         "sources": [
           "prod_enterprise_skus.txt",
           "ops_platform_sla.txt"
         ],
-        "answer_preview": "The top-tier enterprise intelligence package, SKU-ENT-8400, has a yearly sticker price of INR 4,80,000 [S1]."
+        "answer_preview": "The top-tier enterprise intelligence package is SKU-ENT-8400, with a base list price of INR 4,80,000/year [S1]."
       }
     ]
   },
   "agentic_crag": {
     "enabled": true,
     "sample_size": 8,
-    "passed_count": 8,
-    "pass_rate": 1.0,
+    "passed_count": 7,
+    "pass_rate": 0.875,
     "retried_count": 6,
-    "retry_recovery_count": 6,
-    "mean_latency_ms": 2098.22,
+    "retry_recovery_count": 5,
+    "mean_latency_ms": 2200.85,
     "per_case": [
       {
         "id": "ag_01",
@@ -159,7 +159,7 @@
           "How long do we have to keep supplier bills before we can archive or delete them?",
           "supplier bill retention period for archiving or deletion in enterprise policy"
         ],
-        "latency_ms": 2141.95,
+        "latency_ms": 2142.28,
         "sources": [
           "legal_retention_schedule.txt",
           "legal_vendor_dpa.txt",
@@ -179,7 +179,7 @@
           "If a big company buys our software and wants their money back, what is the deadline?",
           "vendor refund deadline for enterprise software purchase order cancellation"
         ],
-        "latency_ms": 1844.53,
+        "latency_ms": 1868.77,
         "sources": [
           "fin_refund_policy.txt",
           "fin_procurement_approval.txt",
@@ -197,7 +197,7 @@
         "queries_tried": [
           "Can I carry over my unused holidays into next year, and when do extras expire?"
         ],
-        "latency_ms": 2969.08,
+        "latency_ms": 3027.64,
         "sources": [
           "hr_leave_policy.txt"
         ],
@@ -214,7 +214,7 @@
           "Our team needs to buy a 12 lakh cloud tool \u2014 who signs off on it?",
           "cloud tool procurement policy approval process"
         ],
-        "latency_ms": 2512.3,
+        "latency_ms": 2518.89,
         "sources": [
           "fin_procurement_approval.txt"
         ],
@@ -222,20 +222,20 @@
       },
       {
         "id": "ag_05",
-        "passed": true,
+        "passed": false,
         "src_ok": true,
-        "kw_ok": true,
+        "kw_ok": false,
         "retried": true,
         "attempts": 2,
         "queries_tried": [
           "If the main database crashes, how much data could we lose at most and how fast should it come back?",
           "database crash data loss recovery time enterprise policy"
         ],
-        "latency_ms": 2597.2,
+        "latency_ms": 3274.25,
         "sources": [
           "ops_disaster_recovery.txt"
         ],
-        "answer_preview": "The main database crashes, and data loss is capped at 5 minutes [S1] of uncommitted transactions.\n\nData recovery is expected to be completed within 30 minutes [S1]."
+        "answer_preview": "The available sources do not provide enough verified information to answer that question."
       },
       {
         "id": "ag_06",
@@ -247,11 +247,11 @@
         "queries_tried": [
           "How big of a file can someone upload and how many API calls per minute are allowed?"
         ],
-        "latency_ms": 1563.37,
+        "latency_ms": 1607.76,
         "sources": [
           "eng_api_rate_limits.txt"
         ],
-        "answer_preview": "Upload limit per document on /documents/upload: 15 MiB [S1].\nSustained API requests are rate-limited to 60 requests per minute per client token [S1]."
+        "answer_preview": "The maximum upload limit per document on /documents/upload is 15 MiB [S1]. Sustained API requests are rate-limited to 60 requests per minute per client token [S1]."
       },
       {
         "id": "ag_07",
@@ -264,7 +264,7 @@
           "Do I need a doctor's note if I am out sick for four days in a row?",
           "four consecutive sick days HR policy document"
         ],
-        "latency_ms": 1207.9,
+        "latency_ms": 1200.75,
         "sources": [
           "hr_leave_policy.txt",
           "hr_expense_reimbursement.txt",
@@ -284,11 +284,11 @@
           "What is the yearly sticker price for our top-tier enterprise intelligence package?",
           "enterprise intelligence package pricing annual cost"
         ],
-        "latency_ms": 1949.44,
+        "latency_ms": 1966.49,
         "sources": [
           "prod_enterprise_skus.txt"
         ],
-        "answer_preview": "The base list price for the Enterprise Data Intelligence Suite (SKU-ENT-8400) is INR 4,80,000/year [S1]."
+        "answer_preview": "The yearly sticker price for the top-tier enterprise intelligence package, SKU-ENT-8400, is INR 4,80,000/year [S1]."
       }
     ]
   }

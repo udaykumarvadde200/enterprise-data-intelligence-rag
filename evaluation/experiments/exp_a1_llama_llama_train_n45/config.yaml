@@ -1,0 +1,18 @@
+split: "train"
+limit: 0
+judge_model: "qwen2.5:7b"
+threshold: 0.5
+langsmith_enabled: false
+random_seed: 42
+generation_settings:
+  generator_model: "llama3.2:3b"
+  verifier_model: "llama3.2:3b"
+  generator_temperature: 0.0
+  verifier_temperature: 0.0
+  num_predict: 512
+  num_ctx: 4096
+  request_timeout: 60.0
+replay:
+  replay_source_path: "evaluation\\experiments\\exp_003_trace_train_n45\\per_question_results.jsonl"
+  replay_source_sha256: "5e8e04cd9a893cfd6c22da123cf7734847de9837bfb0aaed197f053278c55f69"
+  replay_question_count: 45

@@ -1,0 +1,10 @@
+{
+  "experiment_id": "exp_001_improved_train_n45",
+  "git_commit": "915ff5b",
+  "timestamp_utc": "2026-12-12T10:47:26.307283+00:00",
+  "sample_size": 45,
+  "dataset_hashes": {},
+  "random_seed": null,
+  "config_sha256": "3ccfc371317d852cfad645d5dbc96c26582eba208bce0e71b57e5d41cb78b24e",
+  "outputs_sha256": "07a2edeebf1b38c12f11c27fb22ccc055bb9469a092fe01a086cf5686b87da0e"
+}

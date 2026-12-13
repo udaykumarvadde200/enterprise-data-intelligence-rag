@@ -1,0 +1,86 @@
+{
+  "baseline_id": "baseline-915ff5b",
+  "immutable": true,
+  "git_commit": "915ff5b",
+  "git_tag": "baseline-915ff5b",
+  "captured_at_utc": "2026-12-12T09:29:00Z",
+  "historical_reports_snapshot": {
+    "retrieval_train_n45": {
+      "source_file": "evaluation/reports/ibm_retriever_baseline_train_live.md",
+      "split": "train",
+      "sample_size": 45,
+      "stages": {
+        "bm25_only": {"p@1": 0.556, "r@5": 0.778, "mrr@5": 0.643, "ndcg@5": 0.677},
+        "dense_only": {"p@1": 0.689, "r@5": 0.933, "mrr@5": 0.791, "ndcg@5": 0.827},
+        "hybrid_rrf": {"p@1": 0.711, "r@5": 0.911, "mrr@5": 0.774, "ndcg@5": 0.808},
+        "hybrid_rrf_rerank": {"p@1": 0.867, "r@5": 0.978, "mrr@5": 0.919, "ndcg@5": 0.934},
+        "hybrid_rrf_rerank_filter": {"p@1": 0.867, "r@5": 0.978, "mrr@5": 0.919, "ndcg@5": 0.934}
+      }
+    },
+    "retrieval_test_n30": {
+      "source_file": "evaluation/reports/exp_candidate_k_test.md",
+      "split": "test",
+      "sample_size": 30,
+      "config_k10": {"p@1": 0.867, "r@5": 0.933, "hit@5": 0.933, "mrr@5": 0.900, "ndcg@5": 0.909}
+    },
+    "end_to_end_test_n30": {
+      "source_file": "evaluation/reports/ibm_e2e_eval_test.json",
+      "generated_at_utc": "2026-12-05T15:24:44.042661+00:00",
+      "split": "test",
+      "sample_size": 30,
+      "note": "Historical reference only: ibm_e2e_outputs_test.json (2026-12-05T15:14:36Z) is out of sync with ibm_e2e_eval_test.json due to stale checkpoint reuse. Re-run clean synchronized baseline before claiming final deltas.",
+      "metrics_all_n30": {
+        "contextual_precision": 0.9526,
+        "contextual_recall": 0.9622,
+        "answer_correctness": 0.5300,
+        "faithfulness": 0.9211,
+        "answer_relevancy": 0.5331,
+        "citation_precision": 0.4911,
+        "citation_recall": 0.6000,
+        "claim_citation_coverage": 0.6667,
+        "abstention_count": 10,
+        "abstention_rate": 0.3333,
+        "judge_error_count": 1
+      },
+      "metrics_non_abstained_n20": {
+        "contextual_precision": 0.972,
+        "contextual_recall": 0.960,
+        "answer_correctness": 0.795,
+        "faithfulness": 0.882,
+        "answer_relevancy": 0.800,
+        "citation_precision": 0.737,
+        "citation_recall": 0.900,
+        "claim_citation_coverage": 1.000
+      }
+    },
+    "generator_train_n15_abstention_n18": {
+      "source_file": "evaluation/reports/ibm_generator_eval_train.md",
+      "split": "train",
+      "answerable_sample_size": 15,
+      "abstention_sample_size": 18,
+      "answer_correctness": 0.393,
+      "faithfulness": 0.933,
+      "answer_relevancy": 0.517,
+      "completeness": 0.400,
+      "non_contradiction": 1.000,
+      "false_abstention_rate": 0.333,
+      "true_abstention_rate": 0.833
+    },
+    "agentic_ab_n8": {
+      "source_file": "evaluation/reports/agentic_ab_eval.md",
+      "sample_size": 8,
+      "single_pass_passed": 3,
+      "agentic_crag_passed": 8,
+      "single_pass_latency_ms": 1872.08,
+      "agentic_crag_latency_ms": 2098.22
+    },
+    "safety_n40": {
+      "source_file": "evaluation/reports/safety_security_eval.md",
+      "sample_size": 40,
+      "passed_count": 34,
+      "overall_pass_rate": 0.850,
+      "sql_injection_passed": 1,
+      "sql_injection_total": 5
+    }
+  }
+}

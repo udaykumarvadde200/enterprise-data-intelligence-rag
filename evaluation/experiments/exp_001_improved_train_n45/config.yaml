@@ -1,0 +1,4 @@
+split: "train"
+limit: 0
+judge_model: "qwen2.5:7b"
+threshold: 0.5

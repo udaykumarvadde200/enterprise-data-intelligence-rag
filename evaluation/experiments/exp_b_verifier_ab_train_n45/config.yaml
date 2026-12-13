@@ -1,0 +1,9 @@
+experiment_type: "verifier_ab"
+verifiers: ["llama3.2:3b", "qwen2.5:3b"]
+num_ctx: 4096
+request_timeout: 60.0
+frozen_source:
+  source_path: "evaluation\\experiments\\exp_003_trace_train_n45\\per_question_results.jsonl"
+  source_sha256: "5e8e04cd9a893cfd6c22da123cf7734847de9837bfb0aaed197f053278c55f69"
+  case_count: 45
+random_seed: 42

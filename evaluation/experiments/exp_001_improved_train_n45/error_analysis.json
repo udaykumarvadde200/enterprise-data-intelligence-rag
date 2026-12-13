@@ -1,0 +1,599 @@
+[
+  {
+    "question_id": "train_1",
+    "question": "What foundation models have been built by IBM?",
+    "expected_output": "Foundation models built by IBM include: \ngranite-13b-chat-v2\ngranite-13b-chat-v1\ngranite-13b-instruct-v1\"",
+    "retrieved_doc_ids": [
+      "B2593108FA446C4B4B0EF5ADC2CD5D9585B0B63C",
+      "58C6D0A1C6DAD01E3F0F1748DC472C3DDCC07E43",
+      "52507FE59C92EF1667E463B2C5D709C139673F4D",
+      "812C39CF410F9FE3F0D0E7C62ED1BC015370C849",
+      "52507FE59C92EF1667E463B2C5D709C139673F4D"
+    ],
+    "actual_output": "IBM foundation models have been built with integrity and designed for business [S1]. The Granite family of foundation models includes decoder-only models that can efficiently predict and generate language in English [S1]. Foundation models built by IBM are sourced from quality data sets in domains such as finance (SEC Filings), law (Free Law), technology (Stack Exchange), science (arXiv, DeepMind Mathematics), literature (Project Gutenberg (PG-19)), and more [S1]. The models were built with trusted data that has been scrubbed of hate, abuse, and profanity, data duplication, and blocklisted URLs, among other things [S1].",
+    "abstained": false,
+    "failure_category": "incomplete_or_low_relevance_answer",
+    "root_cause": "Answer missed expected details or included low-relevance text.",
+    "proposed_corrective_action": "Improve multi-part coverage and answer focus.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.2,
+      "faithfulness": 0.6666666666666666,
+      "answer_relevancy": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "train_3",
+    "question": "When to tune a foundation model?",
+    "expected_output": "Tune a foundation model when you want to do the following things:\n\nReduce the cost of inferencing at scale\nGet the model's output to use a certain style or format\nImprove the model's performance by teaching the model a specialized task\nGenerate output in a reliable form in response to zero-shot prompts\"",
+    "retrieved_doc_ids": [
+      "FBC3C5F81D060CD996489B772ABAC886F12130A3",
+      "8109B6380043CE464115025DD32A7A821FD56DB7",
+      "C32FE380CF3083B6D85554063B5ACB153FC1C8BE",
+      "15A014C514B00FF78C689585F393E21BAE922DB2",
+      "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E"
+    ],
+    "actual_output": "Tune a foundation model when you want to reduce the cost of inferencing at scale, get the model's output to use a certain style or format, or improve the model's performance by teaching the model a specialized task [S1].",
+    "abstained": false,
+    "failure_category": "unfaithful_claim",
+    "root_cause": "Generated answer introduced contradicted or unsupported fact.",
+    "proposed_corrective_action": "Tighten claim-level verifier check for numeric/entity accuracy.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.9,
+      "faithfulness": 0.3333333333333333,
+      "answer_relevancy": 0.3333333333333333,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "train_5",
+    "question": "What Python libraries are available for interacting with IBM Watson Machine Learning AutoAI experiments, and what are their respective functionalities?",
+    "expected_output": "The `autoai-lib` Python library offers a range of functions designed to facilitate interaction with IBM Watson Machine Learning AutoAI experiments. With this library, you can examine and modify the data transformations applied during pipeline creation. Likewise, the `autoai-ts-libs` library enables interaction with pipeline notebooks specifically tailored for time series experiments.",
+    "retrieved_doc_ids": [
+      "83CD92CDB99DB6263492FAD998E932F50F0F8E99",
+      "83CD92CDB99DB6263492FAD998E932F50F0F8E99",
+      "AAE40F1CC335A650C1EB806E404394DA596FB433",
+      "B1AF301F18E6444DA2842CC71F9AC38505EE5E1F",
+      "B1AF301F18E6444DA2842CC71F9AC38505EE5E1F"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_8",
+    "question": "How are words mapped to tokens?",
+    "expected_output": "The mapping from words to tokens is context dependent. It depends on the word's position in a sentence, surrounding words, and on the language and chosen model.",
+    "retrieved_doc_ids": [
+      "B193A2795BDEF17A5D204CDD18188A767E2FE7B7",
+      "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E",
+      "B193A2795BDEF17A5D204CDD18188A767E2FE7B7",
+      "15A014C514B00FF78C689585F393E21BAE922DB2",
+      "96597F608C26E68BFC4BDCA45061400D63793523"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 0.8055555555555555,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_9",
+    "question": "What are the different types of joins that can be performed in Data Refinery?",
+    "expected_output": "There are several types of joins that can be performed in Data Refinery, including left join, right join, inner join, full join, semi join, and anti join. Each type of join has a specific purpose and can be used to combine data from two data sets based on a comparison of the values in specified key columns.",
+    "retrieved_doc_ids": [
+      "9C03418999E6B01345837D9DD0F8E0410ED5CB7D",
+      "9C03418999E6B01345837D9DD0F8E0410ED5CB7D",
+      "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45",
+      "6647035446FC3A28586EBABC619D10DB5FE3F4FD",
+      "9C03418999E6B01345837D9DD0F8E0410ED5CB7D"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 0.8875,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_10",
+    "question": "How can you edit the sample size in Data Refinery?",
+    "expected_output": "To edit the sample size in Data Refinery, open the Flow settings and go to the Source data sets tab. Click the overflow menu next to the data source and select Edit sample.",
+    "retrieved_doc_ids": [
+      "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45",
+      "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45",
+      "225192BB81696D14887CC55070A6DFA14B3315F7",
+      "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45",
+      "653F494EE7F3D688FCAEB05AFF303354D718EAB5"
+    ],
+    "actual_output": "You can edit the sample size in Data Refinery by [Edit the sample size](https://dataplatform.cloud.ibm.com/docs/content/wsj/refinery/data_flows.html?context=cdpaas&locale=ensample) ([S1], [S3]). The sample size can be increased to see results closer to the Data Refinery flow job results, but be aware that it might take longer to view the results in Data Refinery ([S2]). The maximum sample size is 10,000 rows or 1 MB, whichever comes first ([S2] and [S3]). Decreasing the sample size can provide faster results ([S2]).",
+    "abstained": false,
+    "failure_category": "unfaithful_claim",
+    "root_cause": "Generated answer introduced contradicted or unsupported fact.",
+    "proposed_corrective_action": "Tighten claim-level verifier check for numeric/entity accuracy.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.8,
+      "faithfulness": 0.4,
+      "answer_relevancy": 0.2,
+      "citation_precision": 0.6666666666666666,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "train_11",
+    "question": "What information is needed to create a Watson Query connection?",
+    "expected_output": "To create a Watson Query connection, you need the following information: database name, hostname or IP address of the database, port number, instance ID, credentials information, application name (optional), client accounting information (optional), client hostname (optional), client user (optional), and SSL certificate (if required by the database server).",
+    "retrieved_doc_ids": [
+      "D377DA7CF67645F321593FA8B1536BE2F0753333",
+      "D377DA7CF67645F321593FA8B1536BE2F0753333",
+      "D377DA7CF67645F321593FA8B1536BE2F0753333",
+      "2200315EA9DA921EDFF8A3322417BB211F15B4EB"
+    ],
+    "actual_output": "To create a Watson Query connection, you need to enter your Cloud Pak for Data username and password [S1].",
+    "abstained": false,
+    "failure_category": "unfaithful_claim",
+    "root_cause": "Generated answer introduced contradicted or unsupported fact.",
+    "proposed_corrective_action": "Tighten claim-level verifier check for numeric/entity accuracy.",
+    "metrics": {
+      "contextual_precision": 0.5,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.2,
+      "faithfulness": 0.0,
+      "answer_relevancy": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "train_14",
+    "question": "What information is needed to create a connection to Db2 Warehouse?",
+    "expected_output": "To create a connection to Db2 Warehouse, you need the following information: database name, hostname or IP address of the database server, port number, API key or username and password, application name (optional), client accounting information (optional), client hostname (optional), client user (optional), and SSL certificate (if required by the database server).",
+    "retrieved_doc_ids": [
+      "C61D407536D31A069AA857469A0EEBFEF1C0E1B8",
+      "2A95F85CD3F7250FCBA52D8FDD82D1502FC617D6",
+      "BB832BB5CE4B3E6E6272967D547D652B1DAF2C4D",
+      "9B89A3B2D7E1868F15A28EACF6D5C6214F7F12B7",
+      "8C953B2300B547AD82EDD9697CAB8A5985F5EAD3"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 0.8875,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_17",
+    "question": "What is an algorithm?",
+    "expected_output": "An algorithm is a formula applied to data to determine optimal ways to solve analytical problems.",
+    "retrieved_doc_ids": [
+      "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "CDA0897D49B56EE521BF16E52014DA5E2E1D2710",
+      "19AE3ADCF2DA2FFE5186553229FEF07CB2B55043",
+      "510BB82156702471C527D6EF7E51FE69EF746004",
+      "E399A5B6FA720C6F21337792F822F20F20F98910"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_19",
+    "question": "What are the different types of classification algorithms that can be used to train a custom classification model?",
+    "expected_output": "There are three different families of classification algorithms that can be used to train a custom classification model: classic machine learning using SVM (Support Vector Machines), deep learning using CNN (Convolutional Neural Networks), and a transformer-based algorithm using a pre-trained transformer model.",
+    "retrieved_doc_ids": [
+      "9E2277EC0ED75EC2871C8BCCB4B9AF3F78350C9B",
+      "9E2277EC0ED75EC2871C8BCCB4B9AF3F78350C9B",
+      "EBB83F528AC02840EFE18510ED95979D2CDA5641",
+      "9E2277EC0ED75EC2871C8BCCB4B9AF3F78350C9B",
+      "97C26F347FD5A13FBC5B24FC567FCF7ADF8CE0C3"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 0.8875,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_22",
+    "question": "How do I assign roles to enable access to Cloud Object Storage?",
+    "expected_output": "The IBM Cloud account owner or administrator assigns appropriate roles to users to provide access to Cloud Object Storage. Storage delegation must be disabled when using role-based access. Additionally, rather than assigning each individual user a set of roles, you can create an access group. Access groups expedite role assignments by grouping permissions. For instructions on creating access groups, see the IBM Cloud docs: Setting up access groups.",
+    "retrieved_doc_ids": [
+      "39AD64C9004E83507A968C5C0B1C8EF952B3EACE",
+      "D9B02A6929162AF5F13E95C700CE0E548F6A9EE3",
+      "39AD64C9004E83507A968C5C0B1C8EF952B3EACE",
+      "39AD64C9004E83507A968C5C0B1C8EF952B3EACE",
+      "39AD64C9004E83507A968C5C0B1C8EF952B3EACE"
+    ],
+    "actual_output": "To assign roles to enable access to Cloud Object Storage, follow these steps: [S2]\n\n1. Open each service ID in turn [S2].\n2. On the Access policies tab, select Edit from the Actions menu to view the policy [S2].\n3. If necessary, edit the policy to provide access to the appropriate buckets [S2].\n4. If needed, create one or more new policies [S2].\n5. Remove the existing, default policy which provides access to all of the buckets in the Cloud Object Storage instance [S2].\n6. Click Assign access [S2].\n7. For Resource type, specify \"bucket\" [S2].\n8. For Resource ID, specify a bucket name [S2].\n9. In the Select roles section, select Viewer from the \"Assign platform access roles\" list and select Writer from the \"Assign service access roles\" list [S2].\n\nNote that the Cloud Object Storage Manager role provides permissions to create projects and spaces together with the corresponding buckets in the Cloud Object Storage instance [S4]. It also provides permissions to view all buckets and encryption root keys in the Cloud Object Storage instance, to view the metadata for a bucket and delete buckets, and to perform other administrative tasks that are related to buckets [S4].",
+    "abstained": false,
+    "failure_category": "unfaithful_claim",
+    "root_cause": "Generated answer introduced contradicted or unsupported fact.",
+    "proposed_corrective_action": "Tighten claim-level verifier check for numeric/entity accuracy.",
+    "metrics": {
+      "contextual_precision": 0.95,
+      "contextual_recall": 0.8,
+      "answer_correctness": 0.8,
+      "faithfulness": 0.3333333333333333,
+      "answer_relevancy": 0.8181818181818182,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "train_23",
+    "question": "What are the different methods for imputing missing data in binary classification, multiclass classification, or regression experiments?",
+    "expected_output": "There are three methods for imputing missing data in binary classification, multiclass classification, or regression experiments: most frequent, median, and mean. Most frequent replaces missing values with the value that appears most frequently in the column, median replaces missing values with the value in the middle of the sorted column, and mean replaces missing values with the average value for the column.",
+    "retrieved_doc_ids": [
+      "73F96A06142EE17A6C55E5700580F33250552A00",
+      "9CFB0A5FA276072E73C152485022C9A3EAFCC233",
+      "73F96A06142EE17A6C55E5700580F33250552A00",
+      "8CF8260D0474AD73D9878CCD361C83102B724733",
+      "7B8B04B66E56FA847F1ACA3218EB99F3E568EEC7"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_29",
+    "question": "What is Watson OpenScale?",
+    "expected_output": "Watson OpenScale is a tool that helps organizations evaluate and monitor the performance of their AI models. It tracks and measures outcomes from AI models, and helps ensure that they remain fair, explainable, and compliant no matter where the models were built or are running. Watson OpenScale also detects and helps correct the drift in accuracy when an AI model is in production.",
+    "retrieved_doc_ids": [
+      "812C39CF410F9FE3F0D0E7C62ED1BC015370C849",
+      "E45EEB80195E54D02A6F6CB7505F1FB73B4D4DAB",
+      "C6223EEB52369B6B2BAA2B489C9DA41C882154B9",
+      "6E25D98279484E1D63CDEEFDD1D6A9F1917F1BA8",
+      "2BB452B4C9E3458BC02A9D392961E9C643E402DE"
+    ],
+    "actual_output": "Watson OpenScale tracks and measures outcomes from your AI models, and helps ensure they remain fair, explainable, and compliant wherever your models were built or are running [S1].",
+    "abstained": false,
+    "failure_category": "tangential_context_dump",
+    "root_cause": "Answer cited unrelated retrieved chunks alongside the target chunk.",
+    "proposed_corrective_action": "Suppress irrelevant chunks during generation and verify per-claim support.",
+    "metrics": {
+      "contextual_precision": 0.7555555555555555,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.2,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_31",
+    "question": "What is the difference between traditional AI models and foundation models?",
+    "expected_output": "Traditional AI models are trained on large, structured, well-labeled data sets that encompass a specific task, and can be used for a single task. Foundation models are trained on large, diverse, unlabeled data sets and can be used for many different tasks.",
+    "retrieved_doc_ids": [
+      "58C6D0A1C6DAD01E3F0F1748DC472C3DDCC07E43",
+      "8745FB7BF19F0E2B0A78C3CD43AA4BF79A25DBCE",
+      "58C6D0A1C6DAD01E3F0F1748DC472C3DDCC07E43",
+      "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "58C6D0A1C6DAD01E3F0F1748DC472C3DDCC07E43"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_32",
+    "question": "What is the difference between the Symmetric Mean Absolute Percentage Error (SMAPE) and the Root Mean Squared Error (RMSE) metrics?",
+    "expected_output": "The Symmetric Mean Absolute Percentage Error (SMAPE) metric is calculated by dividing the absolute difference between the actual value and the predicted value by half the sum of the absolute actual value and the predicted value, and then averaging the result across all fitted points. The Root Mean Squared Error (RMSE) metric is calculated by taking the square root of the mean of the squared differences between the actual values and the predicted values.",
+    "retrieved_doc_ids": [
+      "510BB82156702471C527D6EF7E51FE69EF746004",
+      "03DA4D2D23A65C146BA5AFD8F7175908F868F3EB",
+      "03DA4D2D23A65C146BA5AFD8F7175908F868F3EB",
+      "510BB82156702471C527D6EF7E51FE69EF746004",
+      "03DA4D2D23A65C146BA5AFD8F7175908F868F3EB"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_33",
+    "question": "How can you monitor the progress of a federated learning experiment?",
+    "expected_output": "You can monitor the progress of a federated learning experiment by viewing a dynamic diagram of the training progress. The diagram shows the four stages of a training round: sending model, training, receiving models, and aggregating.",
+    "retrieved_doc_ids": [
+      "37DC9376A7FB6EB772D242B85909A023C43C2417",
+      "3ACF4AABD6BE9C3BC0E0A363C3BFFFDD4A37B442",
+      "CEE9EF1F47611F6A9C00BB76C91B94B7DA2A62FF",
+      "A7845D8C3E419CEDD06E8C447ADF41E6E3D860C8",
+      "E64B1811E55868CF510B06BFD1A24BA4AC3008F1"
+    ],
+    "actual_output": "You can monitor the progress of a federated learning experiment by clicking the Deployments tab to monitor your model's deployment status [S1].",
+    "abstained": false,
+    "failure_category": "unfaithful_claim",
+    "root_cause": "Generated answer introduced contradicted or unsupported fact.",
+    "proposed_corrective_action": "Tighten claim-level verifier check for numeric/entity accuracy.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.2,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.5,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_35",
+    "question": "What is a knowledge base?",
+    "expected_output": "A knowledge base is a collection of information-containing artifacts, such as process information in internal company wiki pages, files in GitHub, messages in a collaboration tool, topics in product documentation, text passages in a database like Db2, a collection of legal contracts in PDF files, or customer support tickets in a content management system.",
+    "retrieved_doc_ids": [
+      "752D982C2F694FFEE2A312CEA6ADF22C2384D4B2",
+      "752D982C2F694FFEE2A312CEA6ADF22C2384D4B2",
+      "752D982C2F694FFEE2A312CEA6ADF22C2384D4B2",
+      "752D982C2F694FFEE2A312CEA6ADF22C2384D4B2",
+      "43785386700CF73E37A8F76ADC4EF9FB01EE0AEB"
+    ],
+    "actual_output": "A knowledge base is a collection of information-containing artifacts, such as internal company wiki pages, files in GitHub, messages in a collaboration tool, topics in product documentation, text passages in a database like Db2, a collection of legal contracts in PDF files, or customer support tickets in a content management system [S1].",
+    "abstained": false,
+    "failure_category": "incomplete_or_low_relevance_answer",
+    "root_cause": "Answer missed expected details or included low-relevance text.",
+    "proposed_corrective_action": "Improve multi-part coverage and answer focus.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.9,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.25,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "train_36",
+    "question": "How do you edit, duplicate, insert, or delete a step in Data Refinery?",
+    "expected_output": "In the Steps pane, click the overflow menu on the step for the operation that you want to change. Select the action (Edit, Duplicate, Insert step before, Insert step after, or Delete). If you select Edit, Data Refinery goes into edit mode and either displays the operation to be edited on the command line or in the Operation pane. Apply the edited operation. If you select Duplicate, the duplicated step is inserted after the selected step. Note: The Duplicate action is not available for the Join or Union operations. Data Refinery updates the Data Refinery flow to reflect the changes and reruns all the operations.",
+    "retrieved_doc_ids": [
+      "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45",
+      "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45",
+      "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45",
+      "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45",
+      "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_37",
+    "question": "What is an Analysis node in SPSS modeler?",
+    "expected_output": "An Analysis node is a node in a predictive model that allows you to evaluate the ability of the model to generate accurate predictions. It performs various comparisons between predicted values and actual values (your target field) for one or more model nuggets. You can also use Analysis nodes to compare predictive models to other predictive models.",
+    "retrieved_doc_ids": [
+      "6D7B948346F167B5390A0E56E1B6DE83AE31A19A",
+      "D04178DDE54F21A248DAFF3F1582EB4BF1E9AC43",
+      "13A1FF3338F4AC1EB2CF3FF6781283B49AC8B5A6",
+      "6CB2797AB2EF876F05A39F4CEE08EEE4249716D8",
+      "27E7AD16129A9DC8AC8CE2EE79C9B584D441F0DE"
+    ],
+    "actual_output": "The available sources do not provide enough verified information to answer that question.",
+    "abstained": true,
+    "failure_category": "false_abstention_after_retrieval",
+    "root_cause": "Evidence was retrieved, but generator/verifier abstained.",
+    "proposed_corrective_action": "Inspect verifier rejection reason and retry feedback.",
+    "metrics": {
+      "contextual_precision": 0.75,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_41",
+    "question": "How do I import a space or a project to a new deployment space?",
+    "expected_output": "To import a space or a project to a new deployment space, you need to create a new deployment space and enter the details for the space. Then, in the Upload space assets section, upload the exported compressed file that contains data assets and click Create. The assets from the exported file will be added as space assets.",
+    "retrieved_doc_ids": [
+      "A11374B50B49477362FA00BBB32A277776F7E8E2",
+      "A11374B50B49477362FA00BBB32A277776F7E8E2",
+      "A11374B50B49477362FA00BBB32A277776F7E8E2",
+      "80AE02DC6E3E4FF10C8FD97E1C3F5A5E87270D57",
+      "0E6365D1DD3EC522C4DA68B662F05A0120617593"
+    ],
+    "actual_output": "To import a space or a project to a new deployment space, follow these steps: [S1]\n\n1. Click New deployment space [S1].\n2. Enter the details for the space [S1].\n3. In the Upload space assets section, upload the exported compressed file that contains data assets [S1].\n4. Click Create [S1].\n\nAlternatively, you can also import a space or a project into an existing space: [S2]\n\n1. From your deployment space, click the import and export space icon [S2].\n2. Select Import space [S2].\n3. Add your compressed file that contains assets from a Watson Studio project or deployment space [S2].\n4. If the space that you are importing is encrypted, enter the password in the Password field [S2].\n5. After your asset is imported, click Done [S2].\n\nNote that if you export the whole project, any matching custom environments are exported as well [S4].",
+    "abstained": false,
+    "failure_category": "unfaithful_claim",
+    "root_cause": "Generated answer introduced contradicted or unsupported fact.",
+    "proposed_corrective_action": "Tighten claim-level verifier check for numeric/entity accuracy.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.8,
+      "faithfulness": 0.3333333333333333,
+      "answer_relevancy": 0.45454545454545453,
+      "citation_precision": 0.6666666666666666,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "train_42",
+    "question": "What is the purpose of the Feature Selection node?",
+    "expected_output": "The Feature Selection node is used to identify the most important fields for a given analysis. It consists of three steps: screening, ranking, and selecting. Screening removes unimportant and problematic inputs and records, or cases such as input fields with too many missing values or with too much or too little variation to be useful. Ranking sorts remaining inputs and assigns ranks based on importance. Selecting identifies the subset of features to use in subsequent modelsâfor example, by preserving only the most important inputs and filtering or excluding all others.",
+    "retrieved_doc_ids": [
+      "420946CA7E893CC5A2B3D1A8F47A7A2C7059D7F6",
+      "9E1CDB994E758D43D9D8CDC5D88E2B5C7E0088D7",
+      "9B120FF1F8482EB617E16738D5160C966C6EDF3D",
+      "055727FBA02274A87D30DA162E6F5ECA3ACE233D",
+      "420946CA7E893CC5A2B3D1A8F47A7A2C7059D7F6"
+    ],
+    "actual_output": "The purpose of the Feature Selection node is to screen, rank, and select the predictors that may be most important for a given analysis [S1]. It screens input fields for removal based on a set of criteria, such as the percentage of missing values [S4]. The Feature Selection node ranks the importance of remaining inputs relative to a specified target [S4]. It is used to select the best predictors for a model [S5].",
+    "abstained": false,
+    "failure_category": "unfaithful_claim",
+    "root_cause": "Generated answer introduced contradicted or unsupported fact.",
+    "proposed_corrective_action": "Tighten claim-level verifier check for numeric/entity accuracy.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.8,
+      "faithfulness": 0.25,
+      "answer_relevancy": 1.0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  },
+  {
+    "question_id": "train_43",
+    "question": "What is a Pareto chart?",
+    "expected_output": "A Pareto chart is a type of chart that contains both bars and a line graph. The bars represent individual variable categories and the line graph represents the cumulative total.",
+    "retrieved_doc_ids": [
+      "6B4213FC5352021865E77592EBC27242E746B5AA",
+      "9DF72C2325CE5BACA0CC7D2A884695D115557C40",
+      "5A812008B8370853F0C151FDE4DFEDA4A39193CB",
+      "DE359E77F61C11B6F759E8DFE8EA69AAC3D0514A",
+      "A2B0DB014389285D9ABCA9FE0D4035F85DE6D102"
+    ],
+    "actual_output": "Pareto charts contain both bars and a line graph, but the line graph is not a separate entity, rather it is the cumulative total of the bars [S1].",
+    "abstained": false,
+    "failure_category": "incomplete_or_low_relevance_answer",
+    "root_cause": "Answer missed expected details or included low-relevance text.",
+    "proposed_corrective_action": "Improve multi-part coverage and answer focus.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.2,
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.6666666666666666,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0
+    }
+  },
+  {
+    "question_id": "train_44",
+    "question": "What are the four main areas of Watson OpenScale?",
+    "expected_output": "The four main areas of Watson OpenScale are Insights, Explain a transaction, Configuration, and Support. Insights displays the models that you are monitoring and provides status on the results of model evaluations. Explain a transaction describes how the model determined a prediction. Configuration can be used to select a database, set up a machine learning provider, and optionally add integrated services. Support provides you with resources to get the help you need with Watson OpenScale.",
+    "retrieved_doc_ids": [
+      "777F72F32FD20E96C4A5F0CCA461FE9A79334E96",
+      "E45EEB80195E54D02A6F6CB7505F1FB73B4D4DAB",
+      "2BB452B4C9E3458BC02A9D392961E9C643E402DE",
+      "812C39CF410F9FE3F0D0E7C62ED1BC015370C849",
+      "2BB452B4C9E3458BC02A9D392961E9C643E402DE"
+    ],
+    "actual_output": "Watson OpenScale has four main areas: [S2]. Evaluate machine learning models for dimensions such as fairness, quality, or drift [S2]. Explore transactions to gain insights about your model [S2].",
+    "abstained": false,
+    "failure_category": "tangential_context_dump",
+    "root_cause": "Answer cited unrelated retrieved chunks alongside the target chunk.",
+    "proposed_corrective_action": "Suppress irrelevant chunks during generation and verify per-claim support.",
+    "metrics": {
+      "contextual_precision": 1.0,
+      "contextual_recall": 1.0,
+      "answer_correctness": 0.2,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.3333333333333333,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0
+    }
+  }
+]

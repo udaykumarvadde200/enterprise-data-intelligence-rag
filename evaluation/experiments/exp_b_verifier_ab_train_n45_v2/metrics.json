@@ -1,0 +1,28 @@
+{
+  "llama3.2:3b": {
+    "sample_size": 45,
+    "accepted_count": 21,
+    "accepted_rate": 0.4667,
+    "rejected_count": 24,
+    "abstention_rate": 0.5333,
+    "no_valid_citations_count": 2,
+    "deterministic_failure_count": 13,
+    "semantic_failure_count": 11,
+    "malformed_reason_count": 1,
+    "latency_mean_ms": 924.18,
+    "latency_p95_ms": 3641.63
+  },
+  "qwen2.5:3b": {
+    "sample_size": 45,
+    "accepted_count": 25,
+    "accepted_rate": 0.5556,
+    "rejected_count": 20,
+    "abstention_rate": 0.4444,
+    "no_valid_citations_count": 2,
+    "deterministic_failure_count": 10,
+    "semantic_failure_count": 10,
+    "malformed_reason_count": 0,
+    "latency_mean_ms": 1448.14,
+    "latency_p95_ms": 3150.8
+  }
+}

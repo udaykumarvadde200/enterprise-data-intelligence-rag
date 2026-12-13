@@ -1,0 +1,132 @@
+{
+  "experiment_id": "exp_groq_gptoss20b_train_n25",
+  "git_commit": "915ff5b",
+  "git_dirty": true,
+  "git_modified_files": [
+    " M app/llm/ollama_client.py",
+    " M app/rag/agentic_rag.py",
+    " M app/rag/answer_generator.py",
+    " M evaluation/end_to_end/runner.py",
+    " M evaluation/generator/runner.py",
+    " M evaluation/reports/agentic_ab_eval.json",
+    " M evaluation/reports/agentic_ab_eval.md",
+    " M evaluation/reports/ibm_e2e_eval_test.json",
+    " M evaluation/reports/ibm_e2e_eval_test.md",
+    " M evaluation/reports/ibm_e2e_eval_train.json",
+    " M evaluation/reports/ibm_e2e_eval_train.md",
+    " M evaluation/reports/ibm_generator_calibration_train.md",
+    " M evaluation/reports/ibm_generator_eval_train.json",
+    " M evaluation/reports/ibm_generator_eval_train.md",
+    " M evaluation/reports/ibm_retriever_baseline_train_live.json",
+    " M evaluation/reports/ibm_retriever_baseline_train_live.md",
+    " M evaluation/reports/safety_security_eval.json",
+    " M evaluation/reports/safety_security_eval.md",
+    " M evaluation/safety/runner.py",
+    " M tests/test_agentic_rag.py",
+    " M tests/test_answer_generator_claims.py",
+    "?? app/llm/groq_client.py",
+    "?? evaluation/baselines/",
+    "?? evaluation/experiments/exp_001_improved_test_n30/",
+    "?? evaluation/experiments/exp_001_improved_train_n45/",
+    "?? evaluation/experiments/exp_002_phase1_train_n45/",
+    "?? evaluation/experiments/exp_003_trace_train_n45/",
+    "?? evaluation/experiments/exp_004_phase1_1_train_n15/",
+    "?? evaluation/experiments/exp_a1_llama_llama_train_n45/",
+    "?? evaluation/experiments/exp_a2_llama_qwen_train_n45/",
+    "?? evaluation/experiments/exp_a3_qwen_qwen_train_n45/",
+    "?? evaluation/experiments/exp_a_comparison_report.json",
+    "?? evaluation/experiments/exp_a_comparison_report.md",
+    "?? evaluation/experiments/exp_b_verifier_ab_train_n45/",
+    "?? evaluation/experiments/exp_b_verifier_ab_train_n45_v2/",
+    "?? evaluation/experiments/rag_experiment_audit.zip",
+    "?? evaluation/experiments/tracker.py",
+    "?? evaluation/experiments/verifier_ab.py",
+    "?? evaluation/reports/ibm_retriever_baseline_test_live.json",
+    "?? evaluation/reports/ibm_retriever_baseline_test_live.md",
+    "?? evaluation/reports_tmp/",
+    "?? evaluation/stats.py",
+    "?? tests/test_controlled_comparison.py",
+    "?? tests/test_eval_stats_and_tracker.py"
+  ],
+  "git_status_error": null,
+  "timestamp_utc": "2026-12-13T04:22:45.625225+00:00",
+  "sample_size": 25,
+  "dataset_hashes": {
+    "ibm_corpus_parquet": {
+      "path": "evaluation\\datasets\\ibm_watsonx_docsqa\\corpus.parquet",
+      "sha256": "a29a27c19dcaca499cca1dddf5ab9c810b582a907acd14b30cb190a0524a759c",
+      "error": null
+    },
+    "ibm_qa_train_parquet": {
+      "path": "evaluation\\datasets\\ibm_watsonx_docsqa\\qa_train.parquet",
+      "sha256": "dff47d1239decfd6c54d9705c202dc15edb357facb3c41f1c289e1ab5dbb48df",
+      "error": null
+    }
+  },
+  "model_provenance": {
+    "generator": {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "digest": null,
+      "error": "hosted_api_no_local_digest"
+    },
+    "verifier": {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "digest": null,
+      "error": "hosted_api_no_local_digest"
+    },
+    "judge": {
+      "provider": "ollama",
+      "model": "qwen2.5:7b",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "error": null
+    },
+    "embedding": {
+      "provider": "ollama",
+      "model": "nomic-embed-text",
+      "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "error": null
+    },
+    "reranker": {
+      "provider": "huggingface",
+      "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "error": null
+    }
+  },
+  "package_versions": {
+    "deepeval": "4.3.7",
+    "langchain": "1.4.3",
+    "langgraph": "1.2.13",
+    "chromadb": "1.5.9",
+    "sentence-transformers": "6.1.0",
+    "transformers": "5.24.1",
+    "torch": "2.15.0",
+    "sqlglot": "30.21.0",
+    "fastapi": "0.143.0",
+    "ollama": "0.6.4"
+  },
+  "random_seed": 42,
+  "seed_status": {
+    "seed": 42,
+    "applied": true,
+    "targets": {
+      "python_random": {
+        "seeded": true,
+        "error": null
+      },
+      "numpy": {
+        "seeded": true,
+        "error": null
+      },
+      "torch": {
+        "seeded": true,
+        "error": null
+      }
+    },
+    "note": null
+  },
+  "config_sha256": "fbb644657eb0124e82b0cc3546ed69ed2e7da7d4da5acb3c07a40e2be58d4573",
+  "outputs_sha256": "3e34573c6ae8000c336f2ea87f7a5c632b113b9de9d8705ef85fc3ffcc41bb48"
+}

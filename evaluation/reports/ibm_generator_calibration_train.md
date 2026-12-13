@@ -131,3 +131,266 @@ Generate output in a reliable form in response to zero-shot prompts"
 - **Abstained:** `False` | **Citations:** `['S1']`
 - **Judge Scores:** Corr=`0.8`, Faith=`1.0`, Rel=`1.0`, Comp=`0.7`
 - **Human Review (`agree?`):** _TODO_
+
+## train_16
+- **Question:** What is a Jupyter Notebook?
+- **Expected:** A Jupyter Notebook is a web-based environment for interactive computing. It allows you to run small pieces of code that process your data, and then immediately view the results of your computation.
+- **Generated:** A Jupyter Notebook is a web-based environment for interactive computing [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.8`, Faith=`1.0`, Rel=`1.0`, Comp=`0.5`
+- **Human Review (`agree?`):** _TODO_
+
+## train_17
+- **Question:** What is an algorithm?
+- **Expected:** An algorithm is a formula applied to data to determine optimal ways to solve analytical problems.
+- **Generated:** An algorithm is a formula applied to data to determine optimal ways to solve analytical problems [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.8`, Faith=`1.0`, Rel=`1.0`, Comp=`0.8`
+- **Human Review (`agree?`):** _TODO_
+
+## train_18
+- **Question:** What is a resource group in IAM?
+- **Expected:** A resource group is a logical grouping of resources that helps with access control. Resources are any service that is managed by IAM, such as databases. Whenever you create a service instance from the Cloud catalog, you must assign it to a resource group.
+- **Generated:** Resource groups are used to organize your account's resources into logical groups that help with access control [S1]. Resources are any service that is managed by IAM, such as databases [S1]. Whenever you create a service instance from the Cloud catalog, you must assign it to a resource group [S1]. Resource groups work with access group policies to provide a way to manage access to resources by groups of users [S1]. By including a user in an access group, and assigning the access group to a resource group, you provide access to the resources contained in the group [S1]. Those resources are not available to nonmembers [S1]. The Lite account comes with a single resource group, named "Default", so all resources are placed in the Default resource group [S1]. With paid accounts, Administrators can create multiple resource groups to support your business and provide access to resources on an as-needed basis [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.5`, Faith=`0.8571428571428571`, Rel=`0.42857142857142855`, Comp=`0.8`
+- **Human Review (`agree?`):** _TODO_
+
+## train_19
+- **Question:** What are the different types of classification algorithms that can be used to train a custom classification model?
+- **Expected:** There are three different families of classification algorithms that can be used to train a custom classification model: classic machine learning using SVM (Support Vector Machines), deep learning using CNN (Convolutional Neural Networks), and a transformer-based algorithm using a pre-trained transformer model.
+- **Generated:** You can train your own models for text classification using three different families of strong classification algorithms: [S1]
+
+* Classic machine learning using SVM (Support Vector Machines) [S1]
+* Deep learning using CNN (Convolutional Neural Networks) [S1]
+* A transformer-based algorithm using a pre-trained transformer model [S1]
+
+ Runtime 23.1: Slate IBM Foundation model [S1]
+ Runtime 22.x: Google BERT Multilingual model [S1]
+
+The Watson Natural Language Processing library also offers an easy to use Ensemble classifier that combines different classification algorithms and majority voting [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.8`, Faith=`1.0`, Rel=`0.7142857142857143`, Comp=`0.8`
+- **Human Review (`agree?`):** _TODO_
+
+## train_20
+- **Question:** What is a confusion matrix?
+- **Expected:** A confusion matrix is a performance measurement that determines the accuracy between a model's positive and negative predicted outcomes to positive and negative actual outcomes.
+- **Generated:** A confusion matrix is a performance measurement that determines the accuracy between a model’s positive and negative predicted outcomes to positive and negative actual outcomes [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.8`, Faith=`1.0`, Rel=`0.75`, Comp=`1.0`
+- **Human Review (`agree?`):** _TODO_
+
+## train_21
+- **Question:** What is a visualization?
+- **Expected:** A visualization is a visual representation of data, such as a graph, chart, plot, table, or map.
+- **Generated:** A visualization is a graph, chart, plot, table, map, or any other visual representation of data [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.9`, Faith=`1.0`, Rel=`1.0`, Comp=`0.7`
+- **Human Review (`agree?`):** _TODO_
+
+## train_22
+- **Question:** How do I assign roles to enable access to Cloud Object Storage?
+- **Expected:** The IBM Cloud account owner or administrator assigns appropriate roles to users to provide access to Cloud Object Storage. Storage delegation must be disabled when using role-based access. Additionally, rather than assigning each individual user a set of roles, you can create an access group. Access groups expedite role assignments by grouping permissions. For instructions on creating access groups, see the IBM Cloud docs: Setting up access groups.
+- **Generated:** To assign roles to enable access to Cloud Object Storage, follow these steps: [S1]
+
+1. The IBM Cloud account owner or administrator assigns appropriate roles to users to provide access to Cloud Object Storage [S1].
+2. For instructions on creating access groups, see [IBM Cloud docs: Setting up access groups](https://cloud.ibm.com/docs/account?topic=account-groups&interface=ui) [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.2`, Faith=`1.0`, Rel=`1.0`, Comp=`0.7`
+- **Human Review (`agree?`):** _TODO_
+
+## train_23
+- **Question:** What are the different methods for imputing missing data in binary classification, multiclass classification, or regression experiments?
+- **Expected:** There are three methods for imputing missing data in binary classification, multiclass classification, or regression experiments: most frequent, median, and mean. Most frequent replaces missing values with the value that appears most frequently in the column, median replaces missing values with the value in the middle of the sorted column, and mean replaces missing values with the average value for the column.
+- **Generated:** The different methods for imputing missing data in binary classification, multiclass classification, or regression experiments are Most frequent, Median, and Mean [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.2`, Faith=`0.0`, Rel=`1.0`, Comp=`0.5`
+- **Human Review (`agree?`):** _TODO_
+
+## train_24
+- **Question:** What is a candlestick chart?
+- **Expected:** A candlestick chart is a type of financial chart that is used to describe price movements of a security, derivative, or currency. It typically shows one day of data and is most often used in the analysis of equity and currency price patterns. The data set that is used to create a candlestick chart must contain open, high, low, and close values for each time period you want to display.
+- **Generated:** Candlestick charts are a style of financial charts that are used to describe price movements of a security, derivative, or currency [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.5`, Faith=`1.0`, Rel=`1.0`, Comp=`0.3`
+- **Human Review (`agree?`):** _TODO_
+
+## train_25
+- **Question:** What is a Jupyter notebook?
+- **Expected:** A Jupyter notebook is a web-based environment for interactive computing. It allows you to run small pieces of code that process your data, and immediately view the results of your computation. Notebooks include all of the building blocks you need to work with data, including the data itself, the code computations that process the data, visualizations of the results, and text and rich media to enhance understanding.
+- **Generated:** A Jupyter notebook is a web-based environment for interactive computing [S1]. It includes all of the building blocks you need to work with data: The data, The code computations that process the data, Visualizations of the results, and Text and rich media to enhance understanding [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.8`, Faith=`1.0`, Rel=`1.0`, Comp=`0.8`
+- **Human Review (`agree?`):** _TODO_
+
+## train_26
+- **Question:** What is a time series model?
+- **Expected:** A time series model is a model that tracks and predicts data over time.
+- **Generated:** A time series model is a statistical model that tracks and predicts data over time [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.2`, Faith=`1.0`, Rel=`1.0`, Comp=`0.8`
+- **Human Review (`agree?`):** _TODO_
+
+## train_27
+- **Question:** What are the benefits of using scripting in SPSS Modeler?
+- **Expected:** Scripting in SPSS Modeler can be used to automate repetitive tasks, impose a specific order for node executions in a flow, set properties for a node, and perform derivations using a subset of CLEM. Additionally, scripting can be used to specify an automatic sequence of actions that normally involves user interaction, such as building a model and then testing it.
+- **Generated:** Scripts can perform the same types of actions that you perform with a mouse or a keyboard, and you can use them to automate tasks that would be highly repetitive or time consuming to perform manually [S1].
+
+Scripts can be used to: [S1]
+
+* Impose a specific order for node executions in a flow [S1].
+* Set properties for a node as well as perform derivations using a subset of CLEM (Control Language for Expression Manipulation) [S1].
+* Specify an automatic sequence of actions that normally involves user interaction—for example, you can build a model and then test it [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.9`, Faith=`1.0`, Rel=`1.0`, Comp=`1.0`
+- **Human Review (`agree?`):** _TODO_
+
+## train_28
+- **Question:** What is temperature in a generative model?
+- **Expected:** Temperature is a parameter in a generative model that specifies the amount of variation in the generation process. Higher temperatures result in greater variability in the model's output.
+- **Generated:** Temperature in a generative model is a parameter that specifies the amount of variation in the generation process [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.8`, Faith=`1.0`, Rel=`1.0`, Comp=`0.7`
+- **Human Review (`agree?`):** _TODO_
+
+## train_29
+- **Question:** What is Watson OpenScale?
+- **Expected:** Watson OpenScale is a tool that helps organizations evaluate and monitor the performance of their AI models. It tracks and measures outcomes from AI models, and helps ensure that they remain fair, explainable, and compliant no matter where the models were built or are running. Watson OpenScale also detects and helps correct the drift in accuracy when an AI model is in production.
+- **Generated:** Watson OpenScale is a tool that tracks and measures outcomes from AI models, ensuring they remain fair, explainable, and compliant [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.7`, Faith=`1.0`, Rel=`1.0`, Comp=`0.7`
+- **Human Review (`agree?`):** _TODO_
+
+## train_30
+- **Question:** What is a weight in an AI model?
+- **Expected:** A weight is a coefficient for a node that transforms input data within the network's layer. It is a parameter that an AI model learns through training, adjusting its value to reduce errors in the model's predictions.
+- **Generated:** Weight is a parameter that an AI model learns through training, adjusting its value to reduce errors in the model's predictions [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.8`, Faith=`1.0`, Rel=`1.0`, Comp=`0.7`
+- **Human Review (`agree?`):** _TODO_
+
+## train_31
+- **Question:** What is the difference between traditional AI models and foundation models?
+- **Expected:** Traditional AI models are trained on large, structured, well-labeled data sets that encompass a specific task, and can be used for a single task. Foundation models are trained on large, diverse, unlabeled data sets and can be used for many different tasks.
+- **Generated:** The available sources do not provide enough verified information to answer that question.
+- **Abstained:** `True` | **Citations:** `[]`
+- **Judge Scores:** Corr=`0.0`, Faith=`1.0`, Rel=`0.0`, Comp=`0.0`
+- **Human Review (`agree?`):** _TODO_
+
+## train_32
+- **Question:** What is the difference between the Symmetric Mean Absolute Percentage Error (SMAPE) and the Root Mean Squared Error (RMSE) metrics?
+- **Expected:** The Symmetric Mean Absolute Percentage Error (SMAPE) metric is calculated by dividing the absolute difference between the actual value and the predicted value by half the sum of the absolute actual value and the predicted value, and then averaging the result across all fitted points. The Root Mean Squared Error (RMSE) metric is calculated by taking the square root of the mean of the squared differences between the actual values and the predicted values.
+- **Generated:** The available sources do not provide enough verified information to answer that question.
+- **Abstained:** `True` | **Citations:** `[]`
+- **Judge Scores:** Corr=`0.0`, Faith=`1.0`, Rel=`0.0`, Comp=`0.0`
+- **Human Review (`agree?`):** _TODO_
+
+## train_33
+- **Question:** How can you monitor the progress of a federated learning experiment?
+- **Expected:** You can monitor the progress of a federated learning experiment by viewing a dynamic diagram of the training progress. The diagram shows the four stages of a training round: sending model, training, receiving models, and aggregating.
+- **Generated:** You can view a dynamic diagram of the training progress as the training runs [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.2`, Faith=`None`, Rel=`1.0`, Comp=`0.5`
+- **Human Review (`agree?`):** _TODO_
+
+## train_34
+- **Question:** What is RFM analysis?
+- **Expected:** RFM analysis is a quantitative method for determining which customers are likely to be the best ones by examining how recently they last purchased from you (recency), how often they purchased (frequency), and how much they spent over all transactions (monetary).
+- **Generated:** RFM analysis is a method used to determine quantitatively which customers are likely to be the best ones by examining how recently they last purchased from you [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.5`, Faith=`1.0`, Rel=`1.0`, Comp=`0.2`
+- **Human Review (`agree?`):** _TODO_
+
+## train_35
+- **Question:** What is a knowledge base?
+- **Expected:** A knowledge base is a collection of information-containing artifacts, such as process information in internal company wiki pages, files in GitHub, messages in a collaboration tool, topics in product documentation, text passages in a database like Db2, a collection of legal contracts in PDF files, or customer support tickets in a content management system.
+- **Generated:** The available sources do not provide enough verified information to answer that question.
+- **Abstained:** `True` | **Citations:** `[]`
+- **Judge Scores:** Corr=`0.0`, Faith=`1.0`, Rel=`0.0`, Comp=`0.0`
+- **Human Review (`agree?`):** _TODO_
+
+## train_36
+- **Question:** How do you edit, duplicate, insert, or delete a step in Data Refinery?
+- **Expected:** In the Steps pane, click the overflow menu on the step for the operation that you want to change. Select the action (Edit, Duplicate, Insert step before, Insert step after, or Delete). If you select Edit, Data Refinery goes into edit mode and either displays the operation to be edited on the command line or in the Operation pane. Apply the edited operation. If you select Duplicate, the duplicated step is inserted after the selected step. Note: The Duplicate action is not available for the Join or Union operations. Data Refinery updates the Data Refinery flow to reflect the changes and reruns all the operations.
+- **Generated:** The available sources do not provide enough verified information to answer that question.
+- **Abstained:** `True` | **Citations:** `[]`
+- **Judge Scores:** Corr=`0.0`, Faith=`1.0`, Rel=`0.0`, Comp=`0.0`
+- **Human Review (`agree?`):** _TODO_
+
+## train_37
+- **Question:** What is an Analysis node in SPSS modeler?
+- **Expected:** An Analysis node is a node in a predictive model that allows you to evaluate the ability of the model to generate accurate predictions. It performs various comparisons between predicted values and actual values (your target field) for one or more model nuggets. You can also use Analysis nodes to compare predictive models to other predictive models.
+- **Generated:** An Analysis node in SPSS Modeler is a node that evaluates the ability of a model to generate accurate predictions [S1]. It performs comparisons between predicted values and actual values (your target field) for one or more model nuggets [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.8`, Faith=`1.0`, Rel=`1.0`, Comp=`0.7`
+- **Human Review (`agree?`):** _TODO_
+
+## train_38
+- **Question:** How do you save a Data Refinery flow?
+- **Expected:** To save a Data Refinery flow, click the Save Data Refinery flow icon in the Data Refinery toolbar. The default output of the Data Refinery flow is saved as a data asset with the name source-file-name_shaped.csv. For example, if the source file is mydata.csv, the default name and output for the Data Refinery flow is mydata_csv_shaped. You can edit the name and add an extension by changing the target of the Data Refinery flow.
+- **Generated:** Save a Data Refinery flow by clicking the Save icon in the Data Refinery toolbar [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.7`, Faith=`1.0`, Rel=`1.0`, Comp=`0.7`
+- **Human Review (`agree?`):** _TODO_
+
+## train_39
+- **Question:** What are the different methods for tuning foundation models?
+- **Expected:** Foundation models can be tuned in two ways: fine-tuning and prompt-tuning. Fine-tuning changes the parameters of the underlying foundation model to guide the model to generate output that is optimized for a task. Prompt-tuning adjusts the content of the prompt that is passed to the model to guide the model to generate output that matches a pattern you specify. The underlying foundation model and its parameters are not edited. Only the prompt input is altered.
+- **Generated:** The available sources do not provide enough verified information to answer that question.
+- **Abstained:** `True` | **Citations:** `[]`
+- **Judge Scores:** Corr=`0.0`, Faith=`1.0`, Rel=`0.0`, Comp=`0.0`
+- **Human Review (`agree?`):** _TODO_
+
+## train_40
+- **Question:** How can I export the data from a Data Refinery flow to a CSV file?
+- **Expected:** To export the data from a Data Refinery flow to a CSV file, click the Export icon on the toolbar. This will create a CSV file that is downloaded to your computer's Downloads folder (or the user-specified download location) at the current step in the Data Refinery flow. If you are in snapshot view, the output of the CSV file will be at the step that you clicked. If you are viewing a sample (subset) of the data, only the sample data will be in the output.
+- **Generated:** The available sources do not provide enough verified information to answer that question.
+- **Abstained:** `True` | **Citations:** `[]`
+- **Judge Scores:** Corr=`0.0`, Faith=`1.0`, Rel=`0.0`, Comp=`0.0`
+- **Human Review (`agree?`):** _TODO_
+
+## train_41
+- **Question:** How do I import a space or a project to a new deployment space?
+- **Expected:** To import a space or a project to a new deployment space, you need to create a new deployment space and enter the details for the space. Then, in the Upload space assets section, upload the exported compressed file that contains data assets and click Create. The assets from the exported file will be added as space assets.
+- **Generated:** The available sources do not provide enough verified information to answer that question.
+- **Abstained:** `True` | **Citations:** `[]`
+- **Judge Scores:** Corr=`0.0`, Faith=`1.0`, Rel=`0.0`, Comp=`0.0`
+- **Human Review (`agree?`):** _TODO_
+
+## train_42
+- **Question:** What is the purpose of the Feature Selection node?
+- **Expected:** The Feature Selection node is used to identify the most important fields for a given analysis. It consists of three steps: screening, ranking, and selecting. Screening removes unimportant and problematic inputs and records, or cases such as input fields with too many missing values or with too much or too little variation to be useful. Ranking sorts remaining inputs and assigns ranks based on importance. Selecting identifies the subset of features to use in subsequent modelsâfor example, by preserving only the most important inputs and filtering or excluding all others.
+- **Generated:** The purpose of the Feature Selection node is to identify the fields that are most important for a given analysis [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.7`, Faith=`1.0`, Rel=`1.0`, Comp=`0.2`
+- **Human Review (`agree?`):** _TODO_
+
+## train_43
+- **Question:** What is a Pareto chart?
+- **Expected:** A Pareto chart is a type of chart that contains both bars and a line graph. The bars represent individual variable categories and the line graph represents the cumulative total.
+- **Generated:** A Pareto chart is a type of chart that displays both bars and a line graph, where the bars represent individual variable categories and the line graph represents the cumulative total percentage [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.7`, Faith=`1.0`, Rel=`0.6666666666666666`, Comp=`0.8`
+- **Human Review (`agree?`):** _TODO_
+
+## train_44
+- **Question:** What are the four main areas of Watson OpenScale?
+- **Expected:** The four main areas of Watson OpenScale are Insights, Explain a transaction, Configuration, and Support. Insights displays the models that you are monitoring and provides status on the results of model evaluations. Explain a transaction describes how the model determined a prediction. Configuration can be used to select a database, set up a machine learning provider, and optionally add integrated services. Support provides you with resources to get the help you need with Watson OpenScale.
+- **Generated:** Watson OpenScale has four main areas: [S1]
+
+* Insights [S1]
+* Explain a transaction [S1]
+* Configuration [S1]
+* Support [S1]
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`0.8`, Faith=`0.0`, Rel=`0.2`, Comp=`0.7`
+- **Human Review (`agree?`):** _TODO_
+
+## train_45
+- **Question:** What is artificial intelligence?
+- **Expected:** Artificial intelligence is the capability to acquire, process, create and apply knowledge in the form of a model to make predictions, recommendations or decisions.
+- **Generated:** Artificial intelligence (AI) is the capability to acquire, process, create and apply knowledge in the form of a model to make predictions, recommendations or decisions [S1].
+- **Abstained:** `False` | **Citations:** `['S1']`
+- **Judge Scores:** Corr=`1.0`, Faith=`0.14285714285714285`, Rel=`1.0`, Comp=`0.9`
+- **Human Review (`agree?`):** _TODO_

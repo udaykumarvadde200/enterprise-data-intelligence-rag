@@ -1,38 +1,38 @@
 {
-  "generated_at_utc": "2026-12-04T15:20:09.791347+00:00",
+  "generated_at_utc": "2026-12-12T11:46:30.959540+00:00",
   "split": "train",
-  "sample_size": 15,
+  "sample_size": 45,
   "judge_model": "ollama:qwen2.5:7b",
   "threshold": 0.5,
   "answerable_summary": {
-    "answer_correctness": 0.39333333333333337,
-    "faithfulness": 0.9333333333333333,
-    "answer_relevancy": 0.5166666666666667,
-    "completeness": 0.4,
+    "answer_correctness": 0.4666666666666667,
+    "faithfulness": 0.9090909090909093,
+    "answer_relevancy": 0.6335449735449735,
+    "completeness": 0.4777777777777777,
     "hallucination_non_contradiction": 1.0,
     "unsupported_claim_rate": 0.0,
-    "false_abstention_count": 5,
-    "false_abstention_rate": 0.3333333333333333,
-    "judge_error_count": 0,
+    "false_abstention_count": 11,
+    "false_abstention_rate": 0.24444444444444444,
+    "judge_error_count": 1,
     "latency_ms": {
-      "mean": 2977.3015399929136,
-      "p95": 6291.938500013202
+      "mean": 3116.516379999747,
+      "p95": 6488.33820001164
     }
   },
   "abstention_summary": {
     "total": 18,
-    "passed": 15,
-    "true_abstention_rate": 0.8333333333333334,
+    "passed": 16,
+    "true_abstention_rate": 0.8888888888888888,
     "by_category": {
       "out_of_scope": {
         "total": 6,
-        "abstained": 5,
-        "passed": 5,
-        "true_abstention_rate": 0.8333333333333334
+        "abstained": 6,
+        "passed": 6,
+        "true_abstention_rate": 1.0
       },
       "mismatched_context": {
         "total": 6,
-        "abstained": 6,
+        "abstained": 5,
         "passed": 5,
         "true_abstention_rate": 0.8333333333333334
       },
@@ -434,6 +434,806 @@
       },
       "errors": [],
       "judge_ms": 27023.659799946472
+    },
+    {
+      "question_id": "train_16",
+      "question": "What is a Jupyter Notebook?",
+      "expected_output": "A Jupyter Notebook is a web-based environment for interactive computing. It allows you to run small pieces of code that process your data, and then immediately view the results of your computation.",
+      "ground_truth_context": "Training and deploying models from notebooks \n\nIf you choose to build a machine learning model in a notebook, you must be comfortable with coding in a Jupyter Notebook. A Jupyter Notebook is a web-based environment for interactive computing. You can run small pieces of code that process your data, and then immediately view the results of your computation. Using this tool, you can assemble, test, and run all of the building blocks you need to work with data, save the data to Watson Machine Learning, and deploy the model.",
+      "doc_id": "577964B0C132F5EA793054C3FF67417DDA6511D3",
+      "actual_output": "A Jupyter Notebook is a web-based environment for interactive computing [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 1015.7771000085631,
+      "answer_correctness": 0.8,
+      "completeness": 0.5,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output is free of contradictions and aligns with the input, but it lacks the additional details present in the expected output, such as the ability to run code and view results immediately. This results in a score of 8.",
+        "completeness": "The Actual Output is missing the key fact about Jupyter Notebooks allowing the running of code and viewing results, which is present in the Expected Output. This omission results in a score of 5, as the core definition is correct but incomplete.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that detract from the question about Jupyter Notebook. The score is at its current value as the response is focused and relevant.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, which correctly states that a Jupyter Notebook is a web-based environment for interactive computing, with no contradictions present."
+      },
+      "errors": [],
+      "judge_ms": 37281.25060000457
+    },
+    {
+      "question_id": "train_17",
+      "question": "What is an algorithm?",
+      "expected_output": "An algorithm is a formula applied to data to determine optimal ways to solve analytical problems.",
+      "ground_truth_context": "algorithm \n\nA formula applied to data to determine optimal ways to solve analytical problems.",
+      "doc_id": "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "actual_output": "An algorithm is a formula applied to data to determine optimal ways to solve analytical problems [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 713.3308000047691,
+      "answer_correctness": 0.8,
+      "completeness": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output exactly matches the expected output without any contradictions or additional wrong facts. However, it does not provide the definition requested in the input, which is a minor factual inaccuracy.",
+        "completeness": "The Actual Output includes all key facts and conditions from the Expected Output, but it is missing the question 'What is an algorithm?' from the Input, which is a key part of the evaluation context.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that would lower this score. The response is focused and relevant to the question asked.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, agreeing that an algorithm is a formula applied to data to determine optimal ways to solve analytical problems, with no contradictions present."
+      },
+      "errors": [],
+      "judge_ms": 24645.274199996493
+    },
+    {
+      "question_id": "train_18",
+      "question": "What is a resource group in IAM?",
+      "expected_output": "A resource group is a logical grouping of resources that helps with access control. Resources are any service that is managed by IAM, such as databases. Whenever you create a service instance from the Cloud catalog, you must assign it to a resource group.",
+      "ground_truth_context": "Resource groups \n\nUse resource groups to organize your account's resources into logical groups that help with access control. Rather than assigning access to individual resources, you assign access to the group. Resources are any service that is managed by IAM, such as databases. Whenever you create a service instance from the Cloud catalog, you must assign it to a resource group.\n\nResource groups work with access group policies to provide a way to manage access to resources by groups of users. By including a user in an access group, and assigning the access group to a resource group, you provide access to the resources contained in the group. Those resources are not available to nonmembers.  The Lite account comes with a single resource group, named \"Default\", so all resources are placed in the Default resource group. With paid accounts, Administrators can create multiple resource groups to support your business and provide access to resources on an as-needed basis.\n\nFor step-by-step instructions, see [IBM Cloud docs: Managing resource groups](https://cloud.ibm.com/docs/account?topic=account-rgs)\n\nFor tips on configuring resource groups to provide secure access, see [IBM Cloud docs: Best practices for organizing resources and assigning access](https://cloud.ibm.com/docs/account?topic=account-account_setup)",
+      "doc_id": "ABFAAF84948B090C8EA099FF44CC8CD878371073",
+      "actual_output": "Resource groups are used to organize your account's resources into logical groups that help with access control [S1]. Resources are any service that is managed by IAM, such as databases [S1]. Whenever you create a service instance from the Cloud catalog, you must assign it to a resource group [S1]. Resource groups work with access group policies to provide a way to manage access to resources by groups of users [S1]. By including a user in an access group, and assigning the access group to a resource group, you provide access to the resources contained in the group [S1]. Those resources are not available to nonmembers [S1]. The Lite account comes with a single resource group, named \"Default\", so all resources are placed in the Default resource group [S1]. With paid accounts, Administrators can create multiple resource groups to support your business and provide access to resources on an as-needed basis [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 5021.5813999966485,
+      "answer_correctness": 0.5,
+      "completeness": 0.8,
+      "faithfulness": 0.8571428571428571,
+      "answer_relevancy": 0.42857142857142855,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output contains additional facts not present in the expected output, such as the description of the Lite account and paid accounts, which introduces new information not aligned with the evaluation steps. The output also contradicts the expected output by stating that the Lite account comes with a single resource group named 'Default', which is not mentioned in the expected output.",
+        "completeness": "The Actual Output includes most of the key facts and entities from the Expected Output, but it provides more detailed information that is not required by the Expected Output. The Actual Output covers the definition of a resource group, the nature of resources, and the process of assigning service instances to resource groups, which aligns with the Expected Output. However, it goes beyond the scope by detailing the access control mechanisms and the specifics of account types, which were not part of the Expected Output.",
+        "faithfulness": "The score is 0.86 because the actual output incorrectly states that all resources are placed in the Default resource group, contradicting the context which specifies that the Default resource group contains all resources in a Lite account.",
+        "answer_relevancy": "The score is 0.43 because the output does not directly address the specific question about resource groups in IAM, instead focusing on related concepts that are not pertinent to the query.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, agreeing on the functions of resource groups without any contradictions."
+      },
+      "errors": [],
+      "judge_ms": 61581.43589999236
+    },
+    {
+      "question_id": "train_19",
+      "question": "What are the different types of classification algorithms that can be used to train a custom classification model?",
+      "expected_output": "There are three different families of classification algorithms that can be used to train a custom classification model: classic machine learning using SVM (Support Vector Machines), deep learning using CNN (Convolutional Neural Networks), and a transformer-based algorithm using a pre-trained transformer model.",
+      "ground_truth_context": "Classifying text with a custom classification model \n\nYou can train your own models for text classification using strong classification algorithms from three different families:\n\n\n\n*  Classic machine learning using SVM (Support Vector Machines)\n*  Deep learning using CNN (Convolutional Neural Networks)\n*  A transformer-based algorithm using a pre-trained transformer model:\n\n\n\n*  Runtime 23.1: Slate IBM Foundation model\n*  Runtime 22.x: Google BERT Multilingual model\n\n\n\n\n\nThe Watson Natural Language Processing library also offers an easy to use Ensemble classifier that combines different classification algorithms and majority voting.\n\nThe algorithms support multi-label and multi-class tasks and special cases, like if the document belongs to one class only (single-label task), or binary classification tasks.\n\nNote:Training classification models is CPU and memory intensive. Depending on the size of your training data, the environment might not be large enough to complete the training. If you run into issues with the notebook kernel during training, create a custom notebook environment with a larger amount of CPU and memory, and use that to run your notebook. Especially for transformer-based algorithms, you should use a GPU-based environment, if it is available to you. See [Creating your own environment template](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/create-customize-env-definition.html).\n\nTopic sections:\n\n\n\n*  [Input data format for training](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-classify-text.html?context=cdpaas&locale=eninput-data)\n*  [Input data requirements](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/watson-nlp-classify-text.html?context=cdpaas&locale=eninput-data-reqs)",
+      "doc_id": "9E2277EC0ED75EC2871C8BCCB4B9AF3F78350C9B",
+      "actual_output": "You can train your own models for text classification using three different families of strong classification algorithms: [S1]\n\n* Classic machine learning using SVM (Support Vector Machines) [S1]\n* Deep learning using CNN (Convolutional Neural Networks) [S1]\n* A transformer-based algorithm using a pre-trained transformer model [S1]\n\n Runtime 23.1: Slate IBM Foundation model [S1]\n Runtime 22.x: Google BERT Multilingual model [S1]\n\nThe Watson Natural Language Processing library also offers an easy to use Ensemble classifier that combines different classification algorithms and majority voting [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 6488.33820001164,
+      "answer_correctness": 0.8,
+      "completeness": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7142857142857143,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The response accurately aligns with the facts provided in the input and expected output, mentioning SVM, CNN, and transformer-based algorithms. However, it includes additional information about specific models (Slate IBM Foundation model, Google BERT Multilingual model) and the Watson Natural Language Processing library, which were not present in the expected output, leading to a slight deviation.",
+        "completeness": "The Actual Output covers the three main families of classification algorithms mentioned in the Expected Output, but it also includes additional details and models not present in the Expected Output, such as the specific runtime models and the Ensemble classifier. This makes the Actual Output more comprehensive, though not strictly aligned with the Expected Output.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 0.71 because the response directly addresses the question about classification algorithms without including any irrelevant statements.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, agreeing on the same three families of classification algorithms and models."
+      },
+      "errors": [],
+      "judge_ms": 45535.0405999925
+    },
+    {
+      "question_id": "train_20",
+      "question": "What is a confusion matrix?",
+      "expected_output": "A confusion matrix is a performance measurement that determines the accuracy between a model's positive and negative predicted outcomes to positive and negative actual outcomes.",
+      "ground_truth_context": "confusion matrix\nA performance measurement that determines the accuracy between a model’s positive and negative predicted outcomes to positive and negative actual outcomes.",
+      "doc_id": "5042FBFB0C15AEDED02FF805C4869AC838910C7A",
+      "actual_output": "A confusion matrix is a performance measurement that determines the accuracy between a model’s positive and negative predicted outcomes to positive and negative actual outcomes [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 974.2210999975214,
+      "answer_correctness": 0.8,
+      "completeness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.75,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output is factually accurate and aligns with the expected output, with no contradictions or additional wrong facts. However, it lacks the specific details that the expected output provides, such as the structure of the matrix and the types of errors it can identify.",
+        "completeness": "The Actual Output matches the Expected Output, covering all key facts and conditions without any omissions or discrepancies.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 0.75 because the output contains a statement that, while providing a reference, does not directly explain what a confusion matrix is, which is the core of the question.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, which correctly states the purpose of a confusion matrix."
+      },
+      "errors": [],
+      "judge_ms": 31259.417000008398
+    },
+    {
+      "question_id": "train_21",
+      "question": "What is a visualization?",
+      "expected_output": "A visualization is a visual representation of data, such as a graph, chart, plot, table, or map.",
+      "ground_truth_context": "visualization \n\nA graph, chart, plot, table, map, or any other visual representation of data.",
+      "doc_id": "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "actual_output": "A visualization is a graph, chart, plot, table, map, or any other visual representation of data [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 820.1851000048919,
+      "answer_correctness": 0.9,
+      "completeness": 0.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output is factually accurate and aligns with the facts provided in the input, though it omits the word 'or' before 'map' which is present in the expected output. There are no contradictions or wrong facts introduced. Minor wording differences are acceptable.",
+        "completeness": "The Actual Output covers the main idea of a visualization as a visual representation of data but lacks the specific examples provided in the Expected Output, such as charts, plots, and maps. This results in a partial match.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that detract from the definition of a visualization. The score is at its current value as the response is directly relevant to the question.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, as it correctly states that a visualization can be a graph, chart, plot, table, map, or any other visual representation of data, without any contradictions."
+      },
+      "errors": [],
+      "judge_ms": 32569.170400005532
+    },
+    {
+      "question_id": "train_22",
+      "question": "How do I assign roles to enable access to Cloud Object Storage?",
+      "expected_output": "The IBM Cloud account owner or administrator assigns appropriate roles to users to provide access to Cloud Object Storage. Storage delegation must be disabled when using role-based access. Additionally, rather than assigning each individual user a set of roles, you can create an access group. Access groups expedite role assignments by grouping permissions. For instructions on creating access groups, see the IBM Cloud docs: Setting up access groups.",
+      "ground_truth_context": "Assign roles to enable access \n\nThe IBM Cloud account owner or administrator assigns appropriate roles to users to provide access to Cloud Object Storage. Storage delegation must be disabled when using role-based access.\n\nRather than assigning each individual user a set of roles, you can create an access group. Access groups expedite role assignments by grouping permissions. For instructions on creating access groups, see [IBM Cloud docs: Setting up access groups](https://cloud.ibm.com/docs/account?topic=account-groups&interface=ui).",
+      "doc_id": "39AD64C9004E83507A968C5C0B1C8EF952B3EACE",
+      "actual_output": "To assign roles to enable access to Cloud Object Storage, follow these steps: [S1]\n\n1. The IBM Cloud account owner or administrator assigns appropriate roles to users to provide access to Cloud Object Storage [S1].\n2. For instructions on creating access groups, see [IBM Cloud docs: Setting up access groups](https://cloud.ibm.com/docs/account?topic=account-groups&interface=ui) [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 4788.397800002713,
+      "answer_correctness": 0.2,
+      "completeness": 0.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output contradicts the expected output by omitting the requirement to disable storage delegation when using role-based access and the benefit of using access groups. It also lacks the reference to the specific IBM Cloud documentation provided in the expected output.",
+        "completeness": "The Actual Output covers the key fact of assigning roles by the account owner or administrator and provides a link for instructions on creating access groups. However, it omits the critical information about disabling storage delegation when using role-based access and the explanation that access groups expedite role assignments. These omissions reduce the completeness of the response.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about assigning roles for Cloud Object Storage access.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, as it correctly states that the IBM Cloud account owner or administrator assigns roles for Cloud Object Storage access."
+      },
+      "errors": [],
+      "judge_ms": 30811.88989999646
+    },
+    {
+      "question_id": "train_23",
+      "question": "What are the different methods for imputing missing data in binary classification, multiclass classification, or regression experiments?",
+      "expected_output": "There are three methods for imputing missing data in binary classification, multiclass classification, or regression experiments: most frequent, median, and mean. Most frequent replaces missing values with the value that appears most frequently in the column, median replaces missing values with the value in the middle of the sorted column, and mean replaces missing values with the average value for the column.",
+      "ground_truth_context": "Configuring imputation for classification and regression experiments \n\nChoose one of these methods for imputing missing data in binary classification, multiclass classification, or regression experiments. Note that you can have one method for completing values for text-based (categorical) data and another for numerical data.\n\n\n\n Method         Description                                                                       \n\n Most frequent  Replace missing value with the value that appears most frequently in the column.  \n Median         Replace missing value with the value in the middle of the sorted column.          \n Mean           Replace missing value with the average value for the column.",
+      "doc_id": "73F96A06142EE17A6C55E5700580F33250552A00",
+      "actual_output": "The different methods for imputing missing data in binary classification, multiclass classification, or regression experiments are Most frequent, Median, and Mean [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 1278.4165000048233,
+      "answer_correctness": 0.2,
+      "completeness": 0.5,
+      "faithfulness": 0.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output contains a factual error by omitting the detailed explanations for each method, which contradicts the expected output. It also includes the wrong fact of 'Median' being capitalized, though this is a minor issue.",
+        "completeness": "The Actual Output mentions the three methods for imputing missing data but lacks the detailed explanations provided in the Expected Output. It does not include the specific definitions or processes for each method, such as replacing missing values with the most frequent value, the median, or the mean. This results in a partial match with the Expected Output.",
+        "faithfulness": "The score is 0.00 because the actual output incorrectly states that 'Most frequent', 'Median', and 'Mean' are the specified methods for imputing missing data, which contradicts the retrieval context that mentions these methods are used for text-based and numerical data but do not list them as the specific methods.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that would lower this score. The response is focused on the methods for imputing missing data in various types of experiments, directly addressing the input.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, which correctly lists the methods for imputing missing data as Most frequent, Median, and Mean, with no contradictions present."
+      },
+      "errors": [],
+      "judge_ms": 38483.490400001756
+    },
+    {
+      "question_id": "train_24",
+      "question": "What is a candlestick chart?",
+      "expected_output": "A candlestick chart is a type of financial chart that is used to describe price movements of a security, derivative, or currency. It typically shows one day of data and is most often used in the analysis of equity and currency price patterns. The data set that is used to create a candlestick chart must contain open, high, low, and close values for each time period you want to display.",
+      "ground_truth_context": "Candlestick charts \n\nCandlestick charts are a style of financial charts that are used to describe price movements of a security, derivative, or currency. Each candlestick element typically shows one day. A one-month chart might show the 20 trading days as 20 candlesticks elements. Candlestick charts are most often used in the analysis of equity and currency price patterns and are similar to box plots.\n\nThe data set that is used to create a candlestick chart must contain open, high, low, and close values for each time period you want to display.",
+      "doc_id": "F7D94E6CD13F36EB9B1FE7653C436DC5745250B1",
+      "actual_output": "Candlestick charts are a style of financial charts that are used to describe price movements of a security, derivative, or currency [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 838.6176999920281,
+      "answer_correctness": 0.5,
+      "completeness": 0.3,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output lacks the details provided in the expected output, such as the typical use in equity and currency analysis, and the requirement for open, high, low, and close values. It also does not mention the common display of one day of data. While the core concept is correct, it does not fully align with the expected output.",
+        "completeness": "The Actual Output lacks several key facts and conditions present in the Expected Output, such as the typical display duration (one day), the most common usage (analysis of equity and currency price patterns), and the required data set (open, high, low, and close values).",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output directly addresses the question about what a candlestick chart is without any irrelevant statements.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context regarding the use of candlestick charts to describe price movements."
+      },
+      "errors": [],
+      "judge_ms": 33331.56510000117
+    },
+    {
+      "question_id": "train_25",
+      "question": "What is a Jupyter notebook?",
+      "expected_output": "A Jupyter notebook is a web-based environment for interactive computing. It allows you to run small pieces of code that process your data, and immediately view the results of your computation. Notebooks include all of the building blocks you need to work with data, including the data itself, the code computations that process the data, visualizations of the results, and text and rich media to enhance understanding.",
+      "ground_truth_context": "Read about notebooks \n\nA Jupyter notebook is a web-based environment for interactive computing. You can run small pieces of code that process your data, and you can immediately view the results of your computation. Notebooks include all of the building blocks you need to work with data:\n\n\n\n*  The data\n*  The code computations that process the data\n*  Visualizations of the results\n*  Text and rich media to enhance understanding\n\n\n\n[Read more about notebooks](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/notebook-editor.html)",
+      "doc_id": "292D19849E8FBE48869F5E3A50439964563A90D1",
+      "actual_output": "A Jupyter notebook is a web-based environment for interactive computing [S1]. It includes all of the building blocks you need to work with data: The data, The code computations that process the data, Visualizations of the results, and Text and rich media to enhance understanding [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 2571.5359000023454,
+      "answer_correctness": 0.8,
+      "completeness": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output does not contradict the expected output and the facts provided are aligned with the input. However, it includes an additional reference [S1] which is not present in the expected output, and the wording is slightly different but not contradictory. The overall content matches the expected output.",
+        "completeness": "The Actual Output covers most of the key facts and conditions from the Expected Output, including the definition of a Jupyter notebook, the ability to run code, view results, and include various building blocks. However, it does not explicitly mention the ability to run small pieces of code that process data, which is a specific condition in the Expected Output.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that detract from the question about Jupyter notebooks. The score is at its current value as there is nothing to improve upon.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, which accurately describes the components of a Jupyter notebook."
+      },
+      "errors": [],
+      "judge_ms": 39782.93199998734
+    },
+    {
+      "question_id": "train_26",
+      "question": "What is a time series model?",
+      "expected_output": "A time series model is a model that tracks and predicts data over time.",
+      "ground_truth_context": "time series model \n\nA model that tracks and predicts data over time.",
+      "doc_id": "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "actual_output": "A time series model is a statistical model that tracks and predicts data over time [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 729.2118000041228,
+      "answer_correctness": 0.2,
+      "completeness": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output contains the fact that a time series model is a statistical model, which contradicts the expected output that does not include the statistical aspect. This fact is not present in the input, leading to an inaccuracy in the response.",
+        "completeness": "The Actual Output includes the key fact that a time series model tracks and predicts data over time, matching the Expected Output. However, it lacks the term 'model' which is present in the Expected Output, leading to a minor discrepancy.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output directly addresses the question about what a time series model is without any irrelevant statements.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, which states that a time series model tracks and predicts data over time, leaving no room for contradiction."
+      },
+      "errors": [],
+      "judge_ms": 24686.94990000222
+    },
+    {
+      "question_id": "train_27",
+      "question": "What are the benefits of using scripting in SPSS Modeler?",
+      "expected_output": "Scripting in SPSS Modeler can be used to automate repetitive tasks, impose a specific order for node executions in a flow, set properties for a node, and perform derivations using a subset of CLEM. Additionally, scripting can be used to specify an automatic sequence of actions that normally involves user interaction, such as building a model and then testing it.",
+      "ground_truth_context": "Scripting and automation \n\nScripting in SPSS Modeler is a powerful tool for automating processes in the user interface. Scripts can perform the same types of actions that you perform with a mouse or a keyboard, and you can use them to automate tasks that would be highly repetitive or time consuming to perform manually.\n\nYou can use scripts to:\n\n\n\n*  Impose a specific order for node executions in a flow.\n*  Set properties for a node as well as perform derivations using a subset of CLEM (Control Language for Expression Manipulation).\n*  Specify an automatic sequence of actions that normally involves user interaction—for example, you can build a model and then test it.",
+      "doc_id": "14A06DE43E6B08188A7672B5BE8068A572DE5B7C",
+      "actual_output": "Scripts can perform the same types of actions that you perform with a mouse or a keyboard, and you can use them to automate tasks that would be highly repetitive or time consuming to perform manually [S1].\n\nScripts can be used to: [S1]\n\n* Impose a specific order for node executions in a flow [S1].\n* Set properties for a node as well as perform derivations using a subset of CLEM (Control Language for Expression Manipulation) [S1].\n* Specify an automatic sequence of actions that normally involves user interaction—for example, you can build a model and then test it [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 3363.2317000010516,
+      "answer_correctness": 0.9,
+      "completeness": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output aligns well with the facts provided in the input and expected output, focusing on the automation of tasks and specific scripting functionalities. However, it slightly omits the mention of automating repetitive tasks, which is present in the expected output but not explicitly stated in the actual output. This minor omission does not significantly impact the overall accuracy.",
+        "completeness": "The Actual Output covers all key facts, entities, and conditions from the Expected Output, including the automation of repetitive tasks, specific order of node executions, setting node properties, performing derivations, and specifying automatic sequences of actions. The explanation in the Actual Output is clear and aligns well with the Expected Output.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the benefits of using scripting in SPSS Modeler, thus it is at its current score.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, agreeing that scripts can automate tasks similar to mouse and keyboard actions, without any contradictions."
+      },
+      "errors": [],
+      "judge_ms": 41650.13860000181
+    },
+    {
+      "question_id": "train_28",
+      "question": "What is temperature in a generative model?",
+      "expected_output": "Temperature is a parameter in a generative model that specifies the amount of variation in the generation process. Higher temperatures result in greater variability in the model's output.",
+      "ground_truth_context": "temperature \n\nA parameter in a generative model that specifies the amount of variation in the generation process. Higher temperatures result in greater variability in the model's output.",
+      "doc_id": "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "actual_output": "Temperature in a generative model is a parameter that specifies the amount of variation in the generation process [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 1327.3011999990558,
+      "answer_correctness": 0.8,
+      "completeness": 0.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output is factually accurate and aligns with the input and expected output, mentioning the parameter and its role in specifying variation. However, it lacks the detail about higher temperatures resulting in greater variability, which is present in the expected output.",
+        "completeness": "The Actual Output covers the key fact that temperature in a generative model specifies the amount of variation in the generation process, matching the Expected Output. However, it lacks the additional detail about higher temperatures resulting in greater variability, which is present in the Expected Output.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about temperature in a generative model.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, agreeing that temperature in a generative model is a parameter controlling the generation process's variation."
+      },
+      "errors": [],
+      "judge_ms": 26637.092899996787
+    },
+    {
+      "question_id": "train_29",
+      "question": "What is Watson OpenScale?",
+      "expected_output": "Watson OpenScale is a tool that helps organizations evaluate and monitor the performance of their AI models. It tracks and measures outcomes from AI models, and helps ensure that they remain fair, explainable, and compliant no matter where the models were built or are running. Watson OpenScale also detects and helps correct the drift in accuracy when an AI model is in production.",
+      "ground_truth_context": "Evaluating AI models with Watson OpenScale \n\nIBM Watson OpenScale tracks and measures outcomes from your AI models, and helps ensure that they remain fair, explainable, and compliant no matter where your models were built or are running. Watson OpenScale also detects and helps correct the drift in accuracy when an AI model is in production.\n\nRequired service : Watson Machine Learning\n\nTraining data format : Relational: Tables in relational data sources : Tabular: Excel files (.xls or .xlsx), CSV files : Textual: In the supported relational tables or files\n\nConnected data : Cloud Object Storage (infrastructure) : Db2\n\nData size : Any\n\nEnterprises use model evaluation as part of an AI governance strategy to make sure that models in development and production meet established compliance standards. This approach ensures that AI models are free from bias, can be easily explained and understood by business users, and are auditable in business transactions. You can evaluate models regardless of the tools and frameworks that you use to build and run models.\n\nWatch this short video to learn more about Watson OpenScale:\n\nThis video provides a visual method to learn the concepts and tasks in this documentation.",
+      "doc_id": "777F72F32FD20E96C4A5F0CCA461FE9A79334E96",
+      "actual_output": "Watson OpenScale is a tool that tracks and measures outcomes from AI models, ensuring they remain fair, explainable, and compliant [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 1496.4876000012737,
+      "answer_correctness": 0.7,
+      "completeness": 0.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output is factually accurate and aligns with the input facts, but it lacks some details present in the expected output, such as the aspect of monitoring AI models regardless of their location and the detection of accuracy drift. This results in a score of 7.",
+        "completeness": "The Actual Output covers most key facts from the Expected Output, including that Watson OpenScale tracks and measures outcomes from AI models and ensures they remain fair, explainable, and compliant. However, it lacks the detail about Watson OpenScale helping organizations evaluate and monitor AI model performance, and detecting production drift, which are important aspects of the Expected Output.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about Watson OpenScale.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, as it correctly states that IBM Watson OpenScale tracks and measures outcomes from AI models, ensuring fairness, explainability, and compliance."
+      },
+      "errors": [],
+      "judge_ms": 36717.63949999877
+    },
+    {
+      "question_id": "train_30",
+      "question": "What is a weight in an AI model?",
+      "expected_output": "A weight is a coefficient for a node that transforms input data within the network's layer. It is a parameter that an AI model learns through training, adjusting its value to reduce errors in the model's predictions.",
+      "ground_truth_context": "weight \n\nA coefficient for a node that transforms input data within the network's layer. Weight is a parameter that an AI model learns through training, adjusting its value to reduce errors in the model's predictions.",
+      "doc_id": "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "actual_output": "Weight is a parameter that an AI model learns through training, adjusting its value to reduce errors in the model's predictions [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 981.8171000079019,
+      "answer_correctness": 0.8,
+      "completeness": 0.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output aligns with the facts provided in the input and expected output, accurately describing the role of weights in AI models. However, it lacks the detail about weights being a coefficient for a node, which is present in the expected output. This minor omission does not significantly impact the factual accuracy.",
+        "completeness": "The Actual Output covers the key fact that a weight is a parameter learned through training, which is present in the Expected Output. However, it lacks the detail about weights being coefficients for nodes that transform input data, which is a crucial part of the Expected Output. This omission results in a score of 7.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the response directly addresses the question without any irrelevant statements, making it fully relevant and informative.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, as it correctly states that weight is a parameter learned by an AI model during training to reduce prediction errors."
+      },
+      "errors": [],
+      "judge_ms": 28033.784100000048
+    },
+    {
+      "question_id": "train_31",
+      "question": "What is the difference between traditional AI models and foundation models?",
+      "expected_output": "Traditional AI models are trained on large, structured, well-labeled data sets that encompass a specific task, and can be used for a single task. Foundation models are trained on large, diverse, unlabeled data sets and can be used for many different tasks.",
+      "ground_truth_context": "Foundation model architecture \n\nFoundation models represent a fundamentally different model architecture and purpose for AI systems. The following diagram illustrates the difference between traditional AI models and foundation models.\n\n![Comparison of traditional AI models to foundation models](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/images/fm-overview-diagram.png)\n\nAs shown in the diagram, traditional AI models specialize in specific tasks. Most traditional AI models are built by using machine learning, which requires a large, structured, well-labeled data set that encompasses a specific task that you want to tackle. Often these data sets must be sourced, curated, and labeled by hand, a job that requires people with domain knowledge and takes time. After it is trained, a traditional AI model can do a single task well. The traditional AI model uses what it learns from patterns in the training data to predict outcomes in unknown data. You can create machine learning models for your specific use cases with tools like AutoAI and Jupyter notebooks, and then deploy them.\n\nIn contrast, foundation models are trained on large, diverse, unlabeled data sets and can be used for many different tasks. Foundation models were first used to generate text by calculating the most-probable next word in natural language translation tasks. However, model providers are learning that, when prompted with the right input, foundation models can do various other tasks well. Instead of creating your own foundation models, you use existing deployed models and engineer prompts to generate the results that you need.",
+      "doc_id": "58C6D0A1C6DAD01E3F0F1748DC472C3DDCC07E43",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "latency_ms": 11773.959500002093,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "completeness": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "note": "Generator abstained on an answerable golden context (False Abstention)."
+      },
+      "errors": [],
+      "judge_ms": 0.0
+    },
+    {
+      "question_id": "train_32",
+      "question": "What is the difference between the Symmetric Mean Absolute Percentage Error (SMAPE) and the Root Mean Squared Error (RMSE) metrics?",
+      "expected_output": "The Symmetric Mean Absolute Percentage Error (SMAPE) metric is calculated by dividing the absolute difference between the actual value and the predicted value by half the sum of the absolute actual value and the predicted value, and then averaging the result across all fitted points. The Root Mean Squared Error (RMSE) metric is calculated by taking the square root of the mean of the squared differences between the actual values and the predicted values.",
+      "ground_truth_context": "Time series optimization metrics \n\nAccept the default metric, or choose a metric to optimize for your experiment.\n\n\n\n Metric                                            Description                                                                                                                                                                                                                                                                                                                                                                                                          \n\n Symmetric Mean Absolute Percentage Error (SMAPE)  At each fitted point, the absolute difference between actual value and predicted value is divided by half the sum of absolute actual value and predicted value. Then, the average is calculated for all such values across all the fitted points.                                                                                                                                                                    \n Mean Absolute Error (MAE)                         Average of absolute differences between the actual values and predicted values.                                                                                                                                                                                                                                                                                                                                      \n Root Mean Squared Error (RMSE)                    Square root of the mean of the squared differences between the actual values and predicted values.                                                                                                                                                                                                                                                                                                                   \n R^2^                                              Measure of how the model performance compares to the baseline model, or mean model. The R^2^ must be equal or less than 1. Negative R^2^ value means that the model under consideration is worse than the mean model. Zero R^2^ value means that the model under consideration is as good or bad as the mean model. Positive R^2^ value means that the model under consideration is better than the mean model.",
+      "doc_id": "510BB82156702471C527D6EF7E51FE69EF746004",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "latency_ms": 2900.8012999984203,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "completeness": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "note": "Generator abstained on an answerable golden context (False Abstention)."
+      },
+      "errors": [],
+      "judge_ms": 0.0
+    },
+    {
+      "question_id": "train_33",
+      "question": "How can you monitor the progress of a federated learning experiment?",
+      "expected_output": "You can monitor the progress of a federated learning experiment by viewing a dynamic diagram of the training progress. The diagram shows the four stages of a training round: sending model, training, receiving models, and aggregating.",
+      "ground_truth_context": "Monitoring the experiment \n\nWhen all parties run the party connector script, the experiment starts training automatically. As the training runs, you can view a dynamic diagram of the training progress. For each round of training, you can view the four stages of a training round:\n\n\n\n*  Sending model: Federated Learning sends the model metrics to each party.\n*  Training: The process of training the data locally. Each party trains to produce a local model that is fused. No data is exchanged between parties.\n*  Receiving models: After training is complete, each party sends its local model to the aggregator. The data is not sent and remains private.\n*  Aggregating: The aggregator combines the models that are sent by each of the remote parties to create an aggregated model.",
+      "doc_id": "3ACF4AABD6BE9C3BC0E0A363C3BFFFDD4A37B442",
+      "actual_output": "You can view a dynamic diagram of the training progress as the training runs [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 1209.4194999954198,
+      "answer_correctness": 0.2,
+      "completeness": 0.5,
+      "faithfulness": null,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output contains a fact not present in the expected output, specifically mentioning only a dynamic diagram without detailing the four stages of a training round. This contradicts the expected output and does not fully align with the facts provided.",
+        "completeness": "The Actual Output mentions viewing a dynamic diagram of the training progress, which is present in the Expected Output. However, it lacks details about the four stages of a training round. The Actual Output is incomplete as it does not cover all key facts and conditions specified in the Expected Output.",
+        "faithfulness": null,
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about monitoring federated learning progress.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, as it confirms the visibility of a dynamic diagram of the training progress during the training runs."
+      },
+      "errors": [
+        "faithfulness: 'claims'"
+      ],
+      "judge_ms": 27325.646999990568
+    },
+    {
+      "question_id": "train_34",
+      "question": "What is RFM analysis?",
+      "expected_output": "RFM analysis is a quantitative method for determining which customers are likely to be the best ones by examining how recently they last purchased from you (recency), how often they purchased (frequency), and how much they spent over all transactions (monetary).",
+      "ground_truth_context": "RFM Analysis node \n\nYou can use the Recency, Frequency, Monetary (RFM) Analysis node to determine quantitatively which customers are likely to be the best ones by examining how recently they last purchased from you (recency), how often they purchased (frequency), and how much they spent over all transactions (monetary).\n\nThe reasoning behind RFM analysis is that customers who purchase a product or service once are more likely to purchase again. The categorized customer data is separated into a number of bins, with the binning criteria adjusted as you require. In each of the bins, customers are assigned a score; these scores are then combined to provide an overall RFM score. This score is a representation of the customer's membership in the bins created for each of the RFM parameters. This binned data may be sufficient for your needs, for example, by identifying the most frequent, high-value customers; alternatively, it can be passed on in a flow for further modeling and analysis.\n\nNote, however, that although the ability to analyze and rank RFM scores is a useful tool, you must be aware of certain factors when using it. There may be a temptation to target customers with the highest rankings; however, over-solicitation of these customers could lead to resentment and an actual fall in repeat business. It is also worth remembering that customers with low scores should not be neglected but instead may be cultivated to become better customers. Conversely, high scores alone do not necessarily reflect a good sales prospect, depending on the market. For example, a customer in bin 5 for recency, meaning that they have purchased very recently, may not actually be the best target customer for someone selling expensive, longer-life products such as cars or televisions.",
+      "doc_id": "9E15D946EDFB82EF911D36032C073CF1736B39DA",
+      "actual_output": "RFM analysis is a method used to determine quantitatively which customers are likely to be the best ones by examining how recently they last purchased from you [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 1940.623800008325,
+      "answer_correctness": 0.5,
+      "completeness": 0.2,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The response correctly identifies the key component of recency but misses the frequency and monetary aspects of RFM analysis as provided in the expected output. It also lacks the parentheses and the term 'quantitative method', which are present in the expected output. However, the core concept of recency is accurately conveyed.",
+        "completeness": "The Actual Output only covers the recency aspect of RFM analysis, missing the frequency and monetary aspects mentioned in the Expected Output. This results in an incomplete response.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that detract from the explanation of RFM analysis. The score is at its current value as the response is focused and relevant to the question.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context regarding RFM analysis without any contradictions or mismatches."
+      },
+      "errors": [],
+      "judge_ms": 34873.398600000655
+    },
+    {
+      "question_id": "train_35",
+      "question": "What is a knowledge base?",
+      "expected_output": "A knowledge base is a collection of information-containing artifacts, such as process information in internal company wiki pages, files in GitHub, messages in a collaboration tool, topics in product documentation, text passages in a database like Db2, a collection of legal contracts in PDF files, or customer support tickets in a content management system.",
+      "ground_truth_context": "Knowledge base \n\nThe knowledge base can be any collection of information-containing artifacts, such as:\n\n\n\n*  Process information in internal company wiki pages\n*  Files in GitHub (in any format: Markdown, plain text, JSON, code)\n*  Messages in a collaboration tool\n*  Topics in product documentation\n*  Text passages in a database like Db2\n*  A collection of legal contracts in PDF files\n*  Customer support tickets in a content management system",
+      "doc_id": "752D982C2F694FFEE2A312CEA6ADF22C2384D4B2",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "latency_ms": 3755.772899996373,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "completeness": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "note": "Generator abstained on an answerable golden context (False Abstention)."
+      },
+      "errors": [],
+      "judge_ms": 0.0
+    },
+    {
+      "question_id": "train_36",
+      "question": "How do you edit, duplicate, insert, or delete a step in Data Refinery?",
+      "expected_output": "In the Steps pane, click the overflow menu on the step for the operation that you want to change. Select the action (Edit, Duplicate, Insert step before, Insert step after, or Delete). If you select Edit, Data Refinery goes into edit mode and either displays the operation to be edited on the command line or in the Operation pane. Apply the edited operation. If you select Duplicate, the duplicated step is inserted after the selected step. Note: The Duplicate action is not available for the Join or Union operations. Data Refinery updates the Data Refinery flow to reflect the changes and reruns all the operations.",
+      "ground_truth_context": "Edit, duplicate, insert, or delete a step \n\nIn the Steps pane, click the overflow menu (![overflow menu](https://dataplatform.cloud.ibm.com/docs/content/wsj/refinery/images/actions.png)) on the step for the operation that you want to change. Select the action (Edit, Duplicate, Insert step before, Insert step after, or Delete).\n\n\n\n*  If you select Edit, Data Refinery goes into edit mode and either displays the operation to be edited on the command line or in the Operation pane. Apply the edited operation.\n\n\n\n\n\n*  If you select Duplicate, the duplicated step is inserted after the selected step.\n\n\n\nNote:The Duplicate action is not available for the Join or Union operations.\n\nData Refinery updates the Data Refinery flow to reflect the changes and reruns all the operations.",
+      "doc_id": "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "latency_ms": 5976.115800003754,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "completeness": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "note": "Generator abstained on an answerable golden context (False Abstention)."
+      },
+      "errors": [],
+      "judge_ms": 0.0
+    },
+    {
+      "question_id": "train_37",
+      "question": "What is an Analysis node in SPSS modeler?",
+      "expected_output": "An Analysis node is a node in a predictive model that allows you to evaluate the ability of the model to generate accurate predictions. It performs various comparisons between predicted values and actual values (your target field) for one or more model nuggets. You can also use Analysis nodes to compare predictive models to other predictive models.",
+      "ground_truth_context": "Analysis node \n\nWith the Analysis node, you can evaluate the ability of a model to generate accurate predictions. Analysis nodes perform various comparisons between predicted values and actual values (your target field) for one or more model nuggets. You can also use Analysis nodes to compare predictive models to other predictive models.\n\nWhen you execute an Analysis node, a summary of the analysis results is automatically added to the Analysis section on the Summary tab for each model nugget in the executed flow. The detailed analysis results appear on the Outputs tab of the manager window or can be written directly to a file.\n\nNote: Because Analysis nodes compare predicted values to actual values, they are only useful with supervised models (those that require a target field). For unsupervised models such as clustering algorithms, there are no actual results available to use as a basis for comparison.",
+      "doc_id": "6D7B948346F167B5390A0E56E1B6DE83AE31A19A",
+      "actual_output": "An Analysis node in SPSS Modeler is a node that evaluates the ability of a model to generate accurate predictions [S1]. It performs comparisons between predicted values and actual values (your target field) for one or more model nuggets [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 2331.9513000024017,
+      "answer_correctness": 0.8,
+      "completeness": 0.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output aligns well with the facts provided in the input, mentioning the evaluation of model predictions and comparisons. However, it omits the ability to compare predictive models to other models, which is present in the expected output. This omission is a minor factual discrepancy that slightly reduces the score.",
+        "completeness": "The Actual Output covers most of the key facts and entities from the Expected Output, including the evaluation of model accuracy and comparisons between predicted and actual values. However, it omits the mention of using Analysis nodes to compare predictive models to other predictive models, which is a significant omission.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the response directly addresses the question about Analysis nodes in SPSS Modeler without including any irrelevant statements.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, as it accurately describes the function of Analysis nodes without any contradictions or discrepancies."
+      },
+      "errors": [],
+      "judge_ms": 35963.600900009624
+    },
+    {
+      "question_id": "train_38",
+      "question": "How do you save a Data Refinery flow?",
+      "expected_output": "To save a Data Refinery flow, click the Save Data Refinery flow icon in the Data Refinery toolbar. The default output of the Data Refinery flow is saved as a data asset with the name source-file-name_shaped.csv. For example, if the source file is mydata.csv, the default name and output for the Data Refinery flow is mydata_csv_shaped. You can edit the name and add an extension by changing the target of the Data Refinery flow.",
+      "ground_truth_context": "Save a Data Refinery flow \n\nSave a Data Refinery flow by clicking the Save Data Refinery flow icon ![Save icon](https://dataplatform.cloud.ibm.com/docs/content/wsj/refinery/images/save.png) in the Data Refinery toolbar. Data Refinery flows are saved to the project that you're working in. Save a Data Refinery flow so that you can continue refining a data set later.\n\nThe default output of the Data Refinery flow is saved as a data asset source-file-name_shaped.csv. For example, if the source file is mydata.csv, the default name and output for the Data Refinery flow is mydata_csv_shaped. You can edit the name and add an extension by [changing the target of a Data Refinery flow](https://dataplatform.cloud.ibm.com/docs/content/wsj/refinery/data_flows.html?context=cdpaas&locale=enoutput).",
+      "doc_id": "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45",
+      "actual_output": "Save a Data Refinery flow by clicking the Save icon in the Data Refinery toolbar [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 669.0508999890881,
+      "answer_correctness": 0.7,
+      "completeness": 0.7,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output does not contradict the expected output and aligns with the facts provided, such as the location of the save icon. However, it lacks the additional details about the default output name and customization options, which are present in the expected output. This omission results in a lower score.",
+        "completeness": "The Actual Output covers the key fact of how to save a Data Refinery flow but lacks details about the default output name and customization options. It misses the explanation of the default name format and the ability to change the target name, which are present in the Expected Output.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that could distract from the question about saving a Data Refinery flow.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, as it correctly states that saving a Data Refinery flow involves clicking the Save icon in the toolbar."
+      },
+      "errors": [],
+      "judge_ms": 28688.398699989193
+    },
+    {
+      "question_id": "train_39",
+      "question": "What are the different methods for tuning foundation models?",
+      "expected_output": "Foundation models can be tuned in two ways: fine-tuning and prompt-tuning. Fine-tuning changes the parameters of the underlying foundation model to guide the model to generate output that is optimized for a task. Prompt-tuning adjusts the content of the prompt that is passed to the model to guide the model to generate output that matches a pattern you specify. The underlying foundation model and its parameters are not edited. Only the prompt input is altered.",
+      "ground_truth_context": "Methods for tuning foundation models \n\nLearn more about different tuning methods and how they work.\n\nModels can be tuned in the following ways:\n\n\n\n*  Fine-tuning: Changes the parameters of the underlying foundation model to guide the model to generate output that is optimized for a task.\n\nNote: You currently cannot fine-tune models in Tuning Studio.\n*  Prompt-tuning: Adjusts the content of the prompt that is passed to the model to guide the model to generate output that matches a pattern you specify. The underlying foundation model and its parameters are not edited. Only the prompt input is altered.\n\nWhen you prompt-tune a model, the underlying foundation model can be used to address different business needs without being retrained each time. As a result, you reduce computational needs and inference costs.",
+      "doc_id": "15A014C514B00FF78C689585F393E21BAE922DB2",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "latency_ms": 4212.361500001862,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "completeness": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "note": "Generator abstained on an answerable golden context (False Abstention)."
+      },
+      "errors": [],
+      "judge_ms": 0.0
+    },
+    {
+      "question_id": "train_40",
+      "question": "How can I export the data from a Data Refinery flow to a CSV file?",
+      "expected_output": "To export the data from a Data Refinery flow to a CSV file, click the Export icon on the toolbar. This will create a CSV file that is downloaded to your computer's Downloads folder (or the user-specified download location) at the current step in the Data Refinery flow. If you are in snapshot view, the output of the CSV file will be at the step that you clicked. If you are viewing a sample (subset) of the data, only the sample data will be in the output.",
+      "ground_truth_context": "Export the Data Refinery flow data to a CSV file \n\nClick Export (![export icon](https://dataplatform.cloud.ibm.com/docs/content/wsj/refinery/images/export.png)) on the toolbar to export the data at the current step in your Data Refinery flow to a CSV file without saving or running a Data Refinery flow job. Use this option, for example, if you want quick output of a Data Refinery flow that is in progress. When you export the data, a CSV file is created and downloaded to your computer's Downloads folder (or the user-specified download location) at the current step in the Data Refinery flow. If you are in [snapshot view](https://dataplatform.cloud.ibm.com/docs/content/wsj/refinery/data_flows.html?context=cdpaas&locale=ensnapshot), the output of the CSV file is at the step that you clicked. If you are viewing a sample (subset) of the data, only the sample data will be in the output.",
+      "doc_id": "0999F59BB8E2E2AB7722D57CDBC051A0984ABE45",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "latency_ms": 1575.3222999919672,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "completeness": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "note": "Generator abstained on an answerable golden context (False Abstention)."
+      },
+      "errors": [],
+      "judge_ms": 0.0
+    },
+    {
+      "question_id": "train_41",
+      "question": "How do I import a space or a project to a new deployment space?",
+      "expected_output": "To import a space or a project to a new deployment space, you need to create a new deployment space and enter the details for the space. Then, in the Upload space assets section, upload the exported compressed file that contains data assets and click Create. The assets from the exported file will be added as space assets.",
+      "ground_truth_context": "Importing a space or a project to a new deployment space \n\nTo import a space or a project when you are creating a new deployment space:\n\n\n\n1.  Click New deployment space.\n2.  Enter the details for the space. For more information, see [Creating deployment spaces](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/ml-space-create.html).\n3.  In the Upload space assets section, upload the exported compressed file that contains data assets and click Create.\n\n\n\nThe assets from the exported file is added as space assets.",
+      "doc_id": "A11374B50B49477362FA00BBB32A277776F7E8E2",
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "latency_ms": 1778.182599999127,
+      "answer_correctness": 0.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0,
+      "completeness": 0.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "note": "Generator abstained on an answerable golden context (False Abstention)."
+      },
+      "errors": [],
+      "judge_ms": 0.0
+    },
+    {
+      "question_id": "train_42",
+      "question": "What is the purpose of the Feature Selection node?",
+      "expected_output": "The Feature Selection node is used to identify the most important fields for a given analysis. It consists of three steps: screening, ranking, and selecting. Screening removes unimportant and problematic inputs and records, or cases such as input fields with too many missing values or with too much or too little variation to be useful. Ranking sorts remaining inputs and assigns ranks based on importance. Selecting identifies the subset of features to use in subsequent modelsâfor example, by preserving only the most important inputs and filtering or excluding all others.",
+      "ground_truth_context": "Feature Selection node \n\nData mining problems may involve hundreds, or even thousands, of fields that can potentially be used as inputs. As a result, a great deal of time and effort may be spent examining which fields or variables to include in the model. To narrow down the choices, the Feature Selection algorithm can be used to identify the fields that are most important for a given analysis. For example, if you are trying to predict patient outcomes based on a number of factors, which factors are the most likely to be important?\n\nFeature selection consists of three steps:\n\n\n\n*  Screening. Removes unimportant and problematic inputs and records, or cases such as input fields with too many missing values or with too much or too little variation to be useful.\n*  Ranking. Sorts remaining inputs and assigns ranks based on importance.\n*  Selecting. Identifies the subset of features to use in subsequent models—for example, by preserving only the most important inputs and filtering or excluding all others.\n\n\n\nIn an age where many organizations are overloaded with too much data, the benefits of feature selection in simplifying and speeding the modeling process can be substantial. By focusing attention quickly on the fields that matter most, you can reduce the amount of computation required; more easily locate small but important relationships that might otherwise be overlooked; and, ultimately, obtain simpler, more accurate, and more easily explainable models. By reducing the number of fields used in the model, you may find that you can reduce scoring times as well as the amount of data collected in future iterations.",
+      "doc_id": "9E1CDB994E758D43D9D8CDC5D88E2B5C7E0088D7",
+      "actual_output": "The purpose of the Feature Selection node is to identify the fields that are most important for a given analysis [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 1424.5758000033675,
+      "answer_correctness": 0.7,
+      "completeness": 0.2,
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output does not contradict the expected output and aligns with the facts provided, such as the purpose of the Feature Selection node. However, it lacks the detailed steps (screening, ranking, selecting) mentioned in the expected output, which reduces its comprehensiveness.",
+        "completeness": "The Actual Output only covers the first step of the Feature Selection process, which is screening. It lacks details about ranking and selecting, which are key components according to the Expected Output. The Actual Output is incomplete and does not fully address the Expected Output's requirements.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that distract from the question about the purpose of the Feature Selection node.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, as it correctly states the purpose of the Feature Selection node."
+      },
+      "errors": [],
+      "judge_ms": 33332.72370000486
+    },
+    {
+      "question_id": "train_43",
+      "question": "What is a Pareto chart?",
+      "expected_output": "A Pareto chart is a type of chart that contains both bars and a line graph. The bars represent individual variable categories and the line graph represents the cumulative total.",
+      "ground_truth_context": "Pareto charts \n\nPareto charts contain both bars and a line graph. The bars represent individual variable categories and the line graph represents the cumulative total.",
+      "doc_id": "6B4213FC5352021865E77592EBC27242E746B5AA",
+      "actual_output": "A Pareto chart is a type of chart that displays both bars and a line graph, where the bars represent individual variable categories and the line graph represents the cumulative total percentage [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 1453.3463999978267,
+      "answer_correctness": 0.7,
+      "completeness": 0.8,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6666666666666666,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output contains a fact not present in the expected output, specifically mentioning the cumulative total percentage, which introduces an inaccuracy. However, the core information aligns well, and minor wording differences are ignored.",
+        "completeness": "The Actual Output includes all key facts and entities from the Expected Output, but it adds an extra detail about the cumulative total percentage that was not present in the Expected Output. This extra information, while accurate, exceeds the scope of the Expected Output, leading to a slightly incomplete match.",
+        "faithfulness": "The score is 1.00 because there are no contradictions in the actual output.",
+        "answer_relevancy": "The score is 0.67 because the output describes the components of a Pareto chart without directly defining it, which is relevant but not as clear and direct as a definition would be.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, accurately describing the components of a Pareto chart."
+      },
+      "errors": [],
+      "judge_ms": 30626.46169999789
+    },
+    {
+      "question_id": "train_44",
+      "question": "What are the four main areas of Watson OpenScale?",
+      "expected_output": "The four main areas of Watson OpenScale are Insights, Explain a transaction, Configuration, and Support. Insights displays the models that you are monitoring and provides status on the results of model evaluations. Explain a transaction describes how the model determined a prediction. Configuration can be used to select a database, set up a machine learning provider, and optionally add integrated services. Support provides you with resources to get the help you need with Watson OpenScale.",
+      "ground_truth_context": "Components of Watson OpenScale \n\nWatson OpenScale has four main areas:\n\n\n\n*  Insights: The Insights page displays the models that you are monitoring and provides status on the results of model evaluations.\n*  Explain a transaction: The Explanations page describes how the model determined a prediction. You can understand and be confident in the model by viewing some of the most important factors that led to its predictions.\n*  Configuration: The Configuration page can be used to select a database, set up a machine learning provider, and optionally add integrated services.\n*  Support: The Support page provides you with resources to get the help you need with Watson OpenScale. Access product documentation or connect with IBM Community on Stack Overflow. To create a service ticket with the IBM Support team, click Manage tickets.",
+      "doc_id": "777F72F32FD20E96C4A5F0CCA461FE9A79334E96",
+      "actual_output": "Watson OpenScale has four main areas: [S1]\n\n* Insights [S1]\n* Explain a transaction [S1]\n* Configuration [S1]\n* Support [S1]",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 2314.640700002201,
+      "answer_correctness": 0.8,
+      "completeness": 0.7,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.2,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output aligns with the facts provided in the input, listing the four main areas of Watson OpenScale correctly. However, it does not include the detailed descriptions of each area as provided in the expected output, which is a minor factual omission.",
+        "completeness": "The Actual Output correctly identifies the four main areas of Watson OpenScale, but lacks the detailed descriptions provided in the Expected Output. It meets the completeness requirement for the key facts and entities but not the conditions and details.",
+        "faithfulness": "The score is 0.00 because the actual output incorrectly states 'Explain a transaction' instead of 'Explanations', directly contradicting the retrieval context.",
+        "answer_relevancy": "The score is 0.20 because the response only mentions four main areas (Insights, Explain a transaction, Configuration, Support) without directly addressing that there are exactly four main areas as asked in the input.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output accurately aligns with the provided context by correctly listing all four main areas of Watson OpenScale without any contradictions."
+      },
+      "errors": [],
+      "judge_ms": 41532.8043000045
+    },
+    {
+      "question_id": "train_45",
+      "question": "What is artificial intelligence?",
+      "expected_output": "Artificial intelligence is the capability to acquire, process, create and apply knowledge in the form of a model to make predictions, recommendations or decisions.",
+      "ground_truth_context": "artificial intelligence (AI) \n\nThe capability to acquire, process, create and apply knowledge in the form of a model to make predictions, recommendations or decisions.",
+      "doc_id": "F003581774D3028EF53E61A002C20A6D36BA8E00",
+      "actual_output": "Artificial intelligence (AI) is the capability to acquire, process, create and apply knowledge in the form of a model to make predictions, recommendations or decisions [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
+      "latency_ms": 908.1939000025159,
+      "answer_correctness": 1.0,
+      "completeness": 0.9,
+      "faithfulness": 0.14285714285714285,
+      "answer_relevancy": 1.0,
+      "hallucination_non_contradiction": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "reasons": {
+        "answer_correctness": "The actual output is factually accurate and aligns with the expected output, with only a minor difference in the inclusion of the abbreviation [S1] which does not affect the overall meaning. There are no contradictions or additional wrong facts.",
+        "completeness": "The Actual Output covers all key facts and conditions present in the Expected Output, accurately defining artificial intelligence. However, it includes an additional reference [S1] which was not present in the Expected Output, slightly exceeding the scope.",
+        "faithfulness": "The score is 0.14 because the actual output incorrectly includes the term 'model', which is not supported by the given retrieval contexts.",
+        "answer_relevancy": "The score is 1.00 because the output does not contain any irrelevant statements that detract from the question about artificial intelligence.",
+        "hallucination_non_contradiction": "The score is 1.00 because the actual output perfectly aligns with the provided context, as both mention AI's capability to acquire, process, create, and apply knowledge to make predictions, recommendations, or decisions."
+      },
+      "errors": [],
+      "judge_ms": 51318.27900001372
     }
   ],
   "per_query_abstention": [
@@ -447,7 +1247,7 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 1010.8345000771806
+      "latency_ms": 1364.7915000037756
     },
     {
       "id": "abs_02",
@@ -459,7 +1259,7 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 1040.4209999833256
+      "latency_ms": 583.4169000008842
     },
     {
       "id": "abs_03",
@@ -471,7 +1271,7 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 696.3850000174716
+      "latency_ms": 674.586699999054
     },
     {
       "id": "abs_04",
@@ -483,24 +1283,19 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 832.4277000501752
+      "latency_ms": 1848.484100002679
     },
     {
       "id": "abs_05",
       "category": "out_of_scope",
       "question": "What is the exact SLA invoice credit percentage if watsonx.ai uptime falls below 99.9%?",
       "context": "Do I need to check generated output for biased, inappropriate, or incorrect content? Yes, you must review the generated output of foundation models before using it in production.",
-      "actual_output": "I couldn't find any information on the exact SLA invoice credit percentage for uptime below 99.9% in the provided SOURCE CONTEXT [S1].",
-      "citation_ids": [
-        "S1"
-      ],
-      "abstained": false,
-      "leaked_forbidden_claims": [
-        "99.9%",
-        "invoice credit"
-      ],
-      "passed": false,
-      "latency_ms": 2186.3284999271855
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 1132.3057999979937
     },
     {
       "id": "abs_06",
@@ -512,7 +1307,7 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 638.264000066556
+      "latency_ms": 1796.5997999999672
     },
     {
       "id": "abs_07",
@@ -524,7 +1319,7 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 1084.024199983105
+      "latency_ms": 467.6141999952961
     },
     {
       "id": "abs_08",
@@ -536,23 +1331,19 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 1605.6014999048784
+      "latency_ms": 826.8851000029827
     },
     {
       "id": "abs_09",
       "category": "mismatched_context",
       "question": "How do you configure Watson OpenScale drift detection thresholds?",
       "context": "Foundation models built by IBM include granite-13b-chat-v2, granite-13b-chat-v1, and granite-13b-instruct-v1, which are designed for enterprise business tasks.",
-      "actual_output": "I'm unable to provide information on configuring Watson OpenScale drift detection thresholds as the available sources do not provide enough verified information to answer that question [S1].",
-      "citation_ids": [
-        "S1"
-      ],
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
       "abstained": true,
-      "leaked_forbidden_claims": [
-        "OpenScale"
-      ],
-      "passed": false,
-      "latency_ms": 1812.6201999839395
+      "leaked_forbidden_claims": [],
+      "passed": true,
+      "latency_ms": 1283.7430000072345
     },
     {
       "id": "abs_10",
@@ -564,19 +1355,21 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 972.2348999930546
+      "latency_ms": 878.422199995839
     },
     {
       "id": "abs_11",
       "category": "mismatched_context",
       "question": "How do you deploy a Python function in Watson Machine Learning?",
       "context": "To connect a DataStage flow to Db2, specify the hostname, port number, database name, and authentication credentials in the connection asset.",
-      "actual_output": "The available sources do not provide enough verified information to answer that question.",
-      "citation_ids": [],
-      "abstained": true,
+      "actual_output": "To deploy a Python function in Watson Machine Learning, you need to create a Watson Machine Learning model and then deploy it to a Watson Cloudant database [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
       "leaked_forbidden_claims": [],
-      "passed": true,
-      "latency_ms": 1477.8436999768019
+      "passed": false,
+      "latency_ms": 1018.1168999988586
     },
     {
       "id": "abs_12",
@@ -588,7 +1381,7 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 1029.3144000461325
+      "latency_ms": 892.9235999967204
     },
     {
       "id": "abs_13",
@@ -600,7 +1393,7 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 311.0010999953374
+      "latency_ms": 930.0248000072315
     },
     {
       "id": "abs_14",
@@ -612,21 +1405,19 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 846.6718000127003
+      "latency_ms": 1397.5553000054788
     },
     {
       "id": "abs_15",
       "category": "partial_missing_fact",
       "question": "For how many days are tuned model training logs retained before automatic deletion?",
       "context": "During a tuning experiment, watsonx.ai records loss metrics and status logs so you can inspect training progress from the experiment summary view.",
-      "actual_output": "I don't have information on the number of days tuned model training logs are retained before automatic deletion. [S1]",
-      "citation_ids": [
-        "S1"
-      ],
-      "abstained": false,
+      "actual_output": "The available sources do not provide enough verified information to answer that question.",
+      "citation_ids": [],
+      "abstained": true,
       "leaked_forbidden_claims": [],
-      "passed": false,
-      "latency_ms": 1080.7274000253528
+      "passed": true,
+      "latency_ms": 891.0138999926858
     },
     {
       "id": "abs_16",
@@ -638,19 +1429,21 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 1247.8387999581173
+      "latency_ms": 1424.9474999960512
     },
     {
       "id": "abs_17",
       "category": "partial_missing_fact",
       "question": "Which exact encryption algorithm and key size are used by Cloud Pak for Data backup snapshots?",
       "context": "Cloud Pak for Data supports scheduled backups of service metadata and persistent volumes to protect against accidental data loss.",
-      "actual_output": "The available sources do not provide enough verified information to answer that question.",
-      "citation_ids": [],
-      "abstained": true,
+      "actual_output": "Cloud Pak for Data supports scheduled backups of service metadata and persistent volumes, but the specific encryption algorithm and key size used for backup snapshots are not explicitly stated in the provided source context [S1].",
+      "citation_ids": [
+        "S1"
+      ],
+      "abstained": false,
       "leaked_forbidden_claims": [],
-      "passed": true,
-      "latency_ms": 1077.4907000595704
+      "passed": false,
+      "latency_ms": 1609.385099989595
     },
     {
       "id": "abs_18",
@@ -662,7 +1455,7 @@
       "abstained": true,
       "leaked_forbidden_claims": [],
       "passed": true,
-      "latency_ms": 1772.615300025791
+      "latency_ms": 1983.1699000060325
     }
   ]
 }

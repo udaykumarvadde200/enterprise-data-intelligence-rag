@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-04T14:12:24.021196+00:00",
+  "generated_at_utc": "2026-12-12T11:47:50.272342+00:00",
   "execution_mode": "live",
   "dataset": {
     "name": "ibm-research/watsonxDocsQA",
@@ -53,9 +53,9 @@
     "chunk_count": 8390,
     "collection_count": 8390,
     "newly_embedded_chunks": 0,
-    "updated_at_utc": "2026-12-04T14:11:26.631606+00:00"
+    "updated_at_utc": "2026-12-12T11:46:51.722743+00:00"
   },
-  "index_elapsed_seconds": 1.093,
+  "index_elapsed_seconds": 1.248,
   "runtime": {
     "ollama": {
       "server_version": "0.40.10",
@@ -137,9 +137,9 @@
       "zero_result_rate": 0.0,
       "mean_returned_chunks": 10.0,
       "latency_ms": {
-        "mean": 97.42712221729259,
-        "p95": 38.11309998854995,
-        "total": 4384.220499778166
+        "mean": 56.8748111115484,
+        "p95": 53.01220000546891,
+        "total": 2559.366500019678
       },
       "per_query": [
         {
@@ -161,7 +161,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 3441.0295000998303,
+          "latency_ms": 1216.3632000010693,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -217,7 +217,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 121.1151999887079,
+          "latency_ms": 154.73749999364372,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -272,7 +272,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 33.31229998730123,
+          "latency_ms": 35.48560000490397,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -324,7 +324,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 27.348199975676835,
+          "latency_ms": 53.01220000546891,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -379,7 +379,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 17.169300001114607,
+          "latency_ms": 32.57710000616498,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -433,7 +433,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 15.013900003395975,
+          "latency_ms": 27.917499988689087,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -487,7 +487,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 19.425499951466918,
+          "latency_ms": 16.874599998118356,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -540,7 +540,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 35.85419990122318,
+          "latency_ms": 40.07180000189692,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -593,7 +593,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 14.401799999177456,
+          "latency_ms": 25.327700001071207,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -646,7 +646,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 12.840200099162757,
+          "latency_ms": 25.804400007473305,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -701,7 +701,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 14.613499981351197,
+          "latency_ms": 24.39099999901373,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -755,7 +755,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 33.601999981328845,
+          "latency_ms": 41.54759999073576,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -811,7 +811,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 12.593799969181418,
+          "latency_ms": 25.652299998910166,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -865,7 +865,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 25.335999904200435,
+          "latency_ms": 44.018300002790056,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -919,7 +919,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 24.86000000499189,
+          "latency_ms": 39.508400004706345,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -975,7 +975,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 13.269699993543327,
+          "latency_ms": 17.706900005578063,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -1029,7 +1029,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 31.07540006749332,
+          "latency_ms": 33.725600005709566,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -1080,7 +1080,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 15.976299997419119,
+          "latency_ms": 23.60640000551939,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -1134,7 +1134,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 15.638999990187585,
+          "latency_ms": 25.258699999540113,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -1189,7 +1189,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 30.50769993569702,
+          "latency_ms": 49.79230000753887,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -1243,7 +1243,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 16.01889997255057,
+          "latency_ms": 30.062999998335727,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -1293,7 +1293,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 15.553100034594536,
+          "latency_ms": 26.272099989000708,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -1347,7 +1347,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 14.809699961915612,
+          "latency_ms": 18.76279999851249,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -1404,7 +1404,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 13.228399911895394,
+          "latency_ms": 16.523199999937788,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -1460,7 +1460,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 17.273499979637563,
+          "latency_ms": 16.998799997963943,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -1516,7 +1516,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 13.633199967443943,
+          "latency_ms": 23.742600009427406,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -1573,7 +1573,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 34.48869998101145,
+          "latency_ms": 43.31619999720715,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -1617,16 +1617,16 @@
           ],
           "retrieved_doc_ids": [
             "F003581774D3028EF53E61A002C20A6D36BA8E00",
-            "577964B0C132F5EA793054C3FF67417DDA6511D3",
             "42AE491240EF740E6A8C5CF32B817E606F554E49",
             "3AF15CB9E302A9E0D7DE22DE648EF7B3DCA1D865",
             "CD0745062372B6A66356728DEA39EE6D8237D0DE",
-            "7B8B04B66E56FA847F1ACA3218EB99F3E568EEC7"
+            "7B8B04B66E56FA847F1ACA3218EB99F3E568EEC7",
+            "D1C3F3DB7837F7C5803F52829A542F6BA8B4837D"
           ],
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 21.2535000173375,
+          "latency_ms": 28.43649999704212,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -1680,7 +1680,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 14.468900044448674,
+          "latency_ms": 28.51869999722112,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -1734,7 +1734,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 13.2932000560686,
+          "latency_ms": 18.78880000731442,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -1787,7 +1787,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 13.702400028705597,
+          "latency_ms": 17.50519999768585,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -1839,7 +1839,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 16.857400070875883,
+          "latency_ms": 23.64040000247769,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -1893,7 +1893,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 13.184399926103652,
+          "latency_ms": 26.556900003924966,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -1945,7 +1945,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 17.958200071007013,
+          "latency_ms": 21.22830000007525,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -1998,7 +1998,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 16.146900015883148,
+          "latency_ms": 22.857400006614625,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -2049,7 +2049,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 17.15530001092702,
+          "latency_ms": 23.872699995990843,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -2106,7 +2106,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 13.673500041477382,
+          "latency_ms": 18.93200000631623,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -2156,7 +2156,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 14.274300076067448,
+          "latency_ms": 17.125600003055297,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -2212,7 +2212,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 38.11309998854995,
+          "latency_ms": 43.716400003177114,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -2263,7 +2263,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 17.385199898853898,
+          "latency_ms": 27.428899993537925,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -2315,7 +2315,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 20.41609992738813,
+          "latency_ms": 29.11700001277495,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -2370,7 +2370,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 15.65149996895343,
+          "latency_ms": 25.134999988949858,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -2427,7 +2427,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 12.871799990534782,
+          "latency_ms": 17.529299992020242,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -2481,7 +2481,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 14.564299955964088,
+          "latency_ms": 21.116799995070323,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -2532,7 +2532,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 13.261500047519803,
+          "latency_ms": 18.802799997502007,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -2610,9 +2610,9 @@
       "zero_result_rate": 0.0,
       "mean_returned_chunks": 10.0,
       "latency_ms": {
-        "mean": 166.87439555923143,
-        "p95": 205.1707999780774,
-        "total": 7509.347800165415
+        "mean": 181.31553777622887,
+        "p95": 209.7869000135688,
+        "total": 8159.199199930299
       },
       "per_query": [
         {
@@ -2634,7 +2634,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 167.78350004460663,
+          "latency_ms": 193.3504000044195,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -2689,7 +2689,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 171.2785999989137,
+          "latency_ms": 209.7869000135688,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -2744,7 +2744,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 150.5765999900177,
+          "latency_ms": 157.51839999575168,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -2798,7 +2798,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 151.75199997611344,
+          "latency_ms": 166.71730000234675,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -2852,7 +2852,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 174.89869997370988,
+          "latency_ms": 202.6216999947792,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -2907,7 +2907,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 163.57950004749,
+          "latency_ms": 185.62170000222977,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -2963,7 +2963,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 159.8042999394238,
+          "latency_ms": 172.94079999555834,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -3017,7 +3017,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 143.38510006200522,
+          "latency_ms": 152.7918000065256,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -3071,7 +3071,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 185.79710007179528,
+          "latency_ms": 168.6038999905577,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -3124,7 +3124,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 180.57169998064637,
+          "latency_ms": 163.49859999900218,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -3179,7 +3179,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 156.1750000109896,
+          "latency_ms": 172.5404000026174,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -3234,7 +3234,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 152.10409997962415,
+          "latency_ms": 175.58399999688845,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -3290,7 +3290,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 205.1707999780774,
+          "latency_ms": 203.35359999444336,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -3346,7 +3346,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 158.68700004648417,
+          "latency_ms": 201.44049999362323,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -3400,7 +3400,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 139.85879998654127,
+          "latency_ms": 145.77069999359082,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -3454,7 +3454,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 159.26129999570549,
+          "latency_ms": 174.2833000025712,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -3509,7 +3509,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 149.95280001312494,
+          "latency_ms": 173.62329999741632,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -3561,7 +3561,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 150.443600025028,
+          "latency_ms": 190.8724999957485,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -3614,7 +3614,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 172.18489991500974,
+          "latency_ms": 190.42249998892657,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -3668,7 +3668,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 143.34660000167787,
+          "latency_ms": 153.60170000349171,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -3722,7 +3722,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 197.0324000576511,
+          "latency_ms": 151.85599999676924,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -3773,7 +3773,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 169.54599996097386,
+          "latency_ms": 168.81759998796042,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -3828,7 +3828,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 178.16189990844578,
+          "latency_ms": 223.1947999971453,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -3884,7 +3884,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 154.7477999702096,
+          "latency_ms": 189.05450000602286,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -3938,7 +3938,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 171.49500001687557,
+          "latency_ms": 153.57189999485854,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -3992,7 +3992,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 173.17950003780425,
+          "latency_ms": 181.93770000652876,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -4048,7 +4048,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 169.6780000347644,
+          "latency_ms": 198.32329999189824,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -4102,7 +4102,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 191.91440008580685,
+          "latency_ms": 162.3340000078315,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -4153,7 +4153,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 156.75080008804798,
+          "latency_ms": 201.06520000263117,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -4210,7 +4210,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 157.06019999925047,
+          "latency_ms": 197.4208999890834,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -4263,7 +4263,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 252.82359996344894,
+          "latency_ms": 189.0850999916438,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -4316,7 +4316,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 228.1933999620378,
+          "latency_ms": 222.30889998900238,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -4372,7 +4372,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 184.08000003546476,
+          "latency_ms": 180.47559999104124,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -4424,7 +4424,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 187.24639993160963,
+          "latency_ms": 168.32169999543112,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -4477,7 +4477,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 150.8314999518916,
+          "latency_ms": 174.245800008066,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -4528,7 +4528,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 175.29749998357147,
+          "latency_ms": 188.57050000224262,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -4584,7 +4584,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 166.57890006899834,
+          "latency_ms": 188.76970000565052,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -4635,7 +4635,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 173.11669990886003,
+          "latency_ms": 184.2428999952972,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -4689,7 +4689,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 193.00149998161942,
+          "latency_ms": 177.3722999932943,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -4741,7 +4741,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 199.6686999918893,
+          "latency_ms": 195.8535000012489,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -4796,7 +4796,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 158.67480007000268,
+          "latency_ms": 178.91879999660887,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -4850,7 +4850,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 130.9459999902174,
+          "latency_ms": 187.4409000010928,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -4907,7 +4907,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 116.73830007202923,
+          "latency_ms": 179.1296000010334,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -4959,7 +4959,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 121.18600006215274,
+          "latency_ms": 184.17350000527222,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5012,7 +5012,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 114.78649999480695,
+          "latency_ms": 177.77049999858718,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5079,7 +5079,7 @@
         },
         "10": {
           "precision": 0.09777777777777778,
-          "returned_precision": 0.1529276895943563,
+          "returned_precision": 0.1534567901234568,
           "recall": 0.9777777777777777,
           "hit_rate": 0.9777777777777777,
           "mrr": 0.784100529100529,
@@ -5090,9 +5090,9 @@
       "zero_result_rate": 0.0,
       "mean_returned_chunks": 10.0,
       "latency_ms": {
-        "mean": 189.66273999928185,
-        "p95": 255.16220007557422,
-        "total": 8534.823299967684
+        "mean": 242.6118955543239,
+        "p95": 292.1128000016324,
+        "total": 10917.535299944575
       },
       "per_query": [
         {
@@ -5115,7 +5115,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 133.57119995635003,
+          "latency_ms": 230.45220000494737,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5170,7 +5170,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 158.94619992468506,
+          "latency_ms": 292.1128000016324,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5226,7 +5226,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 137.81849993392825,
+          "latency_ms": 240.1023999991594,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5280,7 +5280,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 140.01430000644177,
+          "latency_ms": 268.60389999637846,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5333,7 +5333,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 158.95910002291203,
+          "latency_ms": 286.31129999121185,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5387,7 +5387,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 170.7677999511361,
+          "latency_ms": 263.8936000003014,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5442,7 +5442,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 163.76359993591905,
+          "latency_ms": 279.4253999891225,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5495,7 +5495,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 153.82729994598776,
+          "latency_ms": 261.575399999856,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5548,7 +5548,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 166.77180002443492,
+          "latency_ms": 249.12069999845698,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5600,7 +5600,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 163.827900076285,
+          "latency_ms": 294.30839999986347,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5655,7 +5655,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 162.57659997791052,
+          "latency_ms": 290.1800999970874,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5710,7 +5710,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 150.55230003781617,
+          "latency_ms": 232.29030000220519,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5766,7 +5766,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 167.07069997210056,
+          "latency_ms": 266.80599999963306,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5821,7 +5821,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 158.73529994860291,
+          "latency_ms": 266.25179999973625,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -5876,7 +5876,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 150.13449999969453,
+          "latency_ms": 229.25850001047365,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -5930,7 +5930,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 170.29070004355162,
+          "latency_ms": 230.90100000263192,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -5986,7 +5986,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 169.28330005612224,
+          "latency_ms": 252.28030000289436,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -6038,7 +6038,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 174.4011000264436,
+          "latency_ms": 249.26819998654537,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -6091,7 +6091,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 194.09929995890707,
+          "latency_ms": 286.8524000077741,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -6146,7 +6146,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 174.54819998238236,
+          "latency_ms": 256.2093000015011,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -6201,7 +6201,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 175.36110000219196,
+          "latency_ms": 252.66530000953935,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -6251,7 +6251,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 182.76620004326105,
+          "latency_ms": 285.15409999818075,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -6307,7 +6307,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 196.05130003765225,
+          "latency_ms": 305.0141999992775,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -6364,7 +6364,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 171.3278000243008,
+          "latency_ms": 249.38329998985864,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -6418,7 +6418,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 177.90060001425445,
+          "latency_ms": 260.6868000002578,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -6473,7 +6473,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 171.6857000719756,
+          "latency_ms": 252.16970000474248,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -6529,7 +6529,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 178.74030000530183,
+          "latency_ms": 266.93579999846406,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -6574,16 +6574,15 @@
           "retrieved_doc_ids": [
             "F003581774D3028EF53E61A002C20A6D36BA8E00",
             "2372AEEEB4DA6A3E94273CB46224ED09CD84CD9E",
-            "5042FBFB0C15AEDED02FF805C4869AC838910C7A",
-            "577964B0C132F5EA793054C3FF67417DDA6511D3",
             "42AE491240EF740E6A8C5CF32B817E606F554E49",
+            "5042FBFB0C15AEDED02FF805C4869AC838910C7A",
             "3AF15CB9E302A9E0D7DE22DE648EF7B3DCA1D865",
             "5BC1631D896899D03E7D8DD2296C21656DD169FF"
           ],
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 180.6681000161916,
+          "latency_ms": 228.73519999848213,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -6611,7 +6610,7 @@
             },
             "10": {
               "precision": 0.1,
-              "returned_precision": 0.14285714285714285,
+              "returned_precision": 0.16666666666666666,
               "recall": 1.0,
               "hit": 1.0,
               "mrr": 1.0,
@@ -6636,7 +6635,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 228.47820003516972,
+          "latency_ms": 237.6088000019081,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -6691,7 +6690,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 255.16220007557422,
+          "latency_ms": 245.19539999892004,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -6744,7 +6743,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 265.00120002310723,
+          "latency_ms": 265.67309998790734,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -6796,7 +6795,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 254.29389998316765,
+          "latency_ms": 288.9779999968596,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -6852,7 +6851,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 230.21629999857396,
+          "latency_ms": 279.1395999956876,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -6904,7 +6903,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 197.38869997672737,
+          "latency_ms": 185.8695999981137,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -6956,7 +6955,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 232.482900028117,
+          "latency_ms": 182.21699999412522,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7007,7 +7006,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 262.17309990897775,
+          "latency_ms": 202.29960000142455,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7063,7 +7062,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 225.4632000112906,
+          "latency_ms": 197.1344999910798,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -7113,7 +7112,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 208.94270006101578,
+          "latency_ms": 183.91289999999572,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7167,7 +7166,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 204.21129988972098,
+          "latency_ms": 190.90950000099838,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7218,7 +7217,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 224.57840002607554,
+          "latency_ms": 204.7343999875011,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7272,7 +7271,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 214.3299999879673,
+          "latency_ms": 199.6657999989111,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7326,7 +7325,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 231.1882000649348,
+          "latency_ms": 191.34390000544954,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -7383,7 +7382,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 199.3454999756068,
+          "latency_ms": 173.76639999565668,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7435,7 +7434,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 235.15079997014254,
+          "latency_ms": 184.51880000066012,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7487,7 +7486,7 @@
           "returned_chunk_count": 10,
           "zero_result": false,
           "rerank_scores": [],
-          "latency_ms": 211.95589995477349,
+          "latency_ms": 177.61959999916144,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7565,9 +7564,9 @@
       "zero_result_rate": 0.0,
       "mean_returned_chunks": 5.0,
       "latency_ms": {
-        "mean": 399.97316223000075,
-        "p95": 447.89579999633133,
-        "total": 17998.792300350033
+        "mean": 379.646877778901,
+        "p95": 461.24419999250676,
+        "total": 17084.109500050545
       },
       "per_query": [
         {
@@ -7591,7 +7590,7 @@
             4.231752395629883,
             3.5864272117614746
           ],
-          "latency_ms": 336.0025999136269,
+          "latency_ms": 382.76540000515524,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7649,7 +7648,7 @@
             2.263340473175049,
             2.092674493789673
           ],
-          "latency_ms": 437.46819999068975,
+          "latency_ms": 379.49349998962134,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7707,7 +7706,7 @@
             7.152488708496094,
             7.103647232055664
           ],
-          "latency_ms": 412.74350008461624,
+          "latency_ms": 356.28120000183117,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7764,7 +7763,7 @@
             3.885464906692505,
             2.6161422729492188
           ],
-          "latency_ms": 387.3264000285417,
+          "latency_ms": 347.3019000084605,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7820,7 +7819,7 @@
             3.78031325340271,
             2.901542901992798
           ],
-          "latency_ms": 444.36049996875226,
+          "latency_ms": 419.10769999958575,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7877,7 +7876,7 @@
             2.464327573776245,
             0.8383728861808777
           ],
-          "latency_ms": 431.62459996528924,
+          "latency_ms": 391.9692000054056,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -7934,7 +7933,7 @@
             4.691462516784668,
             4.663360595703125
           ],
-          "latency_ms": 406.72660002019256,
+          "latency_ms": 337.8342999931192,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -7991,7 +7990,7 @@
             1.9272669553756714,
             1.774977207183838
           ],
-          "latency_ms": 409.01890001259744,
+          "latency_ms": 358.92290000629146,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8047,7 +8046,7 @@
             0.07267320156097412,
             -0.2904186248779297
           ],
-          "latency_ms": 402.87879994139075,
+          "latency_ms": 352.4712999933399,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8103,7 +8102,7 @@
             5.191902160644531,
             4.097892761230469
           ],
-          "latency_ms": 450.55830001365393,
+          "latency_ms": 409.0969000098994,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8159,7 +8158,7 @@
             -1.1358915567398071,
             -1.135892391204834
           ],
-          "latency_ms": 360.9213000163436,
+          "latency_ms": 350.31460000027437,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8216,7 +8215,7 @@
             1.6241506338119507,
             0.9796462059020996
           ],
-          "latency_ms": 397.5215000100434,
+          "latency_ms": 355.6702000059886,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8274,7 +8273,7 @@
             1.4214775562286377,
             0.7198246121406555
           ],
-          "latency_ms": 425.64830009359866,
+          "latency_ms": 368.83180000586435,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8332,7 +8331,7 @@
             5.09671688079834,
             4.838366985321045
           ],
-          "latency_ms": 393.27280002180487,
+          "latency_ms": 344.63510000205133,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8389,7 +8388,7 @@
             -0.2803768217563629,
             -1.0879894495010376
           ],
-          "latency_ms": 372.6347000338137,
+          "latency_ms": 329.829599999357,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8447,7 +8446,7 @@
             8.549938201904297,
             7.222315788269043
           ],
-          "latency_ms": 406.6978000337258,
+          "latency_ms": 360.5219000019133,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8505,7 +8504,7 @@
             0.4740753173828125,
             0.2473910003900528
           ],
-          "latency_ms": 355.69050000049174,
+          "latency_ms": 309.806799996295,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8561,7 +8560,7 @@
             3.099583148956299,
             -0.36519795656204224
           ],
-          "latency_ms": 372.1584000159055,
+          "latency_ms": 331.3732000096934,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8617,7 +8616,7 @@
             3.4553894996643066,
             3.3007335662841797
           ],
-          "latency_ms": 428.2536000246182,
+          "latency_ms": 368.83429999579675,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8674,7 +8673,7 @@
             4.614659786224365,
             2.5773074626922607
           ],
-          "latency_ms": 382.0904999738559,
+          "latency_ms": 329.73630000196863,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -8731,7 +8730,7 @@
             0.6050045490264893,
             0.3129613697528839
           ],
-          "latency_ms": 402.7631999924779,
+          "latency_ms": 336.6314000013517,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8786,7 +8785,7 @@
             8.073040008544922,
             7.604300498962402
           ],
-          "latency_ms": 435.8531000325456,
+          "latency_ms": 386.26850000582635,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8843,7 +8842,7 @@
             3.2477269172668457,
             2.240433692932129
           ],
-          "latency_ms": 394.7022999636829,
+          "latency_ms": 369.2060000030324,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8901,7 +8900,7 @@
             -6.092170238494873,
             -7.13514518737793
           ],
-          "latency_ms": 357.8724000835791,
+          "latency_ms": 309.2610000021523,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -8959,7 +8958,7 @@
             8.549938201904297,
             7.222315788269043
           ],
-          "latency_ms": 403.04140001535416,
+          "latency_ms": 362.85370000405237,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -9017,7 +9016,7 @@
             6.230729103088379,
             6.149997711181641
           ],
-          "latency_ms": 358.2344999304041,
+          "latency_ms": 312.3087999993004,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9075,7 +9074,7 @@
             5.177214622497559,
             5.0940470695495605
           ],
-          "latency_ms": 362.2420000610873,
+          "latency_ms": 314.12100000306964,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9131,7 +9130,7 @@
             -5.636568069458008,
             -5.888390064239502
           ],
-          "latency_ms": 412.82930003944784,
+          "latency_ms": 375.73230000270996,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9189,7 +9188,7 @@
             5.652798175811768,
             5.515273571014404
           ],
-          "latency_ms": 389.33060003910214,
+          "latency_ms": 338.9335999963805,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -9246,7 +9245,7 @@
             -3.547745704650879,
             -3.807724952697754
           ],
-          "latency_ms": 382.55409989506006,
+          "latency_ms": 386.16670000192244,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9302,7 +9301,7 @@
             5.969406604766846,
             5.772618293762207
           ],
-          "latency_ms": 391.7721000034362,
+          "latency_ms": 433.43809999350924,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9357,7 +9356,7 @@
             3.130741596221924,
             2.230255603790283
           ],
-          "latency_ms": 422.6651000790298,
+          "latency_ms": 445.1164000056451,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9415,7 +9414,7 @@
             2.880086898803711,
             2.3966894149780273
           ],
-          "latency_ms": 399.88109993282706,
+          "latency_ms": 429.46099999244325,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -9472,7 +9471,7 @@
             6.257050037384033,
             5.690506935119629
           ],
-          "latency_ms": 362.9908000584692,
+          "latency_ms": 374.54070000967477,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9527,7 +9526,7 @@
             0.38777101039886475,
             -0.8131428360939026
           ],
-          "latency_ms": 371.72369996551424,
+          "latency_ms": 365.82030000863597,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9581,7 +9580,7 @@
             5.017216682434082,
             3.8806447982788086
           ],
-          "latency_ms": 456.25940000172704,
+          "latency_ms": 475.9766000061063,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9639,7 +9638,7 @@
             4.0144734382629395,
             2.314572334289551
           ],
-          "latency_ms": 415.3138999827206,
+          "latency_ms": 428.58439999690745,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9694,7 +9693,7 @@
             6.733254432678223,
             6.616257667541504
           ],
-          "latency_ms": 433.09370009228587,
+          "latency_ms": 449.81099999859,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9752,7 +9751,7 @@
             5.271936893463135,
             5.152393817901611
           ],
-          "latency_ms": 381.1551999533549,
+          "latency_ms": 445.3734999988228,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9807,7 +9806,7 @@
             5.628994941711426,
             3.251861572265625
           ],
-          "latency_ms": 447.89579999633133,
+          "latency_ms": 483.4936999977799,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9863,7 +9862,7 @@
             7.007643699645996,
             6.459007263183594
           ],
-          "latency_ms": 417.9520000470802,
+          "latency_ms": 459.14839999750257,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -9920,7 +9919,7 @@
             6.609799385070801,
             4.9527482986450195
           ],
-          "latency_ms": 403.09889998752624,
+          "latency_ms": 408.72289999970235,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -9978,7 +9977,7 @@
             -4.831189155578613,
             -4.885447978973389
           ],
-          "latency_ms": 362.49420000240207,
+          "latency_ms": 356.4539000071818,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10035,7 +10034,7 @@
             -0.13217875361442566,
             -0.6543160676956177
           ],
-          "latency_ms": 438.66220000199974,
+          "latency_ms": 461.24419999250676,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10090,7 +10089,7 @@
             1.5492775440216064,
             -1.299285650253296
           ],
-          "latency_ms": 380.8135000290349,
+          "latency_ms": 390.6432999938261,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10168,9 +10167,9 @@
       "zero_result_rate": 0.0,
       "mean_returned_chunks": 4.977777777777778,
       "latency_ms": {
-        "mean": 398.3851288885085,
-        "p95": 458.02000002004206,
-        "total": 17927.330799982883
+        "mean": 414.2915555567015,
+        "p95": 479.9899000063306,
+        "total": 18643.120000051567
       },
       "per_query": [
         {
@@ -10194,7 +10193,7 @@
             4.231752395629883,
             3.5864272117614746
           ],
-          "latency_ms": 387.2818999225274,
+          "latency_ms": 391.85319999523927,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10252,7 +10251,7 @@
             2.263340473175049,
             2.092674493789673
           ],
-          "latency_ms": 426.46910005714744,
+          "latency_ms": 479.9899000063306,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10310,7 +10309,7 @@
             7.152488708496094,
             7.103647232055664
           ],
-          "latency_ms": 395.3859999310225,
+          "latency_ms": 404.15409998968244,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10367,7 +10366,7 @@
             3.885464906692505,
             2.6161422729492188
           ],
-          "latency_ms": 396.3860000949353,
+          "latency_ms": 390.74310001160484,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10423,7 +10422,7 @@
             3.78031325340271,
             2.901542901992798
           ],
-          "latency_ms": 467.72809990216047,
+          "latency_ms": 486.87219999555964,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10480,7 +10479,7 @@
             2.464327573776245,
             0.8383728861808777
           ],
-          "latency_ms": 445.7725000102073,
+          "latency_ms": 470.11609999754,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10537,7 +10536,7 @@
             4.691462516784668,
             4.663360595703125
           ],
-          "latency_ms": 393.3969000354409,
+          "latency_ms": 407.83190001093317,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -10594,7 +10593,7 @@
             1.9272669553756714,
             1.774977207183838
           ],
-          "latency_ms": 412.4389999778941,
+          "latency_ms": 427.4197000049753,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10650,7 +10649,7 @@
             0.07267320156097412,
             -0.2904186248779297
           ],
-          "latency_ms": 396.802100003697,
+          "latency_ms": 425.85240000335034,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10706,7 +10705,7 @@
             5.191902160644531,
             4.097892761230469
           ],
-          "latency_ms": 473.78750005736947,
+          "latency_ms": 466.5397000062512,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10760,7 +10759,7 @@
             3.3285961151123047,
             -1.1358915567398071
           ],
-          "latency_ms": 363.87889995239675,
+          "latency_ms": 415.87530000833794,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10817,7 +10816,7 @@
             1.6241506338119507,
             0.9796462059020996
           ],
-          "latency_ms": 402.71880000364035,
+          "latency_ms": 420.49109999788925,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10875,7 +10874,7 @@
             1.4214775562286377,
             0.7198246121406555
           ],
-          "latency_ms": 426.8184000393376,
+          "latency_ms": 437.96650000149384,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10933,7 +10932,7 @@
             5.09671688079834,
             4.838366985321045
           ],
-          "latency_ms": 391.4421999361366,
+          "latency_ms": 391.7325000074925,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -10990,7 +10989,7 @@
             -0.2803768217563629,
             -1.0879894495010376
           ],
-          "latency_ms": 354.94670004118234,
+          "latency_ms": 380.80210000043735,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11048,7 +11047,7 @@
             8.549938201904297,
             7.222315788269043
           ],
-          "latency_ms": 415.3675000416115,
+          "latency_ms": 410.3563000098802,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11106,7 +11105,7 @@
             0.4740753173828125,
             0.2473910003900528
           ],
-          "latency_ms": 358.7435999652371,
+          "latency_ms": 355.14379999949597,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11162,7 +11161,7 @@
             3.099583148956299,
             -0.36519795656204224
           ],
-          "latency_ms": 378.43769998289645,
+          "latency_ms": 381.2958000053186,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11218,7 +11217,7 @@
             3.4553894996643066,
             3.3007335662841797
           ],
-          "latency_ms": 427.2196999518201,
+          "latency_ms": 444.0430999966338,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11275,7 +11274,7 @@
             4.614659786224365,
             2.5773074626922607
           ],
-          "latency_ms": 368.10600000899285,
+          "latency_ms": 378.417999992962,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -11332,7 +11331,7 @@
             0.6050045490264893,
             0.3129613697528839
           ],
-          "latency_ms": 370.68799999542534,
+          "latency_ms": 418.0393999995431,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11387,7 +11386,7 @@
             8.073040008544922,
             7.604300498962402
           ],
-          "latency_ms": 439.92499995511025,
+          "latency_ms": 462.2114999947371,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11444,7 +11443,7 @@
             3.2477269172668457,
             2.240433692932129
           ],
-          "latency_ms": 400.3706999355927,
+          "latency_ms": 449.46479999634903,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11502,7 +11501,7 @@
             -6.092170238494873,
             -7.13514518737793
           ],
-          "latency_ms": 343.4483000310138,
+          "latency_ms": 368.87440001009963,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11560,7 +11559,7 @@
             8.549938201904297,
             7.222315788269043
           ],
-          "latency_ms": 395.294800051488,
+          "latency_ms": 406.24620000016876,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -11618,7 +11617,7 @@
             6.230729103088379,
             6.149997711181641
           ],
-          "latency_ms": 357.89750004187226,
+          "latency_ms": 363.5041999950772,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11676,7 +11675,7 @@
             5.177214622497559,
             5.0940470695495605
           ],
-          "latency_ms": 348.2375000603497,
+          "latency_ms": 368.3230000024196,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11732,7 +11731,7 @@
             -5.636568069458008,
             -5.888390064239502
           ],
-          "latency_ms": 410.11279996018857,
+          "latency_ms": 418.59000000113156,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11790,7 +11789,7 @@
             5.652798175811768,
             5.515273571014404
           ],
-          "latency_ms": 396.34610002394766,
+          "latency_ms": 426.4536999980919,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -11847,7 +11846,7 @@
             -3.547745704650879,
             -3.807724952697754
           ],
-          "latency_ms": 384.208400035277,
+          "latency_ms": 387.84039999882225,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11903,7 +11902,7 @@
             5.969406604766846,
             5.772618293762207
           ],
-          "latency_ms": 382.07149994559586,
+          "latency_ms": 370.10580000060145,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -11958,7 +11957,7 @@
             3.130741596221924,
             2.230255603790283
           ],
-          "latency_ms": 415.73780006729066,
+          "latency_ms": 425.0684999860823,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -12016,7 +12015,7 @@
             2.880086898803711,
             2.3966894149780273
           ],
-          "latency_ms": 402.8398999944329,
+          "latency_ms": 420.43549999652896,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -12073,7 +12072,7 @@
             6.257050037384033,
             5.690506935119629
           ],
-          "latency_ms": 360.05589994601905,
+          "latency_ms": 349.18350000225473,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -12128,7 +12127,7 @@
             0.38777101039886475,
             -0.8131428360939026
           ],
-          "latency_ms": 366.76700005773455,
+          "latency_ms": 381.7315000051167,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -12182,7 +12181,7 @@
             5.017216682434082,
             3.8806447982788086
           ],
-          "latency_ms": 458.02000002004206,
+          "latency_ms": 483.33820000698324,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -12240,7 +12239,7 @@
             4.0144734382629395,
             2.314572334289551
           ],
-          "latency_ms": 406.8443999858573,
+          "latency_ms": 439.79060000856407,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -12295,7 +12294,7 @@
             6.733254432678223,
             6.616257667541504
           ],
-          "latency_ms": 405.67629993893206,
+          "latency_ms": 453.4412000066368,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -12353,7 +12352,7 @@
             5.271936893463135,
             5.152393817901611
           ],
-          "latency_ms": 404.38850002828985,
+          "latency_ms": 392.0339000032982,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -12408,7 +12407,7 @@
             5.628994941711426,
             3.251861572265625
           ],
-          "latency_ms": 425.57049996685237,
+          "latency_ms": 463.3134999894537,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -12464,7 +12463,7 @@
             7.007643699645996,
             6.459007263183594
           ],
-          "latency_ms": 429.6495000598952,
+          "latency_ms": 436.2896000093315,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -12521,7 +12520,7 @@
             6.609799385070801,
             4.9527482986450195
           ],
-          "latency_ms": 399.13789997808635,
+          "latency_ms": 415.97380000166595,
           "metrics": {
             "1": {
               "precision": 0.0,
@@ -12579,7 +12578,7 @@
             -4.831189155578613,
             -4.885447978973389
           ],
-          "latency_ms": 360.9988000243902,
+          "latency_ms": 357.45999999926426,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -12636,7 +12635,7 @@
             -0.13217875361442566,
             -0.6543160676956177
           ],
-          "latency_ms": 410.7694999547675,
+          "latency_ms": 436.9348999898648,
           "metrics": {
             "1": {
               "precision": 1.0,
@@ -12691,7 +12690,7 @@
             1.5492775440216064,
             -1.299285650253296
           ],
-          "latency_ms": 369.1456000087783,
+          "latency_ms": 380.97510000807233,
           "metrics": {
             "1": {
               "precision": 1.0,

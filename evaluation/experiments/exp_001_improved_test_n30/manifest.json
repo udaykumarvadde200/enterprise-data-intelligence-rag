@@ -1,0 +1,10 @@
+{
+  "experiment_id": "exp_001_improved_test_n30",
+  "git_commit": "915ff5b",
+  "timestamp_utc": "2026-12-12T11:19:34.868163+00:00",
+  "sample_size": 30,
+  "dataset_hashes": {},
+  "random_seed": null,
+  "config_sha256": "e22991318d7eaa9de22da9b188f1648f2eb78fce203775c88680e4a8f3cc6740",
+  "outputs_sha256": "522098554800cdd663228c0511d24d9b8c1337985052ac75f3d0f8ba4404fbfa"
+}
